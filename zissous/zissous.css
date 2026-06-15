@@ -1,0 +1,608 @@
+/* ============================================================
+   ZISSOU'S — Standalone Stylesheet
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Pinyon+Script&family=Raleway:wght@300;400;500;600;700&display=swap');
+
+/* ============================================================
+   CUSTOM PROPERTIES
+   ============================================================ */
+
+:root {
+  --zs-cream:       #f4eadc;
+  --zs-cream-light: #faf5ed;
+  --zs-ink:         #17212c;
+  --zs-navy:        #061117;
+  --zs-red:         #b8322b;
+  --zs-gold:        #c99a4b;
+  --zs-gold-light:  #dbb978;
+  --zs-blue:        #23365f;
+  --zs-line:        #c0a67d;
+  --zs-line-dark:   rgba(201, 154, 75, 0.4);
+
+  --zs-serif:  'Cormorant Garamond', Georgia, serif;
+  --zs-script: 'Pinyon Script', cursive;
+  --zs-sans:   'Raleway', sans-serif;
+
+  --zs-max:  1180px;
+  --zs-t:    0.25s ease;
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--zs-cream);
+  color: var(--zs-ink);
+  font-family: var(--zs-serif);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a   { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+button { cursor: pointer; }
+
+.zs-wrap {
+  max-width: var(--zs-max);
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+
+.zs-nav {
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  border-bottom: 1px solid var(--zs-line);
+  background: var(--zs-cream-light);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.zs-navlinks {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.zs-navlinks a {
+  position: relative;
+  padding-bottom: 2px;
+  transition: color var(--zs-t);
+}
+
+.zs-navlinks a::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--zs-red);
+  transform: scaleX(0);
+  transition: transform var(--zs-t);
+}
+
+.zs-navlinks a:hover              { color: var(--zs-red); }
+.zs-navlinks a:hover::after       { transform: scaleX(1); }
+.zs-navlinks.right a:hover        { color: var(--zs-gold); }
+.zs-navlinks.right a:hover::after { background: var(--zs-gold); }
+
+.zs-nav-logo {
+  height: 52px;
+  flex-shrink: 0;
+}
+
+.zs-nav-icon {
+  font-size: 18px;
+  opacity: 0.7;
+  transition: opacity var(--zs-t);
+}
+
+.zs-nav-icon:hover { opacity: 1; }
+
+/* ============================================================
+   LIDO HERO
+   ============================================================ */
+
+.zs-hero {
+  display: grid;
+  grid-template-columns: 42% 58%;
+  min-height: 540px;
+  background: var(--zs-cream-light);
+}
+
+.zs-hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 64px 48px;
+}
+
+.zs-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+
+.zs-ornament-diamond {
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 15px solid var(--zs-gold);
+}
+
+.zs-ornament-diamond.sm {
+  border-left-width: 6px;
+  border-right-width: 6px;
+  border-bottom-width: 10px;
+  opacity: 0.6;
+}
+
+.zs-title {
+  font-family: var(--zs-serif);
+  font-size: clamp(54px, 7vw, 82px);
+  font-weight: 700;
+  color: var(--zs-red);
+  letter-spacing: 0.08em;
+  line-height: 0.9;
+  margin-bottom: 4px;
+}
+
+.zs-lido-name {
+  font-family: var(--zs-script);
+  font-size: clamp(44px, 5.5vw, 66px);
+  color: var(--zs-blue);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.zs-eyebrow {
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--zs-red);
+  margin-bottom: 6px;
+}
+
+.zs-supper-label {
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--zs-red);
+  margin-bottom: 16px;
+}
+
+.zs-hero-headline {
+  font-size: clamp(22px, 2.5vw, 30px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--zs-ink);
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.zs-hero-body {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--zs-ink);
+  opacity: 0.85;
+  max-width: 360px;
+  margin-bottom: 28px;
+}
+
+/* Buttons */
+
+.zs-btn {
+  display: inline-block;
+  border: 1px solid currentColor;
+  padding: 13px 36px;
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--zs-ink);
+  transition: background var(--zs-t), color var(--zs-t);
+}
+
+.zs-btn:hover {
+  background: var(--zs-ink);
+  color: var(--zs-cream);
+}
+
+.zs-btn-gold {
+  color: var(--zs-gold);
+  border-color: var(--zs-gold);
+}
+
+.zs-btn-gold:hover {
+  background: var(--zs-gold);
+  color: var(--zs-navy);
+}
+
+/* Hero image */
+
+.zs-hero-image {
+  position: relative;
+  overflow: hidden;
+}
+
+.zs-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ============================================================
+   SECTION HEADING WITH RULES
+   ============================================================ */
+
+.zs-section-head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  text-align: center;
+  padding: 52px 40px 40px;
+  max-width: var(--zs-max);
+  margin: 0 auto;
+}
+
+.zs-section-head::before,
+.zs-section-head::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--zs-line);
+}
+
+.zs-section-head-text {
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--zs-ink);
+  white-space: nowrap;
+}
+
+/* Dark variant */
+.zs-section-head.dark .zs-section-head-text { color: var(--zs-gold); }
+.zs-section-head.dark::before,
+.zs-section-head.dark::after { background: var(--zs-line-dark); }
+
+/* ============================================================
+   SUPPER CARDS GRID
+   ============================================================ */
+
+.zs-suppers {
+  padding: 0 40px 56px;
+  background: var(--zs-cream-light);
+}
+
+.zs-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 22px;
+  max-width: var(--zs-max);
+  margin: 0 auto;
+}
+
+.zs-card {
+  text-align: center;
+}
+
+.zs-card-img {
+  width: 100%;
+  aspect-ratio: 1 / 1.15;
+  object-fit: cover;
+  border: 1px solid #c8b48e;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.zs-card:hover .zs-card-img { transform: scale(1.03); }
+
+.zs-card-wrap {
+  overflow: hidden;
+}
+
+.zs-card h3 {
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--zs-ink);
+  margin: 12px 0 5px;
+}
+
+.zs-card p {
+  font-size: 12px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--zs-ink);
+  opacity: 0.75;
+}
+
+/* Dark card variant */
+.zs-card.dark h3 { color: var(--zs-gold); }
+.zs-card.dark p  { color: var(--zs-cream); opacity: 0.65; }
+.zs-card.dark .zs-card-img { border-color: rgba(201, 154, 75, 0.3); }
+
+.zs-view-all {
+  text-align: center;
+  margin-top: 36px;
+}
+
+/* ============================================================
+   TORN PAPER DIVIDER
+   ============================================================ */
+
+.zs-tear {
+  position: relative;
+  background: var(--zs-navy);
+  line-height: 0;
+  margin-top: -2px;
+}
+
+.zs-tear svg {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+
+/* ============================================================
+   DISCOTECA FEATURE SECTION
+   ============================================================ */
+
+.zs-discoteca {
+  background: var(--zs-navy);
+  color: var(--zs-gold);
+  border-top: 2px solid var(--zs-gold);
+  border-bottom: 2px solid var(--zs-gold);
+}
+
+.zs-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  max-width: var(--zs-max);
+  margin: 0 auto;
+  min-height: 380px;
+}
+
+.zs-feature-copy {
+  padding: 52px 48px 52px 0;
+}
+
+.zs-feature-headline {
+  font-size: clamp(28px, 3.5vw, 46px);
+  font-weight: 400;
+  font-style: italic;
+  color: var(--zs-gold);
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.zs-feature-body {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--zs-cream);
+  opacity: 0.75;
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+
+.zs-feature-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  border-left: 1px solid var(--zs-line-dark);
+  border-right: 1px solid var(--zs-line-dark);
+  text-align: center;
+}
+
+.zs-feature-logo img {
+  width: 100%;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.zs-disco-sub {
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--zs-gold);
+  margin-top: 14px;
+  opacity: 0.7;
+}
+
+.zs-feature-image {
+  overflow: hidden;
+  height: 380px;
+}
+
+.zs-feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+/* ============================================================
+   DISCOTECA SUPPERS
+   ============================================================ */
+
+.zs-suppers-dark {
+  background: var(--zs-navy);
+  padding: 0 40px 64px;
+}
+
+/* ============================================================
+   PANELS ROW
+   ============================================================ */
+
+.zs-panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--zs-line);
+  border-bottom: 1px solid var(--zs-line);
+  background: var(--zs-cream-light);
+}
+
+.zs-panel {
+  padding: 40px;
+  border-right: 1px solid var(--zs-line);
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.zs-panel:last-child { border-right: none; }
+
+.zs-panel-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.5s ease;
+}
+
+.zs-panel:hover .zs-panel-bg { transform: scale(1.05); }
+
+.zs-panel-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6,17,23,0.72) 0%, rgba(6,17,23,0.2) 70%);
+}
+
+.zs-panel-content {
+  position: relative;
+  z-index: 1;
+  color: var(--zs-cream);
+}
+
+.zs-panel-label {
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--zs-gold);
+  margin-bottom: 6px;
+}
+
+.zs-panel-title {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--zs-cream);
+  margin-bottom: 10px;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.zs-footer {
+  background: var(--zs-navy);
+  border-top: 1px solid var(--zs-line-dark);
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.zs-footer-logo {
+  height: 48px;
+}
+
+.zs-footer-copy {
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zs-gold);
+  opacity: 0.5;
+}
+
+.zs-footer-back {
+  font-family: var(--zs-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--zs-gold);
+  opacity: 0.6;
+  transition: opacity var(--zs-t);
+}
+
+.zs-footer-back:hover { opacity: 1; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 1000px) {
+  .zs-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 800px) {
+  .zs-hero { grid-template-columns: 1fr; }
+  .zs-hero-image { min-height: 340px; order: -1; }
+
+  .zs-feature { grid-template-columns: 1fr; }
+  .zs-feature-copy { padding: 40px 40px 20px; text-align: center; }
+  .zs-feature-logo { border: none; border-top: 1px solid var(--zs-line-dark); border-bottom: 1px solid var(--zs-line-dark); }
+  .zs-feature-image { height: 280px; }
+
+  .zs-panels { grid-template-columns: 1fr; }
+  .zs-panel { border-right: none; border-bottom: 1px solid var(--zs-line); min-height: 220px; }
+
+  .zs-nav { padding: 0 20px; }
+  .zs-navlinks { display: none; }
+}
+
+@media (max-width: 600px) {
+  .zs-grid { grid-template-columns: repeat(2, 1fr); }
+  .zs-suppers,
+  .zs-suppers-dark { padding-left: 20px; padding-right: 20px; }
+  .zs-section-head { padding-left: 20px; padding-right: 20px; }
+  .zs-hero-copy { padding: 44px 28px; }
+}

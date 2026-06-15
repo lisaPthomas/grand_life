@@ -1,0 +1,104 @@
+{
+  "site": "Zissou’s",
+  "nav": [
+    "Our World",
+    "Suppers",
+    "Experiences",
+    "Reservations",
+    "Journal",
+    "Shop"
+  ],
+  "sections": [
+    {
+      "type": "hero",
+      "property": "Zissou’s Lido",
+      "supper": "Seaside Weekend",
+      "eyebrow": "Amalfi Coast • Est. 1989",
+      "headline": "See you at sunset, darling.",
+      "body": "Zissou’s Lido is aperitivo by the sea. Sun on your skin, salt in the air, and the soundtrack to summer. Italian coastal cuisine. Spritzes. Long lunches that turn into late nights.",
+      "cta": "Explore Lido",
+      "image": "assets/images/hero-lido-pool.jpg"
+    },
+    {
+      "type": "supper-grid",
+      "title": "Zissou’s Lido Suppers",
+      "items": [
+        [
+          "Seaside Weekend",
+          "Our signature. Coastal classics, spritzes, and golden hour.",
+          "assets/images/lido-card-seaside-weekend.jpg"
+        ],
+        [
+          "Riviera Lunch",
+          "Light, bright, and made for long afternoons.",
+          "assets/images/lido-card-riviera-lunch.jpg"
+        ],
+        [
+          "Afternoon at Capri",
+          "Crudo, chilled seafood, and something cold in your hand.",
+          "assets/images/lido-card-afternoon-capri.jpg"
+        ],
+        [
+          "Sunday by the Sea",
+          "Family-style favorites and Sunday sauces.",
+          "assets/images/lido-card-sunday-sea.jpg"
+        ],
+        [
+          "La Dolce Vita",
+          "Vegetables, seafood, and the good life.",
+          "assets/images/lido-card-la-dolce-vita.jpg"
+        ],
+        [
+          "Market to Mare",
+          "Inspired by the day’s market and the sea.",
+          "assets/images/lido-card-market-mare.jpg"
+        ]
+      ]
+    },
+    {
+      "type": "feature",
+      "property": "Zissou’s Discoteca",
+      "supper": "Riviera Nights",
+      "headline": "When the sun goes down, the music goes up.",
+      "body": "Zissou’s Discoteca is where dinner becomes dancing. Mirrors, marble, and mischief. Italian flavors. Iconic cocktails. Unforgettable nights.",
+      "cta": "Enter the Discoteca",
+      "image": "assets/images/hero-discoteca-riviera-nights.jpg"
+    },
+    {
+      "type": "supper-grid-dark",
+      "title": "Zissou’s Discoteca Suppers",
+      "items": [
+        [
+          "Last Table",
+          "The night isn’t over until the last table says so.",
+          "assets/images/discoteca-card-last-table.jpg"
+        ],
+        [
+          "Mirrorball Mare",
+          "Disco, seafood, and champagne reflections.",
+          "assets/images/discoteca-card-mirrorball-mare.jpg"
+        ],
+        [
+          "Gold Coast",
+          "Yachts, negronis, and Riviera glamour.",
+          "assets/images/discoteca-card-gold-coast.jpg"
+        ],
+        [
+          "Arrived Late",
+          "When dinner turns into a party.",
+          "assets/images/discoteca-card-arrived-late.jpg"
+        ],
+        [
+          "Discoteca Italiana",
+          "80s and 90s vibes. Loud enough to dance.",
+          "assets/images/discoteca-card-discoteca-italiana.jpg"
+        ],
+        [
+          "After Sea",
+          "The ocean is dark. The night is young.",
+          "assets/images/discoteca-card-after-sea.jpg"
+        ]
+      ]
+    }
+  ]
+}

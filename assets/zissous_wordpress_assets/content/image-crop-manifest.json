@@ -1,0 +1,192 @@
+[
+  {
+    "file": "assets/images/hero-lido-pool.jpg",
+    "crop_box_px": [
+      335,
+      66,
+      862,
+      451
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/lido-card-seaside-weekend.jpg",
+    "crop_box_px": [
+      65,
+      515,
+      175,
+      641
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/lido-card-riviera-lunch.jpg",
+    "crop_box_px": [
+      193,
+      515,
+      297,
+      641
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/lido-card-afternoon-capri.jpg",
+    "crop_box_px": [
+      319,
+      515,
+      421,
+      641
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/lido-card-sunday-sea.jpg",
+    "crop_box_px": [
+      443,
+      515,
+      547,
+      641
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/lido-card-la-dolce-vita.jpg",
+    "crop_box_px": [
+      568,
+      515,
+      672,
+      641
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/lido-card-market-mare.jpg",
+    "crop_box_px": [
+      698,
+      515,
+      800,
+      641
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/hero-discoteca-riviera-nights.jpg",
+    "crop_box_px": [
+      496,
+      776,
+      864,
+      1053
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/discoteca-card-last-table.jpg",
+    "crop_box_px": [
+      38,
+      1101,
+      149,
+      1232
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/discoteca-card-mirrorball-mare.jpg",
+    "crop_box_px": [
+      165,
+      1101,
+      276,
+      1232
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/discoteca-card-gold-coast.jpg",
+    "crop_box_px": [
+      296,
+      1101,
+      421,
+      1232
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/discoteca-card-arrived-late.jpg",
+    "crop_box_px": [
+      438,
+      1101,
+      557,
+      1232
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/discoteca-card-discoteca-italiana.jpg",
+    "crop_box_px": [
+      582,
+      1101,
+      687,
+      1232
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/discoteca-card-after-sea.jpg",
+    "crop_box_px": [
+      712,
+      1101,
+      817,
+      1232
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/panel-our-world.jpg",
+    "crop_box_px": [
+      0,
+      1355,
+      283,
+      1506
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/panel-soundtrack.jpg",
+    "crop_box_px": [
+      284,
+      1355,
+      567,
+      1506
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/panel-experiences.jpg",
+    "crop_box_px": [
+      568,
+      1355,
+      864,
+      1506
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/shop-merch.jpg",
+    "crop_box_px": [
+      94,
+      1512,
+      436,
+      1664
+    ],
+    "source": "zissous-homepage-reference.png"
+  },
+  {
+    "file": "assets/images/journal-coast.jpg",
+    "crop_box_px": [
+      610,
+      1512,
+      864,
+      1664
+    ],
+    "source": "zissous-homepage-reference.png"
+  }
+]
