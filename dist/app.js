@@ -55,7 +55,7 @@ values[k]=arr?[...arr.filter(n=>list.includes(n)),...list.filter(n=>!arr.include
 function matches(filters=chosen,omit=''){
 const query=key(q.value),world=query.replace(/^the /,''),exact=world&&catalog.some(r=>key(r.col[0]).replace(/^the /,'')===world),words=query.split(' '),fields=Object.keys(filters).filter(k=>k!=omit&&filters[k].length)
 return catalog.filter(r=>(!only||saved.has(r.id))&&(exact?key(r.col[0]).replace(/^the /,'')===world:words.every(w=>(' '+r.search).includes(' '+w)))&&fields.every(k=>filters[k].some(x=>r.f[k].includes(x))))}
-let picksMonth=-1
+let picksMonth=-1,showFullCatalog=false
 function monthDistance(r,start){
  let best=12
  for(const name of r.f[11]){
@@ -97,17 +97,74 @@ if(currentWorld!==activeWorld){
  if(worldReturn?.i!==activeWorld)worldReturn=null
 }
 $('worldNav').hidden=activeWorld<0
-$('backWorld').textContent=worldReturn?.map?'← Back to Map':'← Back to Worlds'
+$('backWorld').textContent=worldReturn?.map?'← Back to Map':worldReturn?.escape?'← Back to Explore':'← Back to Worlds'
 currentWorld=activeWorld
 $('feature').innerHTML=activeWorld<0?'':worldHeader(activeWorld)
-$('grid').innerHTML=filtered.slice(0,limit).map(r=>{
+const curated=!showFullCatalog&&!only&&!q.value.trim()&&!Object.values(chosen).some(a=>a.length)&&sort==='mix'
+$('homeCollections').hidden=!curated
+$('allCatalogTop').hidden=!curated
+$('grid').hidden=curated
+$('more').hidden=curated||filtered.length<=limit
+if(curated){
+ $('grid').innerHTML=''
+ renderCollections()
+ window.refreshHomeAtlas?.()
+}else{
+ $('grid').innerHTML=filtered.slice(0,limit).map(supperCard).join('')||'<div class="empty"><h3>'+(only&&!saved.size?'No saved suppers yet':'No suppers match')+'</h3><p>'+(only&&!saved.size?'Tap the heart on a supper to save it here.':'Remove a filter or try a different search.')+'</p><button class="apply" data-clear>Explore all suppers</button></div>'
+ for(const reel of $('grid').querySelectorAll('.reel'))bindReel(reel)
+}
+}
+function supperCard(r){
 if(r.sleeve&&editionImage(r,'food'))return worldCard(r)
 let cover=editionImage(r)||(mode==='covers'&&r.sleeve?'art/'+r.sleeve:''), img=cover||mealPhoto(r)
 return `<article><button class="card" data-open="${r.i}"><span class="photo ${cover?'album':''}">${!cover && mode==="food"?filmPhoto(r):`<img alt="" loading="lazy" src="${img}.webp">`}</span><span class="world">${esc(r.col[0])}</span><span class="name">${esc(r.col[1])}</span>${cardMenuSummary(r)}</button><button aria-label="Save ${esc(r.col[1])}" aria-pressed="${savedFlag(r.i)}" data-like="${r.i}" class="like ${savedFlag(r.i)?'on':''}">${icon('heart')}</button></article>`
-}).join('')||'<div class="empty"><h3>'+(only&&!saved.size?'No saved suppers yet':'No suppers match')+'</h3><p>'+(only&&!saved.size?'Tap the heart on a supper to save it here.':'Remove a filter or try a different search.')+'</p><button class="apply" data-clear>Explore all suppers</button></div>'
-$('more').hidden=filtered.length<=limit
-for(const reel of $('grid').querySelectorAll('.reel'))bindReel(reel)
 }
+// These collections use the sheet tags and the existing editorial Club Picks.
+function homeCollections(){
+ const holiday=r=>r.f[12].includes('Holiday Glow')||r.f[21].includes('Holiday Table')||
+   /\b(?:christmas|new year(?:['’]s)? eve|hanukkah|yuletide)\b/i.test([r.col[1],r.col[3]].join(' '))
+ const winter=r=>r.f[12].some(t=>['Snow Outside','Cozy Fireplace'].includes(t))||
+   r.f[16].includes('Fresh Powder')||
+   (r.f[11].some(t=>['December','January','February'].includes(t))&&
+    (r.f[16].includes('Sweater Weather')||r.f[15].some(t=>['Cozy','Candlelit','Rainy Day'].includes(t))))
+ const winterPriority=r=>Number(r.f[12].includes('Snow Outside'))*3+Number(r.f[16].includes('Fresh Powder'))*2+Number(r.f[12].includes('Cozy Fireplace'))*2+Number(r.f[11].some(t=>['December','January','February'].includes(t)))
+ const pickIds=order.map(n=>source.rows[n-1]).filter(Boolean).map(r=>r[0].trim()+'|'+r[1].trim())
+ const picks=pickIds.map(id=>catalog.find(r=>r.id===id)).filter(Boolean)
+ const featured=[...picks,...catalog.filter(r=>!picks.includes(r)).sort((a,b)=>a.rank-b.rank)].slice(0,10)
+ return {
+  holiday:catalog.filter(holiday).sort((a,b)=>Number(b.f[11].includes('December'))-Number(a.f[11].includes('December'))||a.rank-b.rank),
+  cozy:catalog.filter(winter).sort((a,b)=>winterPriority(b)-winterPriority(a)||a.rank-b.rank),
+  featured
+ }
+}
+function collectionTrack(id,html){
+ const track=$(id),left=track.scrollLeft
+ track.innerHTML=html||'<p class="collectionEmpty">No matching suppers in this collection yet.</p>'
+ track.scrollLeft=left
+ for(const reel of track.querySelectorAll('.reel'))bindReel(reel)
+ const controls=track.parentElement.querySelector('.collectionControls')
+ controls.innerHTML='<button type="button" data-direction="-1" aria-label="Previous in '+esc(track.getAttribute('aria-label'))+'">‹</button><button type="button" data-direction="1" aria-label="Next in '+esc(track.getAttribute('aria-label'))+'">›</button>'
+ const [prev,next]=controls.querySelectorAll('button')
+ const sync=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2}
+ controls.onclick=e=>{
+  const b=e.target.closest('[data-direction]')
+  if(b)track.scrollBy({left:Number(b.dataset.direction)*Math.max(160,track.clientWidth*.82),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+ track.onscroll=sync
+ if(!track.resizeWatcher){track.resizeWatcher=new ResizeObserver(()=>track.onscroll?.());track.resizeWatcher.observe(track)}
+ sync()
+}
+function renderCollections(){
+ const {holiday,cozy,featured}=homeCollections()
+ collectionTrack('holidayTrack',holiday.map(supperCard).join(''))
+ collectionTrack('cozyTrack',cozy.map(supperCard).join(''))
+ collectionTrack('topTrack',featured.map((r,i)=>'<div class="rankedCard"><span class="rankNumber" aria-label="Rank '+(i+1)+'">'+(i+1)+'</span>'+supperCard(r)+'</div>').join(''))
+ const worlds=source.worlds.map(([name,desc],i)=>({name,desc,i,count:catalog.filter(r=>norm(r.col[0])===norm(name)).length})).filter(w=>w.count)
+ const offset=worlds.length?(new Date().getMonth()*7)%worlds.length:0
+ const rotated=worlds.slice(offset).concat(worlds.slice(0,offset)).slice(0,12)
+ collectionTrack('escapeTrack',rotated.map(w=>'<button class="escapeCard" data-world="'+w.i+'"><img loading="lazy" src="art/'+esc(art.worldCandids?.[w.name]||art.worldArt[w.name])+'.webp" alt=""><span class="name">'+esc(w.name)+'</span><span class="season">'+w.count+' supper'+(w.count===1?'':'s')+'</span></button>').join(''))
+}
+
 function show(title,body,foot='',mode=''){panel.className=mode;panel.innerHTML='<div class="row">'+title+'<button class="round" aria-label="Close" data-close>'+icon('x')+'</button></div><div class="inner">'+body+'</div>'+foot;panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'Supper');if(!panel.open)panel.showModal();panel.scrollTop=0}
 function picker(k){
 let sel=[...(chosen[k]||[])],base=matches(chosen,k)
@@ -212,7 +269,7 @@ if(r.sleeve&&editionImage(r,'food')){
 }else inner.insertAdjacentHTML('beforebegin','<div class="spread"><img src="'+mealPhoto(r)+'.webp" alt=""></div>')
 $('siblings').onclick=()=>{panel.close();clearAll();q.value=c[0];render();showWorldTop()}
 }
-function clearAll(){showPlan(false);only=false;chosen={};q.value='';render()}
+function clearAll(){showPlan(false);showFullCatalog=false;only=false;chosen={};q.value='';$('order').value='mix';render()}
 function settings(){
 show('<h2>Collection settings</h2>',(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':'<details class="install"><summary>Install on your phone</summary><p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.</p><p>On Android, open the Chrome menu and choose Add to Home screen.</p><p>Sign in if prompted. Saved suppers and CSV imports are local to each browser or installed app.</p></details>')+'<p>'+catalog.length+' suppers · '+(read('local',null)?'Imported on this device':'Sheet snapshot · Dec 20, 2026')+'</p><p>Search across menus, worlds and field notes. Pick any matching tag in each category. Different categories narrow the results together.</p><p>Favorites and imports stay in this browser. AI-generated photos illustrate the mood of each menu.</p><h3>Refresh from Sheets</h3><p>Open the <a href="https://docs.google.com/spreadsheets/d/1FnudniyeFutz215eHQWwRtU2XFm4TPjrkKMjFmF8xDg/edit#gid=1781939525" target="_blank" rel="noopener">Suppers tab</a> and choose File → Download → Comma-separated values. Import the CSV below to replace the local collection. This won’t change your sheet.</p><input type="file" aria-label="Import Suppers CSV" id="csv" accept=".csv,text/csv"><p id="msg" role="status"></p><button class="under" id="restore">Restore original collection</button>')
 $('restore').onclick=()=>{save('local',null);setup(source.rows);panel.close();clearAll();window.scrollTo(0,0)}
@@ -229,15 +286,15 @@ $('import').onclick=()=>{if(!save('local',rows)){$('msg').textContent='Browser s
 document.addEventListener('click',e=>{
 let b=e.target.closest('button');if(!b)return;let d=b.dataset
 if(d.zoom){let z=$('zoom');z.innerHTML='<button aria-label="Close artwork">'+icon('x',24)+'</button><img alt="Enlarged artwork" src="'+d.zoom+'.webp">';z.onclick=()=>z.close();z.showModal()}
-if(d.world!=null)enterWorld(+d.world)
+if(d.world!=null)enterWorld(+d.world,b)
 if(d.gallery!=null)gallery()
 if('close'in d)panel.close()
 if(d.f)picker(d.f)
 if(d.drop){let [k,i]=d.drop.split('-');chosen[k].splice(+i,1);render()}
 if('clear'in d)clearAll()
 if(d.open)detail(+d.open)
-if(d.like){let i=+d.like,id=catalog[i].id;saved.has(id)?saved.delete(id):saved.add(id);save('saved',[...saved]);render(false)
-if(panel.open){b.innerHTML=icon('heart')+(saved.has(id)?'Saved':'Save');b.classList.toggle('on',saved.has(id))}else document.querySelector('[data-like="'+i+'"]')?.focus({preventScroll:true})}
+if(d.like){let i=+d.like,id=catalog[i].id,origin=b.closest('.collectionTrack')?.id;saved.has(id)?saved.delete(id):saved.add(id);save('saved',[...saved]);render(false)
+if(panel.open){b.innerHTML=icon('heart')+(saved.has(id)?'Saved':'Save');b.classList.toggle('on',saved.has(id))}else (origin?$(origin):document).querySelector('[data-like="'+i+'"]')?.focus({preventScroll:true})}
 })
 panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
 async function init(){
@@ -247,16 +304,17 @@ document.querySelectorAll('[data-i]').forEach(b=>{b.innerHTML=icon(b.dataset.i,b
 $('random').setAttribute('aria-label','Surprise me');$('chev').innerHTML=icon('down',16)
 $('home').onclick=()=>{$('order').value='mix';clearAll();window.scrollTo(0,0)}
 $('order').onchange=()=>render();q.oninput=()=>render()
-$('bar').onsubmit=e=>{e.preventDefault();q.blur();render();$('results').scrollIntoView({behavior:'smooth'})}
+$('bar').onsubmit=e=>{e.preventDefault();q.blur();if(!q.value.trim()&&!Object.values(chosen).some(a=>a.length))showFullCatalog=true;render();$('results').scrollIntoView({behavior:'smooth'})}
 $('source').onclick=$('manage').onclick=settings
 $('saved').onclick=()=>{showPlan(false);only=!only;render()}
 $('random').onclick=()=>{if(planning&&weekly.length)openMeal(weekly[Math.floor(Math.random()*weekly.length)]);else if(filtered.length)detail(filtered[Math.floor(Math.random()*filtered.length)].i)}
 $('atlas').onclick=$('worlds').onclick=gallery
 for(let t of artworkViews)$(t).onclick=()=>{mode=t;individual.clear();render(false)}
 $('roll').onclick=$('random').onclick
-$('browse').onclick=()=>{if(currentWorld>=0)return allSuppers();showPlan(false);only=false;render(false);window.scrollTo(0,0)}
+$('browse').onclick=allSuppers
 $('liked').onclick=()=>{showPlan(false);only=true;render();window.scrollTo(0,0)}
 $('more').onclick=()=>{limit+=24;render(false)}
+$('allCatalogTop').onclick=$('viewCatalog').onclick=()=>{showFullCatalog=true;render();$('results').scrollIntoView({block:'start'});$('count').setAttribute('tabindex','-1');$('count').focus({preventScroll:true})}
 setupPlanner()
 render()
 }
@@ -271,11 +329,14 @@ function worldHeader(i){
 const [w,desc]=source.worlds[i]
 return '<div class="profile" style="'+worldColors(i)+'">'+enlarge(art.worldCandids?.[w] || art.worldArt[w],w)+'<div class="world-copy"><h2>'+esc(w)+'</h2><p>'+esc(desc)+'</p></div>'+worldStripes+'</div>'
 }
-function enterWorld(i){
+function enterWorld(i,origin){
 const [w]=source.worlds[i],r=catalog.find(r=>norm(r.col[0])===norm(w))
 if(!r){show('<h2>'+esc(w)+'</h2>',worldHeader(i)+'<p>No suppers in this collection yet.</p>','','preview');return}
-worldReturn={i,map:panel.classList.contains('clubMap'),search:$('findWorld')?.value||'',scroll:panel.scrollTop}
-panel.close();showPlan(false);only=false;chosen={};q.value=r.col[0];render();showWorldTop()
+const mapOrigin=!!origin?.closest('#homeAtlas'),escapeOrigin=!!origin?.closest('#escapeTrack')
+worldReturn={i,map:mapOrigin,escape:escapeOrigin,search:$('findWorld')?.value||'',scroll:panel.scrollTop}
+if(panel.open)panel.close();showPlan(false);only=false;showFullCatalog=false
+chosen=mapOrigin&&$('mapCuisine').value?{19:[$('mapCuisine').value]}:{}
+q.value=r.col[0];render();showWorldTop()
 }
 function showWorldTop(){
  $('results').scrollIntoView({block:'start'})
@@ -291,9 +352,11 @@ $('backWorld').onclick=()=>{
  const prior=worldReturn
  allSuppers()
  if(prior?.map){
-  $('mapTab').click()
-  const stop=$('findStop')
-  if(stop){stop.value=String(prior.i);stop.onchange()}
+  $('homeAtlas').scrollIntoView({block:'start'})
+  $('mapCuisine').focus({preventScroll:true})
+ }else if(prior?.escape){
+  $('escapeTrack').scrollIntoView({block:'center'})
+  $('escapeTrack').querySelector('[data-world="'+prior.i+'"]')?.focus({preventScroll:true})
  }else{
   gallery()
   if(prior){
@@ -684,7 +747,7 @@ function paintPlan(){
 function setupPlanner(){
  $('aboutDock').onclick=$('aboutTab').onclick=()=>{showPlan(false,true);window.scrollTo(0,0)}
  $('planTab').onclick=()=>showPlan(true)
- $('catalogTab').onclick=()=>currentWorld>=0?allSuppers():showPlan(false)
+ $('catalogTab').onclick=allSuppers
  $('planner').onclick=e=>{
   const b=e.target.closest('button');if(!b)return
   const d=b.dataset
@@ -793,7 +856,7 @@ function bindReel(reel,initial,plan=false){
   if(plan)return
   if(artworkViews[j]===mode)individual.delete(r.id)
   else individual.set(r.id,artworkViews[j])
-  if(caption)$('grid').querySelector('.reel[data-row="'+r.i+'"]')?.showArt?.(j)
+  if(caption)document.querySelectorAll('#grid .reel[data-row="'+r.i+'"],#homeCollections .reel[data-row="'+r.i+'"]').forEach(other=>other.showArt?.(j))
  }
  function jump(index){
   const j=(index+dots.length)%dots.length

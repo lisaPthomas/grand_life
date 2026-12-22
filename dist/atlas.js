@@ -6,33 +6,23 @@ const stops={
 22:[-117.24,32.72,'San Diego, California'],23:[-83.04,42.33,'Detroit, Michigan'],24:[-73.98,40.76,'Manhattan, New York'],26:[114.17,22.32,'Hong Kong'],27:[-73.95,40.71,'Brooklyn, New York'],28:[-82.37,23.13,'Havana, Cuba'],29:[-121.31,44.06,'Bend, Oregon'],30:[6.87,45.92,'Chamonix, France'],31:[7.26,43.71,'Nice, France'],32:[-43.18,-22.97,'Copacabana, Rio de Janeiro'],33:[-117.06,32.76,'Rolando, San Diego'],34:[-123.06,47.62,'Hood Canal, Washington'],35:[-0.08,51.52,'East London, England'],37:[-76.45,18.18,'Port Antonio, Jamaica'],38:[-105.94,35.69,'Santa Fe, New Mexico'],39:[28.98,41.01,'Istanbul, Türkiye'],
 40:[null,null,'A distant planet'],41:[-115.36,35.95,'Outside Las Vegas, Nevada'],42:[-82.55,35.6,'Asheville, North Carolina'],43:[-110.76,43.48,'Jackson Hole, Wyoming'],44:[-86.78,36.16,'Nashville, Tennessee'],45:[null,null,'Earth orbit'],46:[-87.63,41.89,'Chicago, Illinois'],47:[-73.58,45.52,'Montréal, Québec'],48:[-118.33,34.1,'Hollywood, California'],49:[139.7,35.69,'Shinjuku, Tokyo'],50:[-80.19,25.76,'Miami, Florida'],52:[18.38,-33.95,'Cape Town, South Africa'],54:[9.21,44.3,'Portofino, Italy']
 }
-function openAtlas(){
- if(!source||!catalog.length){
-  show('<h2>Grand Life Atlas</h2>','<p role="status">Loading worlds…</p>','','atlasWaiting')
-  let tries=0
-  const pending=setInterval(()=>{
-   if(!panel.open||!panel.classList.contains('atlasWaiting'))return clearInterval(pending)
-   if(source&&catalog.length){clearInterval(pending);openAtlas()}
-   else if(++tries>=150){clearInterval(pending);panel.querySelector('p').textContent='Couldn’t load worlds. Please refresh.'}
-  },100)
-  return
- }
- const places=source.worlds.map(([name,desc],i)=>{
- const [lon,lat,location]=stops[i]||[]
- return {i,name,desc,location,lon,lat,count:catalog.filter(r=>norm(r.col[0])===norm(name)).length}
- }).filter(r=>r.count&&r.location)
- const options=places.map(r=>'<option value="'+r.i+'">'+esc(r.name)+' · '+esc(r.location)+'</option>').join('')
- show('<h2>Grand Life Atlas</h2>',
- '<div class="atlasBar"><select id="findStop" aria-label="Find a world"><option value="">Find a world ('+places.length+')</option>'+options+'</select><button id="fullMap">All worlds</button><button id="orbit">✦ Beyond Earth</button></div>'+
+let refresh
+function initAtlas(){
+ if(refresh)return
+ if(!source||!catalog.length)return
+ $('atlasMount').innerHTML='<div class="atlasBar"><select id="findStop" aria-label="Find a world"><option value="">Find a world</option></select><button id="fullMap">Reset map</button><button id="orbit">✦ Beyond Earth</button></div>'+
  '<div id="chart" aria-label="Interactive world map"><div id="paper"></div><div id="marks"></div><div class="chartZoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div><div class="compass" aria-hidden="true">N<svg width="44" height="44" viewBox="-25 -25 50 50"><circle r="16" fill="#fff3df" stroke="#173f35"/><path fill="#173f35" d="M0-25L5-5 23 0 5 5 0 23-5 5-23 0-5-5Z"/><path fill="#c4331d" d="M0-25L5-5 0 0-5-5Z"/><path fill="#f5af1b" d="M0 0L5 5 0 23Z M0 0L-5-5 -23 0Z M0 0L5 5 23 0Z"/><circle r="3" fill="#fff3df"/></svg></div></div>'+
- '<div id="station" aria-live="polite"></div>','','clubMap')
+ '<div id="station" aria-live="polite"></div>'
+ const cuisine=$('mapCuisine')
+ let places=[],allPlaces=[],lastCatalog
  const chart=$('chart'),marks=$('marks'),select=$('findStop'),station=$('station')
  let ratio=2.25,scale=1,cx=.5,cy=.5,selected=-1,width,height,base
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
  const pos=r=>[(r.lon+180)/360,(85-r.lat)/160]
- const hint=()=>{station.innerHTML='<div class="mapHint"><strong>Pick a pin to explore</strong><span>Drag to travel · Zoom for more names</span><small>Imaginary venues placed by setting and inspiration · Map by Natural Earth</small></div>'}
+ const hint=()=>{station.innerHTML='<div class="mapHint"><strong>'+(places.length?'Pick a pin to explore':'No mapped worlds for this cuisine')+'</strong><span>'+(places.length?'Drag to travel · Zoom for more names':'Try another cuisine to explore more worlds.')+'</span><small>Imaginary venues placed by setting and inspiration · Map by Natural Earth</small></div>'}
  function draw(){
  width=chart.clientWidth;height=chart.clientHeight
+ if(!width||!height)return
  base=width;ratio=Math.max(1.55,Math.min(2.25,width/height))
  const w=base*scale,h=w/ratio
  cx=clamp(cx,Math.min(.5,width/(2*w)),Math.max(.5,1-width/(2*w)))
@@ -66,9 +56,9 @@ function openAtlas(){
  const r=places.find(r=>r.i===i)
  if(!r)return
  selected=i;station.scrollTop=0;select.value=String(i)
- if(r.lon!==null){[cx,cy]=pos(r);scale=Math.max(scale,Math.min(17,4200/base))}
+ if(r.lon!==null){[cx,cy]=pos(r);scale=Math.max(scale,Math.min(17,4200/(base||chart.clientWidth||420)))}
  draw()
- station.innerHTML='<div class="stopCard"><img src="art/'+art.worldArt[r.name]+'.webp" alt=""><div><small>'+esc(r.location)+' · '+r.count+' supper'+(r.count===1?'':'s')+'</small><h3>'+esc(r.name)+'</h3><p>'+esc(r.desc)+'</p></div><button class="apply" data-world="'+i+'">Open world →</button></div>'
+ station.innerHTML='<div class="stopCard"><img src="art/'+esc(art.worldCandids?.[r.name]||art.worldArt[r.name])+'.webp" alt=""><div><small>'+esc(r.location)+' · '+r.count+' supper'+(r.count===1?'':'s')+'</small><h3>'+esc(r.name)+'</h3><p>'+esc(r.desc)+'</p></div><button class="apply" data-world="'+i+'">Open world →</button></div>'
  }
  function listStops(items){
  selected=-1;select.value=''
@@ -92,11 +82,12 @@ function openAtlas(){
  scale=Math.min(160,scale*3);draw()
  }
  function zoom(f,x=width/2,y=height/2){
+ if(!base)return
  const next=clamp(scale*f,1,160),k=(1/scale-1/next)/base
  cx+=(x-width/2)*k;cy+=(y-height/2)*ratio*k;scale=next;draw()
  }
  chart.querySelectorAll('.chartZoom button').forEach((b,j)=>b.onclick=()=>zoom(j?0.5:2))
- chart.onwheel=e=>{e.preventDefault();const box=chart.getBoundingClientRect();zoom(Math.exp(-clamp(e.deltaY,-120,120)*.005),e.clientX-box.left,e.clientY-box.top)}
+ chart.onwheel=e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();const box=chart.getBoundingClientRect();zoom(Math.exp(-clamp(e.deltaY,-120,120)*.005),e.clientX-box.left,e.clientY-box.top)}
  const pointers=new Map()
  let dragged=false
  chart.onpointerdown=e=>{
@@ -118,8 +109,34 @@ function openAtlas(){
  }
  chart.onpointerup=chart.onpointercancel=chart.onpointerleave=e=>pointers.delete(e.pointerId)
  const observer=new ResizeObserver(draw);observer.observe(chart)
- panel.addEventListener('close',()=>observer.disconnect(),{once:true})
- reset()
+ function applyCuisine(keepSelection=false){
+  const prior=selected
+  const tag=cuisine.value
+  const counts=new Map()
+  for(const r of catalog){
+   if(tag&&!r.f[19].includes(tag))continue
+   const k=norm(r.col[0]);counts.set(k,(counts.get(k)||0)+1)
+  }
+  places=allPlaces.map(r=>({...r,count:counts.get(norm(r.name))||0})).filter(r=>r.count)
+  select.innerHTML='<option value="">Find a world ('+places.length+')</option>'+places.map(r=>'<option value="'+r.i+'">'+esc(r.name)+' · '+esc(r.location)+'</option>').join('')
+  $('orbit').disabled=!places.some(r=>r.lon===null)
+  if(keepSelection&&places.some(r=>r.i===prior)){focusPlace(prior)}else reset()
+ }
+ cuisine.onchange=()=>applyCuisine()
+ refresh=()=>{
+  if(lastCatalog===catalog)return
+  lastCatalog=catalog
+  const previous=cuisine.value
+  cuisine.innerHTML='<option value="">All cuisines</option>'+values[19].map(t=>'<option value="'+esc(t)+'">'+esc(t)+'</option>').join('')
+  cuisine.value=values[19].includes(previous)?previous:''
+  allPlaces=source.worlds.map(([name,desc],i)=>{
+   const [lon,lat,location]=stops[i]||[]
+   return {i,name,desc,location,lon,lat}
+  }).filter(r=>r.location)
+  applyCuisine(true)
+ }
+ refresh()
 }
-$('mapTab').onclick=$('mapDock').onclick=openAtlas
+window.refreshHomeAtlas=()=>{if(refresh)refresh();else initAtlas()}
+if(source&&catalog.length)window.refreshHomeAtlas()
 })()
