@@ -1,0 +1,69 @@
+name: Import Grand Life v54 (one time)
+on:
+  push:
+    branches: [grand-life-v2]
+    paths: ['.github/workflows/grand-life-import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.ref == 'refs/heads/grand-life-v2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: grand-life-v2
+      - name: Copy and verify deployed website files
+        shell: bash
+        run: |
+          python - <<'PY'
+          import base64, concurrent.futures, gzip, hashlib, pathlib, time, urllib.parse, urllib.request
+          manifest = gzip.decompress(base64.b64decode(pathlib.Path('.grand-life-import-manifest.b64').read_text())).decode()
+          files = []
+          root = pathlib.Path('dist')
+          for line in manifest.splitlines():
+              meta, path = line.split('\t', 1)
+              mode, typ, sha = meta.split()
+              p = pathlib.PurePosixPath(path)
+              assert typ == 'blob' and p.parts[0] == 'dist' and '..' not in p.parts, path
+              files.append((sha, path))
+          assert len(files) == 2330, len(files)
+          origin = 'https://grand-life-supper-club.olivelotus64.chatgpt.site/'
+          def transfer(item):
+              expected, name = item
+              target = pathlib.Path(name)
+              target.parent.mkdir(parents=True, exist_ok=True)
+              url = origin + urllib.parse.quote(name.removeprefix('dist/'), safe='/')
+              for trial in range(4):
+                  try:
+                      req = urllib.request.Request(url, headers={'Accept-Encoding': 'identity', 'User-Agent': 'Grand-Life-Migration/1.0'})
+                      with urllib.request.urlopen(req, timeout=45) as response:
+                          data = response.read()
+                      actual = hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest()
+                      if actual != expected:
+                          raise ValueError(f'Checksum mismatch: {actual} expected {expected}')
+                      target.write_bytes(data)
+                      return len(data)
+                  except Exception:
+                      if trial == 3:
+                          raise RuntimeError(f'Could not verify {name}') 
+                      time.sleep(2 ** trial)
+          total = 0
+          with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+              for count, n in enumerate(pool.map(transfer, files), 1):
+                  total += n
+                  if count % 100 == 0:
+                      print(f'Verified {count}/{len(files)} files', flush=True)
+          print(f'Verified all {len(files)} files, {total} bytes.')
+          assert total == 180024191
+          pathlib.Path('netlify.toml').write_text('[build]\npublish = "dist"\n')
+          PY
+      - name: Commit verified files to preview branch only
+        run: |
+          git config user.name "Grand Life migration"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist netlify.toml
+          git rm .grand-life-import-manifest.b64
+          git commit -m "Migrate Grand Life Supper Club v54 for Netlify preview"
+          git push origin HEAD:refs/heads/grand-life-v2
