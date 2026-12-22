@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Grand Life • Supper Club</title>
+<meta name="theme-color" content="#fff3df">
+<link rel="manifest" crossorigin="use-credentials" href="/manifest.webmanifest?v=ios-seal">
+<link rel="apple-touch-icon" sizes="120x120" href="/apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="167x167" href="/apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/gl-tab-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/gl-tab-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/gl-tab-48.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/gl-tab-64.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/gl-tab.svg">
+<meta name="apple-mobile-web-app-title" content="Grand Life">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="style.css?v=worldback1">
+</head><body>
+<header><nav class="wrap"><button class="brand" id="home" aria-label="Grand Life Supper Club home">
+<img src="grand-life-logo.png" width="456" height="126" alt="Grand Life Supper Club"></button>
+<div class="actions"><button id="worlds" data-i="globe">Worlds</button><button id="mapTab" aria-label="Map" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Map</button><button id="aboutTab" aria-pressed="false" aria-controls="about" aria-label="About"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5.5M12 7.6v.2"/></svg>About</button><button id="saved" data-i="heart">Saved</button><button id="random" data-i="dice">Surprise me</button><button id="manage" aria-label="Collection settings" ><img src="/apple-touch-icon-180x180.png" fetchpriority="high" width="144" height="144" alt=""></button></div></nav><div class="club-band">Social Worlds <span aria-hidden="true">✦</span> Good Times <span aria-hidden="true">✦</span> Always Grand</div></header>
+<main><div class="views plan-tabs" role="group" aria-label="Supper views"><button id="catalogTab" aria-pressed="true">All suppers</button><button id="planTab" aria-pressed="false" data-i="calendar">Meal Prep</button></div>
+<section class="wrap" id="planner" hidden></section>
+<section id="about" class="wrap" hidden aria-labelledby="aboutTitle">
+<div class="aboutStory">
+<h1 id="aboutTitle">Hospitality for <em>imaginary worlds.</em></h1>
+<p>Grand Life Supper Club is a collection of places you can visit from your dining room. We dream up the venues. You bring the people.</p>
+<p>Tonight, you’re in a red vinyl booth at Bongo Jacks, a Palm Springs steakhouse where the martinis are cold and the crooners are on the record player. Tomorrow, you’re sharing clam pasta by the water at Zissou’s.</p>
+<p>Each supper pairs a menu with a playlist and a plan for getting it all on the table. Pick a world, press play, and pull up an extra chair.</p>
+<button class="apply" data-gallery>Explore the worlds <span aria-hidden="true">→</span></button>
+</div>
+<button class="aboutPoster" data-zoom="art/0-160" aria-label="Enlarge Grand Life Universe illustration"><img src="art/0-160.webp" loading="lazy" width="1500" height="1000" alt="Welcome to the Grand Life Universe. A vintage illustrated map connecting a poolside lounge, desert diner, roadside motel and seaside tiki bar."></button>
+</section>
+<section class="hero wrap">
+<h1>What’s for <em>supper?</em></h1>
+<form id="bar"><label id="term">Search<input id="q" type="search" placeholder="Supper, dish or world" autocomplete="off"></label>
+<button type="button" data-f="11">Month<small>Any month</small></button><button type="button" data-f="18">Meal<small>Any meal</small></button><button type="button" data-f="19">Cuisine<small>Any cuisine</small></button><button aria-label="Search suppers" id="go" data-i="search"></button></form>
+<div id="chips"></div><div id="selected"></div></section>
+<section class="wrap" id="results"><div id="worldNav" role="navigation" aria-label="World navigation" hidden><button id="backWorld">← Back to Worlds</button><button id="allSuppers">↑ All suppers</button></div><div id="feature"></div><div class="heading"><h2 id="count" aria-live="polite">Loading suppers…</h2><div class="views" role="group" aria-label="Card artwork"><button id="food" aria-pressed="true">Club Scenes</button><button id="illustrated" aria-pressed="false">Menu Prints</button><button id="covers" aria-pressed="false">Record Sleeves</button></div><label id="sorting"><span id="sorticon"></span><select aria-label="Sort suppers" id="order"><option value="mix">Club picks</option><option value="az">Supper A–Z</option><option value="world">World A–Z</option><option value="month">By month</option></select><span id="chev"></span></label></div>
+<div id="grid"></div><button id="more">Show more suppers</button></section></main>
+<footer class="wrap"><span>Social worlds. Good times. Always grand.</span><button id="source">Collection settings</button></footer>
+<nav class="dock" aria-label="Supper club"><button id="browse" data-i="search">Explore</button><button id="atlas" data-i="globe">Worlds</button><button id="mapDock" aria-label="Map" aria-haspopup="dialog"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>Map</button><button id="aboutDock" aria-pressed="false" aria-controls="about"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5.5M12 7.6v.2"/></svg>About</button><button id="liked" data-i="heart">Saved</button><button id="roll" data-i="dice">Shuffle</button></nav>
+<dialog id="zoom" aria-label="Artwork"></dialog><dialog id="panel"></dialog><dialog id="kitchen" aria-label="Cooking guide"></dialog><div id="toast" role="status"></div>
+<script src="portions.js?v=party1" defer></script><script src="app.js?v=worldback1" defer></script><script defer src="atlas.js"></script></body></html>
+

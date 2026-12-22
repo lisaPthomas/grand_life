@@ -1,0 +1,18 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="45 47 169 169">
+<title>Grand Life</title>
+<defs>
+<path id="burst" d="M92 63 122 89 145 59 154 95 194 87 174 118 209 133 176 147 192 178 153 168 142 201 121 173 90 196 89 159 50 154 78 129 54 101 89 100Z"/>
+<linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff4822"/><stop offset="1" stop-color="#d3270c"/></linearGradient>
+<linearGradient id="gold" x2=".15" y2="1"><stop stop-color="#ffdf52"/><stop offset="1" stop-color="#ff9c0b"/></linearGradient>
+</defs>
+
+<g stroke-linejoin="round" stroke="#140f0b">
+<use xlink:href="#burst" y="3" stroke-width="6"/>
+<use xlink:href="#burst" stroke="#ffe5a4" stroke-width="7"/>
+<use xlink:href="#burst" stroke-width="4"/>
+<use xlink:href="#burst" stroke="#ffab18" stroke-width="1.6"/>
+<use xlink:href="#burst" transform="translate(130 130) scale(.955) translate(-130 -130)" fill="url(#red)" stroke-width="1.9"/>
+<g transform="translate(129 129) scale(1.13) translate(-129 -129)" stroke-width="3.3" fill="url(#gold)">
+<path d="M128 105V121L119 122C118 116 114 115 111 115C98 115 98 142 110 142Q115 142 116 135H110V126H131V135H128V154H121L119 151Q114 154 108 154C77 154 77 104 109 104Q115 104 120 107L121 105Z"/>
+<path d="M133 106L156 106V113L153 115L152 141L160 141L163 136L169 135L166 155L133 154V147L136 145V115L133 113Z"/>
+</g></g></svg>
