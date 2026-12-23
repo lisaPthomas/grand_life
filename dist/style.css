@@ -794,3 +794,17 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 
 .weekly-list .weekly-scope{margin:8px 0 14px;color:var(--mute)}
 .weekly-list .party select{max-width:55%}
+
+/* Destination-only Polaroids: retain the photography and replace the printed
+   bottom logo with a legible handwritten note on the original paper texture. */
+.worldPolaroid{display:block;width:100%;position:relative}
+.worldPrint{display:block;position:relative;width:100%;aspect-ratio:550/676;container-type:inline-size;isolation:isolate;overflow:hidden;background:#f5e7cd;border-radius:4px;box-shadow:0 3px 6px #34230b22}
+.escapeCard .worldPolaroid{display:grid;place-items:center;aspect-ratio:1;background:#eee2c8;border-radius:7px;box-shadow:0 3px 7px #34230b21}
+.escapeCard .worldPrint{width:81.3609467%;height:100%;box-shadow:none}
+#records .worldPrint img,.escapeCard .worldPrint img{display:block;width:100%;height:100%;aspect-ratio:550/676;object-fit:contain;background:transparent;box-shadow:none;border-radius:0;clip-path:inset(0 0 17.56% 0);transform:none}
+#records button:hover .worldPrint{transform:translateY(-4px)}
+#records button:hover .worldPrint img{transform:none}
+/* The lower 23px of each original card are unprinted, aged paper. Stretch
+   that portion only to make a naturally textured blank writing area. */
+#records .worldNote,.escapeCard .worldNote{position:absolute;inset:82.44% 0 0;display:flex;justify-content:center;align-items:center;text-align:center;padding:3% 4%;background-color:#f5e7cd;background-image:var(--world-paper);background-size:100% 2940%;background-position:center bottom;background-repeat:no-repeat}
+#records .worldNoteInk,.escapeCard .worldNoteInk{display:block;max-width:100%;font-family:Letter,"Bradley Hand",cursive;font-weight:700;font-size:clamp(12px,9.8cqw,31px);line-height:.94;letter-spacing:-.012em;color:#282820;transform:rotate(-1.5deg);text-shadow:.15px 0 currentColor;overflow-wrap:normal}
