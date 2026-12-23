@@ -295,7 +295,6 @@ header #aboutTab[aria-pressed=true]{color:#ac3319}
 
 /* Club Scenes only, including the carousel, Meal Prep and enlarged artwork. */
 img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
-#grid .card-drink{max-width:calc(100% - 43px);box-sizing:border-box;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-align:left}
 
 /* Supper detail */
 #panel.detail[open]{
@@ -472,7 +471,6 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 .collectionTrack .world-card { display: flex; flex-direction: column; min-width: 0; }
 .collectionTrack .world-card .card { height: auto; flex: 1; }
 .collectionTrack .card .dish { display: block; white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.35; margin-bottom: 9px; }
-.collectionTrack .card-drink { max-width: calc(100% - 43px); box-sizing: border-box; line-height: 1.3; white-space: normal; overflow-wrap: anywhere; text-align: left; }
 .collectionTrack .pips button { width: clamp(26px,7vw,34px); height: 38px; }
 .collectionTrack .reel { flex: none; overflow-x: hidden; }
 .collectionTrack .like { bottom: 0; }
@@ -813,29 +811,21 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 @media(max-width:760px){header #cartButton{display:none}.dock{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .views.plan-tabs{max-width:calc(100% - 24px)}
 .views.plan-tabs button{white-space:nowrap}
-.supper-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));min-width:0}
-.club-action{display:flex;position:relative;min-width:0;gap:5px;color:var(--ink);border-radius:0}
-.club-action strong{font-size:12px;font-weight:700}
-.club-action span{min-width:0}
-.club-action:hover{background:#173f3509;color:var(--ink)}
-.club-action.action-save.on{color:var(--hot)}
+/* Compact, independently selectable supper icons. */
+.supper-actions{display:grid;grid-template-columns:repeat(3,minmax(0,44px));gap:5px;max-width:100%;min-width:0}
+.club-action{display:flex;position:relative;min-width:0;height:44px;padding:0;gap:0;color:var(--ink);border:1px solid var(--line);border-radius:50%;background:#fff9ec}
+.club-action:hover{background:#eee4d0;border-color:var(--ink);color:var(--ink)}
+.club-action.action-save.on{color:var(--hot);border-color:#e8b6a1;background:#ffebde}
 .club-action.action-save.on .heart{fill:currentColor}
-.club-action.action-cart.on{color:var(--ink);background:#173f3510}
-.club-action.action-trophy.on{color:#936a17}
-.club-action.action-trophy.on .trophy{fill:#fab42a;stroke:#936a17}
-.club-action:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
-.card-actions{margin-top:10px;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff9ec80}
-.card-actions .club-action{padding:7px 2px;min-height:44px}
-.card-actions .club-action+.club-action{border-left:1px solid var(--line)}
-#grid .card-drink,.collectionTrack .card-drink{max-width:100%}
-#panel.detail .detail-actions{margin:0 0 22px;border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#fff9ec}
-.detail-actions .club-action{padding:11px 5px;min-height:68px;gap:8px;text-align:left}
-.detail-actions .club-action+.club-action{border-left:1px solid var(--line)}
-.detail-actions strong{font-size:14px;display:block;line-height:1.2}
-.detail-actions small{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:3px;line-height:1.2}
-.detail-actions .action-cart{background:#173f350a}
-.detail-actions .action-cart.on{background:var(--ink);color:var(--bg)}
-.detail-actions .action-cart.on small{color:#fff3dfb0}
+.club-action.action-cart.on{color:var(--bg);border-color:var(--ink);background:var(--ink)}
+.club-action.action-trophy.on{color:#835b0c;border-color:#d6ad50;background:#ffecb9}
+.club-action.action-trophy.on .trophy{fill:#fab42a;stroke:#835b0c}
+.club-action:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+.card-actions{margin-top:4px}
+article:has(>.card-actions){display:flex;flex-direction:column}
+article:has(>.card-actions)>.card{height:auto;flex:1}
+#panel.detail .detail-actions{margin:0 0 20px;grid-template-columns:repeat(3,minmax(0,48px));gap:8px}
+.detail-actions .club-action{height:48px}
 /* Cart uses the selected Monday, not a permanent bookmark. */
 #panel.cart-panel[open]{width:min(650px,94vw)}
 .cart-panel .row{border-bottom:3px solid var(--hot)}
@@ -921,19 +911,11 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 .log-submit{background:var(--ink);color:var(--bg);min-height:48px}
 .log-back,.remove-memory{margin:8px auto 0;min-height:40px;display:flex}
 .remove-memory{color:var(--hot)}
-@media(max-width:900px){
- .card-actions .club-action{flex-direction:column;gap:2px;padding:6px 1px}
- .card-actions strong{font-size:10px}
-}
 @media(max-width:760px){
  .views.plan-tabs{width:max-content}
  .views.plan-tabs button{padding:9px 10px;font-size:12px;gap:4px}
  .views.plan-tabs button svg{width:15px}
  #panel.detail .detail-actions{margin-bottom:16px}
- .detail-actions .club-action{min-height:64px;padding:8px 4px;gap:5px}
- .detail-actions strong{font-size:12px}
- .detail-actions small{font-size:10px}
- .detail-actions svg{width:19px}
  #panel.cart-panel[open]{width:100%;max-height:calc(94dvh - env(safe-area-inset-top))}
  .cart-panel .inner{padding:15px 18px 16px}
  .cart-item{grid-template-columns:63px minmax(0,1fr) auto;gap:10px}
@@ -958,8 +940,6 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 }
 @media(max-width:380px){
  .views.plan-tabs button{padding:8px 8px;font-size:11px}
- .detail-actions .club-action{flex-direction:column;gap:4px;text-align:center;min-height:72px}
- .detail-actions small{font-size:9px}
  .cart-copy h3{font-size:20px}
  .cart-remove{font-size:11px}
  .plan-source button{font-size:13px;padding:8px 12px}
@@ -989,8 +969,4 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
  .trophy-stats{margin-top:14px;padding-top:12px}
  .trophy-heading{gap:8px;margin:18px 0 12px}
  .trophy-stats span{font-size:11px;line-height:1.25}
-}
-@media(max-width:550px){
- .detail-actions .club-action{flex-direction:column;gap:4px;text-align:center;min-height:70px}
- .detail-actions small{font-size:10px}
 }

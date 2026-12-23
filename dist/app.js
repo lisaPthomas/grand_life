@@ -61,12 +61,10 @@ function trophyEntries(r){return trophies.filter(entry=>entry.supper===r.id)}
 function actionButton(r,kind,large=false){
  const inCart=cartIds().has(r.id),tried=trophyEntries(r).length,savedIt=saved.has(r.id)
  const state=kind==='save'?savedIt:kind==='cart'?inCart:tried>0
- const title=kind==='save'?(savedIt?'Saved':'Save'):kind==='cart'?(inCart?'In cart':large?'Add to cart':'Cart'):(tried?(large?'Log again':'Tried'):large?'Log supper':'Trophy')
- const label=kind==='save'?(savedIt?'Remove '+r.col[1]+' from saved':'Save '+r.col[1]):kind==='cart'?(inCart?'View cart — '+r.col[1]+' added':'Add '+r.col[1]+' to cart for '+weekLabel()):(tried?'Log another visit to ':'Log supper or party: ')+r.col[1]
+ const label=kind==='save'?(savedIt?'Remove '+r.col[1]+' from saved':'Save '+r.col[1]):kind==='cart'?(inCart?'View cart for '+weekLabel()+' — '+r.col[1]+' added':'Add '+r.col[1]+' to cart for '+weekLabel()):(tried?'Log another visit to ':'Log supper or party: ')+r.col[1]
  const data=kind==='save'?'like':kind==='cart'?'cart-add':'trophy-add'
  const pic=kind==='save'?'heart':kind==='cart'?'cart':'trophy'
- const detail=large?(kind==='cart'?weekLabel():kind==='trophy'?(tried?tried+' logged':'Tried it?'):'For someday'):''
- return `<button type="button" data-${data}="${r.i}" class="club-action action-${kind}${state?' on':''}" ${kind==='save'?'aria-pressed="'+state+'"':kind==='trophy'||inCart?'aria-haspopup="dialog"':''} aria-label="${esc(label)}" title="${esc(label)}">${icon(pic,large?22:17)}<span><strong>${title}</strong>${detail?'<small>'+esc(detail)+'</small>':''}</span></button>`
+ return `<button type="button" data-${data}="${r.i}" class="club-action action-${kind}${state?' on':''}" ${kind==='save'?'aria-pressed="'+state+'"':kind==='trophy'||inCart?'aria-haspopup="dialog"':''} aria-label="${esc(label)}" title="${esc(label)}">${icon(pic,large?24:21)}</button>`
 }
 function supperActions(r,large=false){
  return '<div class="supper-actions '+(large?'detail-actions':'card-actions')+'" role="group" aria-label="Supper actions">'+['save','cart','trophy'].map(k=>actionButton(r,k,large)).join('')+'</div>'
@@ -203,8 +201,7 @@ function refreshClubPicks(){
 }
 function cardMenuSummary(r){
  const plates=[r.col[7],r.col[6]].map(shortDish).filter(Boolean).join(' + ')
- const drink=shortDish(r.col[3])
- return '<span class="dish">'+esc(plates)+'</span>'+(drink?'<span class="season card-drink">'+esc(drink)+'</span>':'')
+ return plates?'<span class="dish">'+esc(plates)+'</span>':''
 }
 function render(reset=true){
 if(reset)limit=24
