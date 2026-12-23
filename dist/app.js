@@ -1074,21 +1074,83 @@ async function weeklyShop(){
    return res.json()
   }))
   if(!target.isConnected)return
-  function item(storage,idx,name){
-   const checked=read(storage,[]).includes(idx)
-   return `<label><input type="checkbox" data-idx="${items.push({storage,idx})-1}" ${checked?'checked':''}><span>${esc(name)}</span></label>`
+  const groups=Groceries.sections.map(()=>[])
+  function item(storage,idx,name,source){
+   const id=items.push({storage,idx,name,source,checked:read(storage,[]).includes(idx)})-1
+   groups[Groceries.section(name)].push(id)
   }
-  target.innerHTML='<p>Grouped by supper. Add up shared ingredients across nights. Checkmarks sync with each Weeknight list.</p>'+meals.map((r,j)=>{
+  const summary=meals.map((r,j)=>{
    const page=weeknightPage(sets[j],1,r),storage='checked-'+guides[r.id][1]+'-'+page.id+(page.scaled?'-'+adults(r):'')
-   const kids=familyPlan(r)
-   const adultList=page.lines.map(([h,line],idx)=>h?'<h4>'+esc(line)+'</h4>':item(storage,idx,line)).join('')
-   return `<details ${j===0?'open':''}><summary>${j+1}. ${esc(r.col[1])} · ${adults(r)} adults${kids?' + 2 kids':''}</summary>${sets[j].some(x=>x.adapted)?'<p>Includes estimated quantities for a menu adaptation.</p>':''}${adultList}${kids?'<h4>Baby Grand · set aside or top up</h4>'+kids.items.map((x,k)=>item('family-list-'+r.id,k,x)).join(''):''}</details>`
+   const kids=familyPlan(r),title=r.col[1]
+   let dish='',optional=false
+   page.lines.forEach(([h,line],idx)=>{
+    if(h){dish=line.replace(/^(Main|Side) · /,'');optional=false;return}
+    if(/^0\d\s*\/{1,2}\s+/.test(line))return
+    if(/^Optional:$/i.test(line)){optional=true;return}
+    item(storage,idx,line,title+' · '+dish+(optional?' · Optional':''))
+   })
+   if(kids)kids.items.forEach((line,idx)=>item('family-list-'+r.id,idx,line,title+' · Baby Grand · '+(kids.check.includes(idx)?'Check first':'Set aside or top up')))
+   return '<li>'+esc(title)+' · '+adults(r)+' adults'+(kids?' + 2 kids':'')+(sets[j].some(x=>x.adapted)?' · Estimated amounts':'')+'</li>'
   }).join('')
-  target.onchange=e=>{
-   if(!e.target.matches('input[data-idx]'))return
-   const {storage,idx}=items[+e.target.dataset.idx],checked=new Set(read(storage,[]))
-   e.target.checked?checked.add(idx):checked.delete(idx);save(storage,[...checked])
+  const header=panel.querySelector('.row')
+  header.insertAdjacentHTML('beforeend','<div class="aisle-nav"><select aria-label="Jump to grocery section"></select><button type="button" aria-pressed="false">Remaining</button><output></output><progress aria-label="Shopping progress" max="'+items.length+'"></progress></div>')
+  const jump=header.querySelector('select'),toggle=header.querySelector('[aria-pressed]')
+  const collator=new Intl.Collator('en',{sensitivity:'base'})
+  target.innerHTML='<details><summary>'+meals.length+' suppers · View servings</summary><ul>'+summary+'</ul></details>'+
+   '<p>Checkmarks sync with each Weeknight list. Add quantities for repeated ingredients.</p>'+
+   '<p hidden class="all-done">Everything’s checked off. Turn off Remaining to see the full list.</p>'+
+   groups.map((ids,i)=>{
+    if(!ids.length)return ''
+    ids.sort((a,b)=>collator.compare(Groceries.sortName(items[a].name),Groceries.sortName(items[b].name)))
+    return '<section data-aisle="'+i+'"><h3 tabindex="-1">'+Groceries.sections[i]+'<small></small></h3>'+
+     ids.map(id=>{
+      const row=items[id]
+      return '<label><input type="checkbox" data-idx="'+id+'" '+(row.checked?'checked':'')+'><span>'+esc(row.name)+'<small>'+esc(row.source)+'</small></span></label>'
+     }).join('')+'</section>'
+   }).join('')
+  const boxes=[...target.querySelectorAll('input')]
+  function refresh(){
+   const remaining=toggle.getAttribute('aria-pressed')==='true'
+   const count=boxes.filter(box=>box.checked).length
+   header.querySelector('output').textContent=count+' of '+boxes.length+' checked'
+   header.querySelector('progress').value=count
+   target.querySelector('.all-done').hidden=!remaining||count!==boxes.length
+   jump.replaceChildren(new Option('Jump to section…',''),new Option('Back to top','top'))
+   for(const section of target.querySelectorAll('section')){
+    const rows=section.querySelectorAll('input'),left=section.querySelectorAll('input:not(:checked)').length
+    for(const box of rows)box.parentElement.hidden=remaining&&box.checked
+    section.hidden=remaining&&!left
+    section.querySelector('h3 small').textContent=left?left+' left':'Done'
+    const i=section.dataset.aisle
+    if(!section.hidden)jump.add(new Option(Groceries.sections[i]+' · '+left+' left',i))
+   }
   }
+  toggle.onclick=()=>{
+   toggle.setAttribute('aria-pressed',toggle.getAttribute('aria-pressed')!=='true')
+   refresh()
+  }
+  jump.onchange=()=>{
+   const heading=target.querySelector('[data-aisle="'+jump.value+'"] h3')
+   if(heading){
+    const top=getComputedStyle(header).position==='sticky'?header.getBoundingClientRect().bottom:panel.getBoundingClientRect().top
+    panel.scrollTop+=heading.getBoundingClientRect().top-top-10
+    heading.focus({preventScroll:true})
+   }else panel.scrollTop=0
+   jump.value=''
+  }
+  target.onchange=e=>{
+   const box=e.target
+   if(!box.matches('input[data-idx]'))return
+   const {storage,idx}=items[box.dataset.idx],checked=new Set(read(storage,[]))
+   box.checked?checked.add(idx):checked.delete(idx)
+   save(storage,[...checked])
+   refresh()
+   if(box.parentElement.hidden){
+    const next=boxes.slice(boxes.indexOf(box)+1).find(el=>!el.checked)
+    ;(next||toggle).focus({preventScroll:true})
+   }
+  }
+  refresh()
  }catch{target.innerHTML='<p>Couldn’t load the shopping list. Please reopen it to try again.</p>'}
 }
 
