@@ -541,9 +541,13 @@ function renderRecipes(area,page,key){
  }
  const first=Math.max(0,groups.findLastIndex(g=>g.i<page.start))
  const targets=groups.slice(first)
+ connectGuideJump(book,targets,'Jump to a recipe')
+}
+
+function connectGuideJump(book,targets,prompt){
  if(targets.length<2)return
  const bar=kitchen.querySelector('.row')
- bar.insertAdjacentHTML('beforeend','<select class="recipe-jump" aria-label="Jump to a recipe"><option value="">Jump to a recipe…</option><option value="top">Back to top</option>'+
+ bar.insertAdjacentHTML('beforeend','<select class="recipe-jump" aria-label="'+prompt+'"><option value="">'+prompt+'…</option><option value="top">Back to top</option>'+
   targets.map(g=>'<option value="'+g.i+'">'+esc(g.line)+'</option>').join('')+'</select>')
  const jump=bar.querySelector('.recipe-jump')
  jump.onchange=()=>{
@@ -555,6 +559,90 @@ function renderRecipes(area,page,key){
   }else kitchen.scrollTop=0
   jump.value=''
  }
+}
+
+function guideRows(page,shopping,weeknight){
+ let notes=false,started=weeknight
+ return page.lines.map(([level,line],i)=>{
+  const row={line,i,type:'text'}
+  if(/^📌 Chat Title$/i.test(line)&&page.lines.at(-1)[1]==='Copy title')return {...row,type:'end'}
+  if(/^(?:0 (?:of|\/) ?\d+ (?:tasks? |items? )?(?:completed?|checked)|0\/\d+ complete|reset checklist|kitchen progress|interactive prep checklist|previousnext phase|adjust dinner time below)$/i.test(line))return null
+  const time=/^\d{1,2}(?::\d\d)?\s*[ap]m(?:\s*[•·–—-].*)?$/i.test(line)
+  const aisle=shopping&&!weeknight&&line.length<58&&(
+   /^\p{Extended_Pictographic}\uFE0F?\s*\p{L}/u.test(line)||
+   /^(produce|fresh produce|meat|seafood|pantry|dairy|dairy & eggs|bakery|bar|frozen|beverages|dry goods|shopping notes):?$/i.test(line))
+  const timeLabel=!shopping&&i>0&&/^\d{1,2}(?::\d\d)?\s*[ap]m$/i.test(page.lines[i-1][1])&&/[.!]$/.test(page.lines[i+1]?.[1]||'')
+  const phase=!shopping&&/^(?:the )?(?:night before|day before|morning of|day of|guests arrive|earlier in the day|\d+(?:[–-]\d+)? (?:minutes|hours) before(?: dinner| guests)?)$/i.test(line)
+  if(level===3)return row
+  if(level===2||(!shopping&&time))return {...row,type:'time'}
+  if(!level&&timeLabel&&line.length<48&&!/[.!]$/.test(line))return {...row,type:'subtitle'}
+  if(level===1||aisle||phase){
+   notes=/shopping notes|specialty ingredient guide|estimated cost|budget breakdown|purchasing tips|hosting notes|field notes|contingency plan|atmosphere/i.test(line)
+   started=true
+   return {...row,type:'heading'}
+  }
+  if(shopping){
+   if(i>=page.start&&(weeknight||!notes&&line.length<165&&!(line.length>65&&/[.!]$/.test(line))&&!/^(note|tip|gl note|serves|for [468] |optional:|you.ll|i.d |if you|this )/i.test(line)))row.type='check'
+  }else if(!notes&&(started||i>=page.start)&&!/:$/.test(line)&&(
+   weeknight||/[.!]$/.test(line)&&!/^([\w ]+?:|“|https?:|if |note |tip |this |the |you |i |we )/i.test(line)||
+   /^(?:bake|prep|start|set|preheat|cook|check|serve|mix|finish|pour|chill|reheat|cool|make|roast|wash|slice|whisk|prepare|garnish|plate|assemble|bring|remove|add|heat|warm|cover|transfer|put|toss|stir|combine|dry brine)\s/i.test(line)
+  ))row.type='check'
+  return row
+ }).filter(Boolean)
+}
+
+function renderChecklist(area,page,shopping,weeknight,key){
+ const done=new Set(read(key,[])),groups=[]
+ let html='',inList=false
+ for(const {type,i,line} of guideRows(page,shopping,weeknight)){
+  if(type==='end')break
+  if(type!=='check'&&inList){html+='</ul>';inList=false}
+  const value=esc(line)
+  if(type==='heading'){
+   if((i>0||weeknight||page.start===0)&&line.length<90&&!/^(?:GL )?(?:shopping|game plan)\s*(?:list)?\s*\/\//i.test(line))groups.push({i,line})
+   html+='<h3 tabindex="-1" data-dish="'+i+'">'+value+'</h3>'
+  }else if(type==='time'){
+   if(!shopping&&line.length<60)groups.push({i,line})
+   html+='<div class="timing" tabindex="-1" data-dish="'+i+'">'+value+'</div>'
+  }else if(type==='subtitle')html+='<h4>'+value+'</h4>'
+  else if(type==='check'){
+   if(!inList){html+='<ul>';inList=true}
+   html+='<li><label><input type="checkbox" value="'+i+'" '+(done.has(i)?'checked':'')+'><span>'+value+'</span></label></li>'
+  }else html+='<p>'+value+'</p>'
+ }
+ if(inList)html+='</ul>'
+ const book=document.createElement('div')
+ book.className='recipe-book checklist '+(shopping?'groceries':'timeline')
+ book.innerHTML=html
+ area.append(book)
+ const boxes=[...book.querySelectorAll('input')]
+ const first=shopping?Math.max(0,groups.findLastIndex(g=>g.i<=page.start)):0
+ const targets=groups.slice(first)
+ connectGuideJump(book,targets,shopping?'Jump to a section':'Jump to a stage')
+ if(!boxes.length)return
+ const unit=shopping?'items':'tasks'
+ book.insertAdjacentHTML('afterbegin','<div class="check-summary"><output></output><button type="button" class="under" id="uncheck">Clear checks</button><progress aria-label="'+(shopping?'Shopping':'Cooking')+' progress" max="'+boxes.length+'"></progress></div>')
+ const reset=book.querySelector('#uncheck')
+ function update(){
+  const count=boxes.filter(box=>box.checked).length
+  book.querySelector('output').textContent=count+' of '+boxes.length+' '+unit+' checked'
+  book.querySelector('progress').value=count
+  reset.disabled=!count
+ }
+ book.onchange=e=>{
+  const i=Number(e.target.value)
+  if(e.target.checked)done.add(i)
+  else done.delete(i)
+  save(key,[...done])
+  update()
+ }
+ reset.onclick=()=>{
+  boxes.forEach(box=>box.checked=false)
+  done.clear()
+  save(key,[])
+  update()
+ }
+ update()
 }
 
 let kitchenRequest=0
@@ -587,26 +675,9 @@ async function openKitchen(r,k,refocus=false){
    return
   }
   if(k===0)return renderRecipes(area,page,'prep-'+doc+'-'+page.id+'-'+adults(r))
-  const storage='checked-'+doc+'-'+page.id+(page.scaled?'-'+adults(r):''),done=new Set(read(storage,[]))
-  let checks=0
-  const html=page.lines.map(([heading,line],idx)=>{
-   let value=esc(line)
-   if(heading===3)return '<p>'+value+'</p>'
-   if(heading>=2)return '<div class="timing">'+value+'</div>'
-   if(heading)return '<h3>'+value+'</h3>'
-   if(/^(ingredients|method|instructions|directions|make it|preparation|to serve|assembly|garnish|equipment|steps|to finish|to make|to assemble):?$/i.test(line))return '<h4>'+value+'</h4>'
-   if(k===1 && idx>=page.start && (weeknight||line.length<165 && !/^(note|tip|gl note|serves|for [468] |optional:|you.ll|i.d |if you|this )/i.test(line))){
-    checks++
-    return '<label><input type="checkbox" value="'+idx+'" '+(done.has(idx)?'checked':'')+'><span>'+value+'</span></label>'
-   }
-   return '<p>'+value+'</p>'
-  }).join('')
-  area.insertAdjacentHTML('beforeend',html+(checks?'<button class="under" id="uncheck">'+(weeknight?'Clear weeknight checks':familyPlan(r)?'Clear full supper checks':'Uncheck all items')+'</button>':''))
-  if(checks){
-   area.onchange=e=>{if(e.target.type!=='checkbox'||e.target.hasAttribute('data-family-item'))return
-    let item=+e.target.value;e.target.checked?done.add(item):done.delete(item);save(storage,[...done])}
-   $('uncheck').onclick=()=>{done.clear();save(storage,[]);area.querySelectorAll('input:not([data-family-item])').forEach(c=>c.checked=false)}
-  }
+  const storage=k===1?'checked-'+doc+'-'+page.id+(page.scaled?'-'+adults(r):''):
+   'plan-'+doc+'-'+page.id+'-'+adults(r)
+  renderChecklist(area,page,k===1,weeknight,storage)
  }catch{area.innerHTML='<p>Couldn’t load this guide. Check your connection and reopen this section.</p>'}
 }
 document.addEventListener('click',e=>{
