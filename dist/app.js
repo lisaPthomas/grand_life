@@ -56,6 +56,7 @@ function weekLabel(date=activeCartWeek()){
  const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'})
  return fmt(date)+' – '+fmt(shiftDay(date,6))
 }
+function weekYears(date){const a=date.getFullYear(),b=shiftDay(date,6).getFullYear();return a===b?String(a):a+'–'+b}
 function trophyEntries(r){return trophies.filter(entry=>entry.supper===r.id)}
 function actionButton(r,kind,large=false){
  const inCart=cartIds().has(r.id),tried=trophyEntries(r).length,savedIt=saved.has(r.id)
@@ -106,7 +107,7 @@ function setCartItem(r,add,date=activeCartWeek()){
 function openCart(){
  const date=activeCartWeek(),rows=cartSuppers(date),eligible=cartMeals(date).length
  show('<h2>Your cart</h2>',
-  '<div class="cart-week"><button data-cart-week="-1" aria-label="Previous cart week">‹</button><div><strong>'+esc(weekLabel(date))+'</strong><small>'+ (stamp(date)===stamp(monday())?'This week':date.getFullYear())+'</small></div><button data-cart-week="1" aria-label="Next cart week">›</button></div>'+
+  '<div class="cart-week"><button data-cart-week="-1" aria-label="Previous cart week">‹</button><div><strong>'+esc(weekLabel(date))+'</strong><small>'+ (stamp(date)===stamp(monday())?'This week':stamp(date)===stamp(shiftDay(monday(),7))?'Next week · '+weekYears(date):weekYears(date))+'</small></div><button data-cart-week="1" aria-label="Next cart week">›</button></div>'+
   (cartStart?'<button class="under cart-current" data-cart-week="0">Back to this week</button>':'')+
   (rows.length?'<p class="cart-intro">'+rows.length+' supper'+(rows.length===1?'':'s')+' planned for this week.</p><div class="cart-items">'+
   rows.map(r=>`<article class="cart-item"><button class="cart-thumb" data-open="${r.i}" aria-label="View ${esc(r.col[1])}"><img src="${esc(planImage(r))}.webp" alt=""></button><div class="cart-copy"><span class="world">${esc(r.col[0])}</span><h3><button data-open="${r.i}">${esc(r.col[1])}</button></h3><p>${esc(shortDish(r.col[7]||r.col[6]||r.col[5]))}</p><small>${guides[r.id]?adults(r)+' adults'+(familyPlan(r)?' · 2 kids':''):'Cooking guides unavailable'}</small></div><button class="cart-remove" data-cart-remove="${r.i}" aria-label="Remove ${esc(r.col[1])} from cart">Remove</button></article>`).join('')+'</div>'+
@@ -1161,7 +1162,7 @@ function paintPlan(){
  const current=stamp(monday())===stamp(weekStart),fromCart=planSource==='cart',count=cartSuppers(weekStart).length
  $('planner').innerHTML=`<div class="views plan-source" role="group" aria-label="Meal Prep source"><button data-plan-source="weekly" aria-pressed="${!fromCart}">Weekly picks</button><button data-plan-source="cart" aria-pressed="${fromCart}">From your cart${count?' ('+count+')':''}</button></div>
  <div class="plan-head"><div class="weekbar"><button data-week="-1" aria-label="Previous week">‹</button>
- <strong aria-live="polite">${fmt(weekStart)} – ${fmt(end)}, ${end.getFullYear()}</strong>
+ <strong aria-live="polite">${fmt(weekStart)} – ${fmt(end)}, ${weekYears(weekStart)}</strong>
  <button data-week="1" aria-label="Next week">›</button></div>
  <h1>${fromCart?'Your weekly':current?'This week’s':'Your weekly'} <em>${fromCart?'cart':'suppers'}</em></h1>
  <p>${fromCart?weekly.length+' supper'+(weekly.length===1?'':'s')+' · Weeknight recipes, shopping lists and game plans.':(weekly.length===4?'Four dinners':weekly.length+' available dinners')+' from the '+month+' menu, with Weeknight guides.'}</p>

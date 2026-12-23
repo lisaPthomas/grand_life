@@ -966,3 +966,31 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 }
 #toast{z-index:9;max-width:calc(100% - 28px);width:max-content;text-align:center;font-size:13px;box-shadow:0 4px 16px #173f3529}
 @media(max-width:760px){#toast{bottom:calc(76px + env(safe-area-inset-bottom))}}
+/* Final responsive refinements from the preview review. */
+.cart-week small{margin:3px 0 0}
+.cart-copy small{display:block;margin:4px 0 0}
+.trophy-form>label small{display:inline;margin:0;font-size:12px}
+.log-supper .world{margin:0 0 5px}
+.trophy-marquee{padding-top:22px;padding-bottom:20px}
+.trophy-emblem{width:54px;height:54px;margin-bottom:7px}
+.trophy-emblem svg{width:29px;height:29px}
+.trophy-marquee h1{font-size:clamp(38px,5vw,60px)}
+.trophy-marquee p{font-size:17px}
+.trophy-stats{margin-top:16px;padding-top:13px}
+.memory-art{aspect-ratio:1}
+.memory-art img{object-fit:contain;background:#efe4ce}
+@media(min-width:1050px){.trophy-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+@media(max-width:760px){
+ .trophy-marquee{padding:16px 10px 15px}
+ .trophy-emblem{width:48px;height:48px;margin-bottom:6px}
+ .trophy-emblem svg{width:26px;height:26px}
+ .trophy-marquee h1{font-size:clamp(28px,7.8vw,39px);margin-bottom:5px}
+ .trophy-marquee p{font-size:15px}
+ .trophy-stats{margin-top:14px;padding-top:12px}
+ .trophy-heading{gap:8px;margin:18px 0 12px}
+ .trophy-stats span{font-size:11px;line-height:1.25}
+}
+@media(max-width:550px){
+ .detail-actions .club-action{flex-direction:column;gap:4px;text-align:center;min-height:70px}
+ .detail-actions small{font-size:10px}
+}
