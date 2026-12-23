@@ -807,5 +807,5 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 /* The lower 23px of the Zissou’s original card are unprinted, aged paper.
    Reuse that one verified blank strip for every destination, so no old logo
    fragments show through on cards with inconsistent footer margins. */
-#records .worldNote,.escapeCard .worldNote{position:absolute;inset:82.44% 0 0;display:flex;justify-content:center;align-items:center;text-align:center;padding:3% 4%;background-color:#f5e7cd;background-image:url(art/destination-54.webp);background-size:100% 2940%;background-position:center bottom;background-repeat:no-repeat}
+#records .worldNote,.escapeCard .worldNote{position:absolute;inset:82.44% 0 0;display:flex;justify-content:center;align-items:center;text-align:center;padding:3% 4%;background-color:#f5e7cd;background-image:url(art/destination-54.webp);background-size:106% 2940%;background-position:center bottom;background-repeat:no-repeat}
 #records .worldNoteInk,.escapeCard .worldNoteInk{display:block;max-width:100%;font-family:Letter,"Bradley Hand",cursive;font-weight:700;font-size:clamp(12px,9.8cqw,31px);line-height:.94;letter-spacing:-.012em;color:#282820;transform:rotate(-1.5deg);text-shadow:.15px 0 currentColor;overflow-wrap:normal}
