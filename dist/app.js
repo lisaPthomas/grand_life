@@ -287,13 +287,27 @@ function openSupperFinder(){
 }
 
 let includeBaby=read('baby-grand',false)===true
+function babyControl(menu=''){
+ return '<div class="baby-grand">'+
+  '<button type="button" role="switch" id="babySwitch" aria-checked="'+includeBaby+'"'+(menu?' aria-controls="babyMenu"':'')+'>'+
+  '<span><strong>Baby Grand</strong><span class="baby-count">Kids’ menu · 2 kids</span></span><span class="baby-track" aria-hidden="true"></span></button>'+
+  menu+'</div>'
+}
+function connectBabyControl(onChange){
+ const button=$('babySwitch')
+ if(!button)return
+ button.onclick=()=>{
+  includeBaby=!includeBaby
+  button.setAttribute('aria-checked',includeBaby)
+  if($('babyMenu'))$('babyMenu').hidden=!includeBaby
+  save('baby-grand',includeBaby)
+  onChange()
+ }
+}
 function babyGrand(r){
  if(!r.baby)return ''
  const [title,...lines]=r.baby.split('\n')
- return '<section class="baby-grand">'+
-  '<button type="button" role="switch" id="babySwitch" aria-checked="'+includeBaby+'" aria-controls="babyMenu">'+
-  '<span><strong>Baby Grand</strong><span class="baby-count">Kids’ menu · 2 kids</span></span><span class="baby-track" aria-hidden="true"></span></button>'+
-  '<div id="babyMenu"'+(includeBaby?'':' hidden')+'><b>'+esc(title)+'</b>'+esc(lines.join('\n'))+'</div></section>'
+ return babyControl('<div id="babyMenu"'+(includeBaby?'':' hidden')+'><b>'+esc(title)+'</b>'+esc(lines.join('\n'))+'</div>')
 }
 const noAdultPages=new Set([3,4,151,185,188,193])
 const partySizes=new Map()
@@ -301,9 +315,11 @@ function adults(r){
  const n=partySizes.get(r.id)??read('party-'+r.id,4)
  return Portions.counts.includes(n)?n:4
 }
-function partyPicker(r,id){
+function partyPicker(r,id,count=adults(r)){
  if(!guides[r.id])return ''
- return '<label class="party" for="'+id+'"><span>Adults</span><select id="'+id+'">'+Portions.counts.map(n=>'<option value="'+n+'" '+(n===adults(r)?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'
+ return '<label class="party" for="'+id+'"><span>Adults</span><select id="'+id+'">'+
+  (count===null?'<option value="" disabled selected>Mixed</option>':'')+
+  Portions.counts.map(n=>'<option value="'+n+'" '+(n===count?'selected':'')+'>'+n+'</option>').join('')+'</select></label>'
 }
 function setAdults(r,count){
  if(!Portions.counts.includes(count))return
@@ -381,14 +397,7 @@ if($('partySize')){
  $('partySize').onchange=e=>setAdults(r,Number(e.target.value))
  if(missingWeekend)$('partySize').closest('label').style.display='none'
 }
-const babySwitch=$('babySwitch')
-if(babySwitch)babySwitch.onclick=()=>{
- includeBaby=!includeBaby
- babySwitch.setAttribute('aria-checked',includeBaby)
- $('babyMenu').hidden=!includeBaby
- save('baby-grand',includeBaby)
- updateSummary()
-}
+connectBabyControl(updateSummary)
 const toggle=panel.querySelector('.menu-toggle')
 toggle.onclick=e=>{
  const button=e.target.closest('[data-menu]')
@@ -1066,7 +1075,7 @@ function setupPlanner(){
 async function weeklyShop(){
  const meals=weekly.slice()
  show('<h2>Weekly shopping list</h2>','<p>Loading ingredients…</p>','','weekly-list')
- const target=panel.querySelector('.inner'),items=[]
+ const target=panel.querySelector('.inner')
  try{
   const sets=await Promise.all(meals.map(async r=>{
    const res=await fetch('weeknight/'+guides[r.id][0]+'.json?v=night1')
@@ -1074,6 +1083,26 @@ async function weeklyShop(){
    return res.json()
   }))
   if(!target.isConnected)return
+  const header=panel.querySelector('.row')
+  header.insertAdjacentHTML('beforeend','<div class="aisle-nav"><select aria-label="Jump to grocery section"></select><button type="button" aria-pressed="false">Remaining</button><output></output><progress aria-label="Shopping progress" max="1"></progress></div>')
+  const jump=header.querySelector('select'),toggle=header.querySelector('[aria-pressed]')
+  const count=meals.every(r=>adults(r)===adults(meals[0]))?adults(meals[0]):null
+  target.innerHTML='<div class="party-options">'+partyPicker(meals[0],'weeklyAdults',count)+babyControl()+'</div>'+
+   '<p class="weekly-scope">Changes apply to all suppers on this list.</p><div id="weeklyItems"></div>'
+  const list=$('weeklyItems')
+  const render=()=>renderWeeklyItems(list,meals,sets,header,jump,toggle)
+  $('weeklyAdults').onchange=e=>{
+   for(const r of meals)setAdults(r,Number(e.target.value))
+   render()
+  }
+  connectBabyControl(render)
+  render()
+ }catch{target.innerHTML='<p>Couldn’t load the shopping list. Please reopen it to try again.</p>'}
+}
+
+function renderWeeklyItems(target,meals,sets,header,jump,toggle){
+  const items=[]
+  const expanded=target.querySelector('details')?.open
   const groups=Groceries.sections.map(()=>[])
   function item(storage,idx,name,source){
    const id=items.push({storage,idx,name,source,checked:read(storage,[]).includes(idx)})-1
@@ -1090,11 +1119,8 @@ async function weeklyShop(){
     item(storage,idx,line,title+' · '+dish+(optional?' · Optional':''))
    })
    if(kids)kids.items.forEach((line,idx)=>item('family-list-'+r.id,idx,line,title+' · Baby Grand · '+(kids.check.includes(idx)?'Check first':'Set aside or top up')))
-   return '<li>'+esc(title)+' · '+adults(r)+' adults'+(kids?' + 2 kids':'')+(sets[j].some(x=>x.adapted)?' · Estimated amounts':'')+'</li>'
+   return '<li>'+esc(title)+' · '+adults(r)+' adults'+(kids?' + 2 kids · '+esc(kids.name):'')+(sets[j].some(x=>x.adapted)?' · Estimated amounts':'')+'</li>'
   }).join('')
-  const header=panel.querySelector('.row')
-  header.insertAdjacentHTML('beforeend','<div class="aisle-nav"><select aria-label="Jump to grocery section"></select><button type="button" aria-pressed="false">Remaining</button><output></output><progress aria-label="Shopping progress" max="'+items.length+'"></progress></div>')
-  const jump=header.querySelector('select'),toggle=header.querySelector('[aria-pressed]')
   const collator=new Intl.Collator('en',{sensitivity:'base'})
   target.innerHTML='<details><summary>'+meals.length+' suppers · View servings</summary><ul>'+summary+'</ul></details>'+
    '<p>Checkmarks sync with each Weeknight list. Add quantities for repeated ingredients.</p>'+
@@ -1108,7 +1134,9 @@ async function weeklyShop(){
       return '<label><input type="checkbox" data-idx="'+id+'" '+(row.checked?'checked':'')+'><span>'+esc(row.name)+'<small>'+esc(row.source)+'</small></span></label>'
      }).join('')+'</section>'
    }).join('')
+  if(expanded)target.querySelector('details').open=true
   const boxes=[...target.querySelectorAll('input')]
+  header.querySelector('progress').max=boxes.length||1
   function refresh(){
    const remaining=toggle.getAttribute('aria-pressed')==='true'
    const count=boxes.filter(box=>box.checked).length
@@ -1151,7 +1179,7 @@ async function weeklyShop(){
    }
   }
   refresh()
- }catch{target.innerHTML='<p>Couldn’t load the shopping list. Please reopen it to try again.</p>'}
+
 }
 
 // World pages keep local artwork choices until a new world or edition is selected.
