@@ -186,7 +186,7 @@ function babyGrand(r){
  const [title,...lines]=r.baby.split('\n')
  return '<section class="baby-grand">'+
   '<button type="button" role="switch" id="babySwitch" aria-checked="'+includeBaby+'" aria-controls="babyMenu">'+
-  '<span><strong>Baby Grand</strong> Kids’ menu</span><span class="baby-track" aria-hidden="true"></span></button>'+
+  '<span><strong>Baby Grand</strong><span class="baby-count">Kids’ menu · 2 kids</span></span><span class="baby-track" aria-hidden="true"></span></button>'+
   '<div id="babyMenu"'+(includeBaby?'':' hidden')+'><b>'+esc(title)+'</b>'+esc(lines.join('\n'))+'</div></section>'
 }
 const noAdultPages=new Set([3,4,151,185,188,193])
@@ -204,6 +204,7 @@ function setAdults(r,count){
  partySizes.set(r.id,count)
  save('party-'+r.id,count)
  if($('partySize'))$('partySize').value=String(count)
+ if($('planningSummary'))$('planningSummary').textContent=planningSummary(r,!!panel.querySelector('[data-menu=weeknight][aria-pressed=true]'))
 }
 function partyNote(r,k,page,weeknight){
  const n=adults(r)
@@ -219,19 +220,43 @@ function partyNote(r,k,page,weeknight){
 }
 
 function menuToggle(){
- return '<div class="views menu-toggle" role="group" aria-label="Supper menu">'+
+ return '<div class="views menu-toggle" role="group" aria-label="Cooking style">'+
   '<button data-menu="weeknight" aria-controls="supperMenu" aria-pressed="false">Weeknight</button>'+
   '<button data-menu="weekend" aria-controls="supperMenu" aria-pressed="true">Weekend</button></div>'
 }
+// Give the dish name visual priority without losing any of the sheet's details.
+function menuItem(c,label,j){
+ const value=c[j]
+ if(!value)return ''
+ const boundary=value.search(/\n|\s+\(/)
+ const title=boundary<0?value:value.slice(0,boundary).trim()
+ const description=boundary<0?'':value.slice(boundary).trim()
+ return '<div class="menu-item'+(j===7?' menu-main':'')+'"><span class="menu-course">'+label+'</span><strong class="menu-dish">'+esc(title)+'</strong>'+
+  (description?'<span class="menu-description">'+esc(description)+'</span>':'')+'</div>'
+}
 function supperMenu(r,weeknight){
  const c=r.col
- const courses=weeknight?[['Main',7],['Side',6]]:[['Starter',5],['Main',7],['Side',6],['Dessert',8]]
- const drinks=weeknight?[['Beer',9],['Wine',10]]:[['Cocktail',3],['Zero proof',4],['Beer',9],['Wine',10]]
- const group=(title,rows)=>{
-  const html=rows.map(([label,j])=>course(c,label,j)).join('')
-  return html?'<h3>'+title+'</h3>'+html:''
+ const plates=weeknight?[['Main',7],['Side',6]]:[['Main',7],['Side',6],['Starter',5],['Dessert',8]]
+ const drinks=weeknight?[['Beer pairing',9],['Wine pairing',10]]:[['Cocktail',3],['Zero proof',4],['Beer pairing',9],['Wine pairing',10]]
+ const group=(title,rows,kind)=>{
+  const html=rows.map(([label,j])=>menuItem(c,label,j)).join('')
+  return html?'<section class="menu-group '+kind+'"><h3>'+title+'</h3><div class="menu-grid">'+html+'</div></section>':''
  }
- return guideButtons(r)+group('On the menu',courses)+group(weeknight?'Pairings':'Drinks & pairings',drinks)
+ return group(weeknight?'Weeknight menu':'On the menu',plates,'menu-plates')+group(weeknight?'Pairings':'Drinks & pairings',drinks,'menu-drinks')
+}
+function planningSummary(r,weeknight){
+ const missing=!weeknight&&noAdultPages.has(guides[r.id]?.[0])
+ const parts=[weeknight?'Weeknight':'Weekend']
+ if(missing)parts.push('adult guides unavailable')
+ else if(guides[r.id])parts.push(adults(r)+' adults')
+ if(includeBaby&&r.baby)parts.push(familyPlan(r)?'2 kids':'kids’ menu only')
+ return parts.join(' · ')
+}
+function supperPlanning(r){
+ return '<section class="supper-planning" aria-labelledby="planningTitle"><h3 id="planningTitle">Plan your supper</h3>'+
+  '<div class="party-options">'+partyPicker(r,'partySize')+babyGrand(r)+'</div>'+
+  menuToggle()+'<p class="planning-summary" id="planningSummary" aria-live="polite">'+esc(planningSummary(r,false))+'</p>'+
+  (guides[r.id]?guideButtons(r):'<p>Cooking guides are not available for this supper yet.</p>')+'</section>'
 }
 function course(c,n,j){
  return c[j]?'<div class="course"><b>'+n+'</b><div>'+esc(c[j])+'</div></div>':''
@@ -239,8 +264,13 @@ function course(c,n,j){
 function detail(i,planView){
 let r=catalog[i],c=r.col,about=descriptions[norm(c[0])]
 show('<button data-like="'+i+'" class="'+(savedFlag(i)?'on':'')+'">'+icon('heart')+(savedFlag(i)?'Saved':'Save')+'</button><img class="supper-brand" src="grand-life-logo.png" alt="Grand Life Supper Club">',
-'<span class="world">'+esc(c[0])+' · '+esc(c[11])+'</span><h2>'+esc(c[1])+'</h2>'+menuToggle()+partyPicker(r,'partySize')+babyGrand(r)+soundtrack(r.playlist,c[1])+'<p class="notes">'+esc(c[2].replace(/\s*→\s*$/,'').replace(/^Field Notes:\s*/,''))+'</p><div class="tags">'+[...r.f[18],...r.f[19]].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+'<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+(about?'<details><summary>About '+esc(c[0])+'</summary>'+esc(about)+'</details>':'')+'<details><summary>All supper tags</summary>'+Object.keys(names).map(k=>course(c,names[k],k)).join('')+'</details><button id="siblings" class="under">Explore '+esc(c[0])+'</button><small>Grand Life Supper Club · AI-generated food imagery</small>','','detail')
+ '<div class="supper-heading"><span class="world">'+esc(c[0])+' · '+esc(c[11])+'</span><h2>'+esc(c[1])+'</h2>'+'<div class="tags">'+[...r.f[18],...r.f[19]].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>'+
+ '<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+supperPlanning(r)+
+ '<section class="supper-atmosphere">'+soundtrack(r.playlist,c[1])+'<p class="notes">'+esc(c[2].replace(/\s*→\s*$/,'').replace(/^Field Notes:\s*/,''))+'</p></section>'+
+ (about?'<details><summary>About '+esc(c[0])+'</summary>'+esc(about)+'</details>':'')+'<details><summary>All supper tags</summary>'+Object.keys(names).map(k=>course(c,names[k],k)).join('')+'</details><button id="siblings" class="under">Explore '+esc(c[0])+'</button><small>Grand Life Supper Club · AI-generated food imagery</small>','','detail')
 const missingWeekend=noAdultPages.has(guides[r.id]?.[0])
+const isWeeknight=()=>!!panel.querySelector('[data-menu=weeknight][aria-pressed=true]')
+const updateSummary=()=>{$('planningSummary').textContent=planningSummary(r,isWeeknight())}
 if($('partySize')){
  $('partySize').onchange=e=>setAdults(r,Number(e.target.value))
  if(missingWeekend)$('partySize').closest('label').style.display='none'
@@ -251,18 +281,22 @@ if(babySwitch)babySwitch.onclick=()=>{
  babySwitch.setAttribute('aria-checked',includeBaby)
  $('babyMenu').hidden=!includeBaby
  save('baby-grand',includeBaby)
- if(panel.querySelector('[data-menu=weeknight][aria-pressed=true]'))$('supperMenu').innerHTML=supperMenu(r,true)
+ updateSummary()
 }
 const toggle=panel.querySelector('.menu-toggle')
 toggle.onclick=e=>{
  const button=e.target.closest('[data-menu]')
  if(!button||button.getAttribute('aria-pressed')==='true')return
+ const previousTop=toggle.getBoundingClientRect().top
  for(const option of toggle.children)option.setAttribute('aria-pressed',option===button)
  if(missingWeekend&&$('partySize'))$('partySize').closest('label').style.display=button.dataset.menu==='weeknight'?'':'none'
  $('supperMenu').innerHTML=supperMenu(r,button.dataset.menu==='weeknight')
+ updateSummary()
+ if(e.isTrusted)panel.scrollTop+=toggle.getBoundingClientRect().top-previousTop
 }
 const selected=planView||individual.get(r.id)||mode
 const inner=panel.querySelector('.inner')
+inner.before(inner.querySelector('.supper-heading'))
 if(r.sleeve&&editionImage(r,'food')){
  inner.insertAdjacentHTML('beforebegin','<div class="supper-art">'+artCarousel(r,true)+'</div>')
  bindReel(panel.querySelector('.reel'),selected,!!planView)
@@ -457,6 +491,72 @@ function weeknightPage(dishes,k,r){
  return result
 }
 
+function renderRecipes(area,page,key){
+ const checked=new Set(read(key,[]))
+ const groups=[]
+ let mode='',list='',html=''
+ function closeList(){
+  if(list)html+='</'+list+'>'
+  list=''
+ }
+ for(const [i,[level,line]] of page.lines.entries()){
+  const value=esc(line),title=line.trim().replace(/:$/,'')
+  const ingredients=/^(ingredients|you['’]ll need|what you['’]ll need)$/i.test(title)
+  const method=/^(method|instructions|directions|make it|preparation|steps|make|how to make it)$/i.test(title)
+  const subheading=ingredients||method||/^(to serve|assembly|garnish|equipment|to finish|to make|to assemble)$/i.test(title)
+  if(subheading||level){
+   closeList()
+   mode=ingredients?'ul':method?'ol':''
+   if(subheading)html+='<h4>'+value+'</h4>'
+   else if(level===1){
+    groups.push({i,line})
+    html+='<h3 tabindex="-1" data-dish="'+i+'">'+value+'</h3>'
+   }else html+=level===3?'<p>'+value+'</p>':'<div class="timing">'+value+'</div>'
+   continue
+  }
+  if(/^(note|tip|gl note|optional|serves|pairing)\s*[:—]|^\d+[.)]\s/i.test(title)){
+   closeList()
+   mode=''
+  }
+  if(!mode){html+='<p>'+value+'</p>';continue}
+  if(!list){list=mode;html+='<'+list+'>'}
+  html+=mode==='ul'?'<li><label><input type="checkbox" data-prep="'+i+'" '+(checked.has(i)?'checked':'')+'><span>'+value+'</span></label></li>':'<li>'+value+'</li>'
+ }
+ closeList()
+ area.insertAdjacentHTML('beforeend','<div class="recipe-book">'+html+'</div>')
+ const book=area.querySelector('.recipe-book')
+ if(book.querySelector('[data-prep]')){
+  book.insertAdjacentHTML('afterbegin','<button type="button" class="under">Clear ingredient checks</button>')
+  book.onchange=e=>{
+   const i=Number(e.target.dataset.prep)
+   if(e.target.checked)checked.add(i)
+   else checked.delete(i)
+   save(key,[...checked])
+  }
+  book.querySelector('button').onclick=()=>{
+   checked.clear()
+   save(key,[])
+   book.querySelectorAll('input').forEach(input=>input.checked=false)
+  }
+ }
+ const first=Math.max(0,groups.findLastIndex(g=>g.i<page.start))
+ const targets=groups.slice(first)
+ if(targets.length<2)return
+ const bar=kitchen.querySelector('.row')
+ bar.insertAdjacentHTML('beforeend','<select class="recipe-jump" aria-label="Jump to a recipe"><option value="">Jump to a recipe…</option><option value="top">Back to top</option>'+
+  targets.map(g=>'<option value="'+g.i+'">'+esc(g.line)+'</option>').join('')+'</select>')
+ const jump=bar.querySelector('.recipe-jump')
+ jump.onchange=()=>{
+  const target=book.querySelector('[data-dish="'+jump.value+'"]')
+  if(target){
+   const top=getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().bottom:kitchen.getBoundingClientRect().top
+   kitchen.scrollTop+=target.getBoundingClientRect().top-top-10
+   target.focus({preventScroll:true})
+  }else kitchen.scrollTop=0
+  jump.value=''
+ }
+}
+
 let kitchenRequest=0
 async function openKitchen(r,k,refocus=false){
  const request=++kitchenRequest, [file,doc]=guides[r.id]
@@ -486,6 +586,7 @@ async function openKitchen(r,k,refocus=false){
    area.insertAdjacentHTML('beforeend',familyPlan(r)?'<p>The full supper '+sections[k].toLowerCase()+' section isn’t available yet.</p>':'<p>This section isn’t available for this supper yet.</p>')
    return
   }
+  if(k===0)return renderRecipes(area,page,'prep-'+doc+'-'+page.id+'-'+adults(r))
   const storage='checked-'+doc+'-'+page.id+(page.scaled?'-'+adults(r):''),done=new Set(read(storage,[]))
   let checks=0
   const html=page.lines.map(([heading,line],idx)=>{
