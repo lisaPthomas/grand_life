@@ -39,3 +39,17 @@ for(const id of ['advancedFilters','supperFinder','occasionCards','refineResults
 console.log('Search funnel:', result.all,'→',result.dinner,'→',result.easy,'→',result.italian.length)
 console.log('Occasions:',result.collections.map(x=>x.id+': '+x.count).join(', '))
 console.log('Combined food filters, facets, collection refinement, search and saved mode verified.')
+
+// All six occasion marks are distinct, decorative and contained by the original filter buttons.
+ctx.occasionCards={innerHTML:''}
+ctx.$=id=>id==='occasionCards'?ctx.occasionCards:null
+vm.runInContext(app.slice(app.indexOf('const occasionEmblems='),app.indexOf('function supperCard(')),ctx)
+vm.runInContext('renderOccasions()',ctx)
+const pills=ctx.occasionCards.innerHTML
+assert.equal((pills.match(/<button type="button" class="occasionCard"/g)||[]).length,6)
+assert.equal((pills.match(/<svg class="occasionEmblem"/g)||[]).length,6)
+assert.equal(new Set([...pills.matchAll(/<svg class="occasionEmblem"[\s\S]*?<\/svg>/g)].map(m=>m[0])).size,6)
+assert(!pills.includes('<img'))
+for(const collection of result.collections){assert(pills.includes('data-occasion-collection="'+collection.id+'"'));assert(pills.includes('<small>'+collection.count+' supper'))}
+assert(html.includes('<h1>What’s for <em>supper?</em></h1>'))
+console.log('Six unique decorative emblem pills, live counts, filter IDs and original headline verified.')

@@ -59,12 +59,12 @@ const filterLabels={...names,14:'Effort',17:'Craving'}
 const labelTag=(k,v)=>Number(k)===14?(effortLabels[v]||v):v
 const hasTag=(r,k,...tags)=>tags.some(t=>r.f[k]?.includes(t))
 const occasionCollections=[
- {id:'easy',title:'Easy weeknights',cover:'Radio Heart',test:r=>hasTag(r,18,'Dinner')&&hasTag(r,14,"Let's Keep It Easy","Running on Empty")},
- {id:'date',title:'Date night',cover:'Love Me Right',test:r=>hasTag(r,15,'Romantic')},
- {id:'family',title:'Family night',cover:'Take It Easy',test:r=>!!r.baby&&(hasTag(r,15,'Family Style')||hasTag(r,17,'Dad Approved'))},
- {id:'party',title:'Dinner party',cover:'Space Walker',test:r=>hasTag(r,18,'Dinner')&&hasTag(r,15,'Party','Fancy','Celebration')},
- {id:'cozy',title:'Cozy nights',cover:'All Day Rain',test:r=>hasTag(r,15,'Cozy','Rainy Day','Candlelit')||hasTag(r,12,'Cozy Fireplace','Snow Outside')},
- {id:'season',title:'This month',cover:'Jingle Jangle',test:r=>hasTag(r,11,months[new Date().getMonth()])}
+ {id:'easy',title:'Easy weeknights',test:r=>hasTag(r,18,'Dinner')&&hasTag(r,14,"Let's Keep It Easy","Running on Empty")},
+ {id:'date',title:'Date night',test:r=>hasTag(r,15,'Romantic')},
+ {id:'family',title:'Family night',test:r=>!!r.baby&&(hasTag(r,15,'Family Style')||hasTag(r,17,'Dad Approved'))},
+ {id:'party',title:'Dinner party',test:r=>hasTag(r,18,'Dinner')&&hasTag(r,15,'Party','Fancy','Celebration')},
+ {id:'cozy',title:'Cozy nights',test:r=>hasTag(r,15,'Cozy','Rainy Day','Candlelit')||hasTag(r,12,'Cozy Fireplace','Snow Outside')},
+ {id:'season',title:'This month',test:r=>hasTag(r,11,months[new Date().getMonth()])}
 ]
 const collectionById=id=>occasionCollections.find(c=>c.id===id)
 function matches(filters=chosen,omit='',context={}){
@@ -147,16 +147,24 @@ if(curated){
  for(const reel of $('grid').querySelectorAll('.reel'))bindReel(reel)
 }
 }
+// Original, compact Grand Life occasion emblems. Each is a decorative mark inside the accessible filter button.
+const occasionEmblems={
+ easy:{paper:'#efb94c',ink:'#173f35',trim:'#ffefc9',art:`<ellipse cx="35" cy="33" rx="17" ry="16"/><ellipse cx="35" cy="33" rx="12" ry="11" opacity=".55"/><path d="M17 24h-8m6 8H7m10 8h-6" stroke-width="2.1"/><path d="M35 17 24 35h10l-4 13 15-20H34l5-11Z" fill="currentColor" stroke="none"/>`},
+ date:{paper:'#a83a2b',ink:'#fff1d6',trim:'#edb84a',art:`<path d="M14 25h16l-3 7c-2 4-8 4-10 0Zm20 0h16l-3 7c-2 4-8 4-10 0Z"/><path d="M22 36v10m20-10v10M15 46h14m6 0h14M27 20c-5-5-1-10 5-5 6-5 10 0 5 5l-5 5Z" fill="none"/><path d="M17 29h10m10 0h10" stroke-width="1.3"/>`},
+ family:{paper:'#d9dfbf',ink:'#173f35',trim:'#8b9c65',art:`<circle cx="18" cy="25" r="4.2" fill="currentColor" stroke="none"/><circle cx="32" cy="19.5" r="4.8" fill="currentColor" stroke="none"/><circle cx="46" cy="25" r="4.2" fill="currentColor" stroke="none"/><path d="M11 34v-1a7 7 0 0 1 14 0v1m-1-3v-2a8 8 0 0 1 16 0v2m-1 3v-1a7 7 0 0 1 14 0v1"/><ellipse cx="32" cy="39" rx="20" ry="6" fill="currentColor" stroke="none"/><path d="M21 44v6m22-6v6" stroke-width="2.5"/><path d="M26 38h12" stroke="#d9dfbf" stroke-width="1.3"/>`},
+ party:{paper:'#173f35',ink:'#ffebc1',trim:'#e8ad45',art:`<path d="M13 41h38M17 41a15 15 0 0 1 30 0M10 45h44M26 49h12"/><path d="M29 26v-3a3 3 0 0 1 6 0v3M23 36c1-3 3-5 6-6"/><path d="M14 17v8m-4-4h8m31-7v8m-4-4h8M48 28l2 2m-36-2-2 2" stroke="#e8ad45" stroke-width="1.6"/>`},
+ cozy:{paper:'#b9643b',ink:'#ffefd3',trim:'#f4c775',art:`<path d="M16 28h28v9a11 11 0 0 1-11 11h-6a11 11 0 0 1-11-11Z"/><path d="M44 31h3a6 6 0 0 1 0 12h-5M12 50h39"/><path d="M24 23c-4-4 4-6 0-11m8 11c-4-4 4-6 0-11m8 11c-4-4 4-6 0-11" stroke-width="1.6"/><path d="M23 34h10" stroke-width="1.7"/>`},
+ season:{paper:'#f8e5b9',ink:'#a83a2b',trim:'#d69b36',art:`<rect x="14" y="19" width="36" height="32" rx="4"/><path d="M14 28h36M23 13v11m18-11v11" stroke-width="2.4"/><path d="m32 31 2.4 6.4 6.6.5-5.1 4.2 1.7 6.4-5.6-3.6-5.6 3.6 1.7-6.4-5.1-4.2 6.6-.5Z" fill="currentColor" stroke="none"/>`}
+}
+function occasionEmblem(id){
+ const mark=occasionEmblems[id]
+ return `<svg class="occasionEmblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="color:${mark.ink}"><circle cx="32" cy="32" r="30.5" fill="${mark.paper}" stroke="${mark.ink}" stroke-width="1.1"/><circle cx="32" cy="32" r="27.1" fill="none" stroke="${mark.trim}" stroke-width="1.3"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${mark.art}</g></svg>`
+}
 function renderOccasions(){
- const used=new Set()
  $('occasionCards').innerHTML=occasionCollections.map(c=>{
-  const rows=catalog.filter(c.test).sort((a,b)=>monthDistance(a,picksMonth)-monthDistance(b,picksMonth)||a.rank-b.rank)
-  const candidate=rows.find(r=>r.col[1]===c.cover&&!used.has(r.col[0]))||rows.find(r=>art.worldCandids?.[r.col[0]]&&!used.has(r.col[0]))||rows.find(r=>!used.has(r.col[0]))||rows[0]
-  if(candidate)used.add(candidate.col[0])
-  const img=candidate?(art.worldCandids?.[candidate.col[0]]?'art/'+art.worldCandids[candidate.col[0]]:editionImage(candidate,'food')||mealPhoto(candidate))+'.webp':''
-  return '<button type="button" class="occasionCard" data-occasion-collection="'+c.id+'" '+(!rows.length?'disabled':'')+'>'+
-  (img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'')+
-  '<span><strong>'+esc(c.title)+'</strong><small>'+rows.length+' supper'+(rows.length===1?'':'s')+'</small></span></button>'
+  const count=catalog.filter(c.test).length
+  return '<button type="button" class="occasionCard" data-occasion-collection="'+c.id+'" '+(!count?'disabled':'')+'>'+
+  occasionEmblem(c.id)+'<span class="occasionLabel"><strong>'+esc(c.title)+'</strong><small>'+count+' supper'+(count===1?'':'s')+'</small></span></button>'
  }).join('')
 }
 function supperCard(r){

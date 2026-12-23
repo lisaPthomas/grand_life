@@ -687,14 +687,15 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 .occasionHeading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:15px}
 .occasionHeading h2{font-size:clamp(23px,2.7vw,36px);line-height:1.1}
 #browseAll{color:var(--hot);font-size:13px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
-#occasionCards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.occasionCard{position:relative;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:0;text-align:left;background:#fffbf1;border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 2px 4px #341b0810}
-.occasionCard img{display:block;width:100%;height:auto;aspect-ratio:1.85;object-fit:cover;object-position:center 45%;background:#ecdcc0}
-.occasionCard span{padding:11px 11px 12px;display:block}
-.occasionCard strong{display:block;font:700 clamp(16px,1.5vw,21px)/1.1 var(--ser);letter-spacing:-.025em}
-.occasionCard small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:4px}
-.occasionCard:hover:not(:disabled){border-color:var(--hot);color:var(--hot)}
-.occasionCard:hover:not(:disabled) img{transform:scale(1.02)}
+#occasionCards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.occasionCard{position:relative;min-width:0;min-height:82px;display:grid;grid-template-columns:53px minmax(0,1fr);align-items:center;gap:9px;padding:10px 13px 10px 10px;text-align:left;background:#fffbf1;border-radius:999px;border:1.5px solid var(--line);box-shadow:0 2px 3px #341b080a;transition:background .16s,border-color .16s}
+.occasionEmblem{display:block;width:53px;height:53px;flex:none}
+.occasionLabel{min-width:0;display:block}
+.occasionCard strong{display:block;font:700 clamp(15px,1.3vw,19px)/1.1 var(--ser);letter-spacing:-.035em}
+.occasionCard small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:4px;white-space:nowrap}
+.occasionCard:hover:not(:disabled){border-color:var(--ink);color:var(--ink);background:#f5ead1}
+.occasionCard:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+@media(max-width:1170px){#occasionCards{grid-template-columns:repeat(3,minmax(0,1fr))}.occasionCard{grid-template-columns:53px minmax(0,1fr)}.occasionCard strong{font-size:19px}}
 #results{scroll-margin-top:10px}
 .heading{display:flex;flex-wrap:wrap;gap:8px 12px;justify-content:flex-start;align-items:center;padding:18px 0}
 .heading #count{max-width:none;flex:1;margin:0;min-width:140px;font-size:clamp(22px,3vw,34px);line-height:1.1}
@@ -749,11 +750,11 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
  #occasionBrowse{padding:3px 0 24px}
  .occasionHeading{align-items:flex-start;margin-bottom:12px;flex-wrap:wrap;gap:7px}
  .occasionHeading h2{font-size:23px;line-height:1.1}
- #occasionCards{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
- .occasionCard img{aspect-ratio:1.6}
- .occasionCard span{padding:9px 8px 10px}
- .occasionCard strong{font-size:clamp(14px,3.75vw,19px)}
- .occasionCard small{font-size:11px}
+ #occasionCards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .occasionCard{grid-template-columns:43px minmax(0,1fr);min-height:68px;gap:7px;padding:8px 9px 8px 7px}
+ .occasionEmblem{width:43px;height:43px}
+ .occasionCard strong{font-size:clamp(14px,3.8vw,18px)}
+ .occasionCard small{font-size:11px;margin-top:3px}
  .heading{gap:8px;padding:11px 0}
  .heading #count{font-size:23px;flex-basis:100%}
  .heading .displayTools>summary,#refineResults{min-height:38px;padding:8px 12px;font-size:12px}
@@ -763,9 +764,9 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
  #panel.discoveryFilters .inner{padding:12px}
 }
 @media (max-width:360px){
- #occasionCards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .occasionCard{grid-template-columns:36px minmax(0,1fr);gap:6px;padding-inline:7px}
+ .occasionEmblem{width:36px;height:36px}
  #bar .mainFilters button{padding-inline:7px}
  #bar .mainFilters button:after{right:8px}
 }
 .filterBody .opts .expandOptions{border:0;background:transparent;color:var(--hot);text-decoration:underline;text-underline-offset:3px;font-weight:700;padding:9px 12px}
-.occasionCard img{object-position:center 54%}
