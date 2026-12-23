@@ -11,7 +11,7 @@ vm.runInContext(app.slice(app.indexOf('function guideButtons('),app.indexOf('fun
 vm.runInContext('const sections=["Recipes","Shopping List","Game Plan"]; const catalog=source.rows.slice(1).map((row,i)=>({i,id:row[0].trim()+"|"+row[1].trim(),col:row.map(s=>s.trim()),baby:row[23]?.trim()}))',ctx)
 const result=vm.runInContext(`(() => {
  const r=catalog.find(r=>r.col[1]==='Jingle Jangle')
- const full=supperMenu(r,false),night=supperMenu(r,true),plan=supperPlanning(r)
+ const full=supperMenu(r,false),night=supperMenu(r,true),plan=supperPlanning(r),choices=menuToggle(r)
  const checks=catalog.every(r=>{
   const full=supperMenu(r,false),weeknight=supperMenu(r,true)
   const has=(html,j)=>!r.col[j]||html.includes(esc(r.col[j].split(/\\n|\\s+\\(/)[0].trim()))
@@ -19,7 +19,7 @@ const result=vm.runInContext(`(() => {
  })
  setAdults(r,8)
  includeBaby=true
- return {full,night,plan,checks,summary:planningSummary(r,true),family:familyGuide(r,1,false)}
+ return {full,night,plan,choices,checks,summary:planningSummary(r,true),family:familyGuide(r,1,false)}
 })()`,ctx)
 assert(result.checks,'Names of every available course are retained')
 assert(result.full.includes('Herb-Crusted Rib Roast'))
@@ -28,11 +28,27 @@ assert(result.full.includes('Wwild mushrooms'))
 assert(result.night.includes('Weeknight menu'))
 assert(!result.night.includes('Roasted Chestnut Soup'))
 assert(!result.night.includes('Manhatten'))
-assert(result.plan.indexOf('partySize')<result.plan.indexOf('data-menu'))
-assert(result.plan.indexOf('data-menu')<result.plan.indexOf('Recipes'))
+assert(result.plan.indexOf('partySize')<result.plan.indexOf('planningSummary'))
+assert(result.plan.indexOf('planningSummary')<result.plan.indexOf('Recipes'))
+assert(result.plan.includes('Change menu'))
+assert(result.choices.includes('data-menu="weeknight" aria-controls="supperMenu" aria-pressed="false"'))
+assert(result.choices.includes('data-menu="weekend" aria-controls="supperMenu" aria-pressed="true"'))
+assert(result.choices.includes('Main + Side'))
+assert(result.choices.includes('Starter + Main + Side + Dessert'))
+assert(result.choices.includes('Cocktail · Zero-proof · Beer or wine pairing'))
+assert(result.choices.includes('Your choice updates the menu, recipes, shopping list and game plan.'))
+assert(result.full.includes('Weekend menu'))
+assert(vm.runInContext(`(() => {
+ const partial={id:'imported',col:Array(11).fill('')}
+ partial.col[7]='Main dish';partial.col[10]='Wine'
+ const choice=menuToggle(partial)
+ return choice.includes('Wine pairing')&&!choice.includes('Beer or wine pairing')&&!choice.includes('Starter +')&&!choice.includes('Cocktail')&&choice.includes('Your choice updates the menu below.')
+})()`,ctx))
+assert(vm.runInContext(`menuToggle(catalog.find(r=>noAdultPages.has(guides[r.id]?.[0]))).includes('Adult cooking guides unavailable')`,ctx))
 assert.equal(result.summary,'Weeknight · 8 adults · 2 kids')
 assert(result.family.includes('Baby Grand · 2 kids'))
 const detail=app.slice(app.indexOf('function detail('),app.indexOf('function clearAll('))
+assert(detail.indexOf('menuToggle(r)')<detail.indexOf('supperMenu(r,false)'))
 assert(detail.indexOf('supperMenu(r,false)')<detail.indexOf('supperPlanning(r)'))
 assert(detail.indexOf('supperPlanning(r)')<detail.indexOf('soundtrack('))
 console.log('All supper menu names, planning order, mode-dependent course selection, adult count and Baby Grand verified.')
