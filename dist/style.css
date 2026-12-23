@@ -811,21 +811,35 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 @media(max-width:760px){header #cartButton{display:none}.dock{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .views.plan-tabs{max-width:calc(100% - 24px)}
 .views.plan-tabs button{white-space:nowrap}
-/* Compact, independently selectable supper icons. */
-.supper-actions{display:grid;grid-template-columns:repeat(3,minmax(0,44px));gap:5px;max-width:100%;min-width:0}
-.club-action{display:flex;position:relative;min-width:0;height:44px;padding:0;gap:0;color:var(--ink);border:1px solid var(--line);border-radius:50%;background:#fff9ec}
-.club-action:hover{background:#eee4d0;border-color:var(--ink);color:var(--ink)}
-.club-action.action-save.on{color:var(--hot);border-color:#e8b6a1;background:#ffebde}
+/* Small circular artwork with full-size (44px) interactive targets. */
+.supper-actions{display:grid;grid-template-columns:repeat(3,minmax(0,44px));gap:0;max-width:100%;min-width:0}
+.club-action{display:flex;position:relative;isolation:isolate;min-width:0;height:44px;padding:0;gap:0;color:var(--ink);border:0;border-radius:50%;background:none}
+.club-action::before{content:"";position:absolute;inset:4px;border:1px solid var(--line);border-radius:50%;background:#fff9ec;z-index:-1;pointer-events:none}
+.club-action:hover{color:var(--ink)}
+.club-action:hover::before{background:#eee4d0;border-color:var(--ink)}
+.club-action.action-save.on{color:var(--hot)}
+.club-action.action-save.on::before{border-color:#e8b6a1;background:#ffebde}
 .club-action.action-save.on .heart{fill:currentColor}
-.club-action.action-cart.on{color:var(--bg);border-color:var(--ink);background:var(--ink)}
-.club-action.action-trophy.on{color:#835b0c;border-color:#d6ad50;background:#ffecb9}
+.club-action.action-cart.on{color:var(--bg)}
+.club-action.action-cart.on::before{border-color:var(--ink);background:var(--ink)}
+.club-action.action-trophy.on{color:#835b0c}
+.club-action.action-trophy.on::before{border-color:#d6ad50;background:#ffecb9}
 .club-action.action-trophy.on .trophy{fill:#fab42a;stroke:#835b0c}
-.club-action:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+.club-action:focus-visible{outline:2px solid var(--hot);outline-offset:-2px}
+.club-action::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 3px);transform:translateX(-50%);width:max-content;max-width:132px;padding:5px 9px;border-radius:6px;background:var(--ink);color:var(--bg);font:700 12px/1.25 DM,sans-serif;white-space:normal;text-align:center;box-shadow:0 2px 6px #173f3529;visibility:hidden;opacity:0;pointer-events:none;z-index:2}
+.club-action:first-child::after{left:0;transform:none}
+.club-action:last-child::after{left:auto;right:0;transform:none}
+.club-action:focus-visible{z-index:2}
+.club-action:focus-visible::after{visibility:visible;opacity:1}
+@media(hover:hover){
+ .club-action:hover{z-index:2}
+ .club-action:hover::after{visibility:visible;opacity:1}
+}
 .card-actions{margin-top:4px}
 article:has(>.card-actions){display:flex;flex-direction:column}
 article:has(>.card-actions)>.card{height:auto;flex:1}
-#panel.detail .detail-actions{margin:0 0 20px;grid-template-columns:repeat(3,minmax(0,48px));gap:8px}
-.detail-actions .club-action{height:48px}
+#panel.detail .detail-actions{margin:0 0 16px;gap:2px}
+.detail-actions .club-action::before{inset:3px}
 /* Cart uses the selected Monday, not a permanent bookmark. */
 #panel.cart-panel[open]{width:min(650px,94vw)}
 .cart-panel .row{border-bottom:3px solid var(--hot)}

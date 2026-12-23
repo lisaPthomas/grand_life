@@ -62,9 +62,10 @@ function actionButton(r,kind,large=false){
  const inCart=cartIds().has(r.id),tried=trophyEntries(r).length,savedIt=saved.has(r.id)
  const state=kind==='save'?savedIt:kind==='cart'?inCart:tried>0
  const label=kind==='save'?(savedIt?'Remove '+r.col[1]+' from saved':'Save '+r.col[1]):kind==='cart'?(inCart?'View cart for '+weekLabel()+' — '+r.col[1]+' added':'Add '+r.col[1]+' to cart for '+weekLabel()):(tried?'Log another visit to ':'Log supper or party: ')+r.col[1]
+ const tip=kind==='save'?(savedIt?'Remove from saved':'Save for later'):kind==='cart'?(inCart?'View weekly cart':'Add to weekly cart'):(tried?'Log another visit':'Log supper or party')
  const data=kind==='save'?'like':kind==='cart'?'cart-add':'trophy-add'
  const pic=kind==='save'?'heart':kind==='cart'?'cart':'trophy'
- return `<button type="button" data-${data}="${r.i}" class="club-action action-${kind}${state?' on':''}" ${kind==='save'?'aria-pressed="'+state+'"':kind==='trophy'||inCart?'aria-haspopup="dialog"':''} aria-label="${esc(label)}" title="${esc(label)}">${icon(pic,large?24:21)}</button>`
+ return `<button type="button" data-${data}="${r.i}" class="club-action action-${kind}${state?' on':''}" ${kind==='save'?'aria-pressed="'+state+'"':kind==='trophy'||inCart?'aria-haspopup="dialog"':''} aria-label="${esc(label)}" data-tip="${esc(tip)}">${icon(pic,large?20:18)}</button>`
 }
 function supperActions(r,large=false){
  return '<div class="supper-actions '+(large?'detail-actions':'card-actions')+'" role="group" aria-label="Supper actions">'+['save','cart','trophy'].map(k=>actionButton(r,k,large)).join('')+'</div>'
@@ -327,7 +328,7 @@ function renderCollections(){
  const worlds=source.worlds.map(([name,desc],i)=>({name,desc,i,count:catalog.filter(r=>norm(r.col[0])===norm(name)).length})).filter(w=>w.count)
  const offset=worlds.length?(new Date().getMonth()*7)%worlds.length:0
  const rotated=worlds.slice(offset).concat(worlds.slice(0,offset)).slice(0,12)
- collectionTrack('escapeTrack',rotated.map(w=>'<button class="escapeCard" data-world="'+w.i+'"><img loading="lazy" src="art/'+esc(art.worldCandids?.[w.name]||art.worldArt[w.name])+'.webp" alt=""><span class="name">'+esc(w.name)+'</span><span class="season">'+w.count+' supper'+(w.count===1?'':'s')+'</span></button>').join(''))
+ collectionTrack('escapeTrack',rotated.map(w=>'<button class="escapeCard" data-world="'+w.i+'"><img loading="lazy" src="art/'+esc(art.worldDestinations?.[w.name]||art.worldArt[w.name])+'.webp" alt=""><span class="name">'+esc(w.name)+'</span><span class="season">'+w.count+' supper'+(w.count===1?'':'s')+'</span></button>').join(''))
 }
 
 function show(title,body,foot='',mode=''){panel.className=mode;panel.innerHTML='<div class="row">'+title+'<button class="round" aria-label="Close" data-close>'+icon('x')+'</button></div><div class="inner">'+body+'</div>'+foot;panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'Supper');if(!panel.open)panel.showModal();panel.scrollTop=0}
@@ -662,7 +663,7 @@ function paint(){
 $('records').innerHTML=available.map(({w,desc,i,n})=>{
 if(!norm(w+' '+desc).includes(norm($('findWorld').value)))return ''
 
-return `<button data-world="${i}"><img loading="lazy" src="art/${art.worldArt[w]}.webp" alt=""><b>${esc(w)}</b><span>${n+(n===1?' supper':' suppers')}</span></button>`
+return `<button data-world="${i}"><img loading="lazy" src="art/${esc(art.worldDestinations?.[w]||art.worldArt[w])}.webp" alt=""><b>${esc(w)}</b><span>${n+(n===1?' supper':' suppers')}</span></button>`
 }).join('')||'No matching worlds.'
 }
 $('findWorld').oninput=paint;paint()
