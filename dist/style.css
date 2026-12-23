@@ -838,3 +838,87 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 @media(prefers-reduced-motion:reduce){
  #homeCollections .collectionTrack .reel.scene-motion{transform:none;transition:none}
 }
+
+/* Grand Life editorial chapters — opaque paper panels layer over the previous
+   section without scroll snapping, event interception or extra scroll tracks. */
+#homeCollections{gap:24px;padding-bottom:38px}
+#chapterStack{display:flex;flex-direction:column;gap:18px;isolation:isolate;min-width:0}
+.storyChapter{position:relative;min-width:0;padding:clamp(16px,2.8vw,36px);border:1px solid var(--chapter-border);border-top:5px solid var(--chapter-accent);border-radius:19px 19px 10px 10px;background:var(--chapter-paper);box-shadow:0 -4px 18px #43250d0e,0 9px 18px #43250d0a;--layer-height:100vh;--layer-bottom:12px}
+.holidayChapter{--chapter-paper:#f6e6ce;--chapter-border:#dfbe91;--chapter-accent:#bb321f;z-index:1}
+.cozyChapter{--chapter-paper:#eddbbf;--chapter-border:#dbc2a0;--chapter-accent:#b9643b;z-index:2}
+.atlasChapter{--chapter-paper:#e6ead8;--chapter-border:#b8c9ae;--chapter-accent:#477c68;z-index:3}
+.topChapter{--chapter-paper:#f7e5b6;--chapter-border:#e5c77c;--chapter-accent:#c48e26;z-index:4}
+.escapeChapter{--chapter-paper:#f2dfd0;--chapter-border:#dcbca6;--chapter-accent:#a83a2b;z-index:5}
+#homeCollections .storyChapter .collectionHead{position:relative;top:auto;background:transparent;padding:0;margin:0 0 clamp(14px,2vw,24px);z-index:auto}
+.storyChapter .collectionHead h2{font-size:clamp(26px,3.4vw,46px);letter-spacing:-.05em}
+.storyChapter .collectionControls button,.storyChapter .mapCuisine select{background:#fff9ea;border-color:var(--chapter-border)}
+.storyChapter .season{background:#fff5dfb0}
+.storyChapter .like{background:#fff9e8;border-color:var(--chapter-border)}
+.storyChapter .collectionTrack{scrollbar-color:#b3946f transparent}
+.storyChapter :is(button,select):focus-visible{outline:2px solid var(--hot);outline-offset:3px;scroll-margin:calc(var(--sticky-scroll-room) + 12px) 0 90px}
+.editorialSplit,.atlasJourney{display:grid;min-width:0;gap:clamp(16px,2.6vw,36px)}
+.editorialSplit{grid-template-columns:minmax(0,1fr)}
+#holidayLead.editorialLead{display:block;overflow:visible;padding:0 0 8px;min-width:0;--layer-height:100vh}
+#holidayLead .name{font-size:clamp(26px,3.1vw,42px)}
+#holidayLead .dish{font-size:clamp(15px,1.4vw,18px)}
+#holidayLead .reel{box-shadow:0 6px 18px #43250d26}
+#holidayLead .card{padding-bottom:5px}
+#holidayLead .like{right:0}
+#holidayTrack{padding:2px 0 12px}
+.atlasJourney{grid-template-columns:minmax(0,1fr);align-items:start}
+#atlasMount{min-width:0;--layer-height:100vh;scroll-margin-top:calc(var(--sticky-scroll-room) + 12px)}
+#atlasJourney{display:flex;flex-direction:row;min-width:0;gap:10px;overflow-x:auto;padding:4px 3px 12px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#9cb69e transparent}
+.journeyCard{display:grid;grid-template-columns:86px minmax(0,1fr) 16px;align-items:center;text-align:left;gap:11px;min-width:0;flex:0 0 min(78%,300px);padding:10px;background:#fffcf2;border:1px solid #bac9b2;border-radius:12px;scroll-snap-align:start}
+.journeyCard img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:6px;background:#dbd7bc}
+.journeyCard strong{display:block;font:700 clamp(18px,1.8vw,25px)/1.08 var(--ser);letter-spacing:-.03em}
+.journeyCard small{display:block;margin-top:5px;color:var(--mute);font-size:13px;font-weight:400;line-height:1.25}
+.journeyCard .journeyCount{color:var(--ink);font-weight:700}
+.journeyArrow{align-self:start;color:var(--hot);font-size:17px}
+.journeyCard[aria-pressed=true]{border:2px solid var(--ink);padding:9px;box-shadow:0 2px 8px #173f3520;background:#f6f2db}
+.journeyCard:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.journeyEmpty{color:var(--mute);padding:12px}
+#homeCollections #viewCatalog{position:relative;z-index:6;align-self:center}
+@media(min-width:960px){
+ .editorialSplit{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:start}
+ .holidayChapter .holidayRailHead{display:none}
+ #holidayTrack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:row;grid-auto-columns:unset;gap:clamp(16px,2vw,28px);overflow:visible;scroll-snap-type:none;align-items:stretch}
+ .atlasJourney{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+ #atlasJourney{display:grid;grid-template-columns:1fr;overflow:visible;gap:14px;padding:0;scroll-snap-type:none}
+ .journeyCard{grid-template-columns:clamp(92px,10.5vw,145px) minmax(0,1fr) 16px;padding:12px;gap:13px;min-height:142px}
+ .journeyCard[aria-pressed=true]{padding:11px}
+ .atlasChapter .mapEmbed #chart{height:clamp(230px,32vw,430px)}
+ .atlasChapter .mapEmbed #station{max-height:170px;min-height:100px}
+ .atlasChapter .stopCard{gap:12px;padding:13px}
+ .atlasChapter .atlasBar{gap:6px;padding:8px 12px}
+ .atlasChapter .atlasBar select,.atlasChapter .atlasBar button{padding-inline:10px;font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ /* Pin a panel at its bottom if it is taller than the available viewport,
+    otherwise at the search rail. The next in-flow panel covers it naturally. */
+ .storyChapter{position:sticky;top:min(calc(var(--sticky-offset) + 10px),calc(100dvh - var(--layer-height) - var(--layer-bottom)))}
+}
+@media(min-width:960px) and (prefers-reduced-motion:no-preference){
+ #holidayLead,#atlasMount{position:sticky;align-self:start;top:min(calc(var(--sticky-offset) + 18px),calc(100dvh - var(--layer-height) - 16px))}
+}
+/* Do not place a keyboard-focused control behind a previous chapter. */
+#chapterStack:has(:focus-visible) .storyChapter,
+#chapterStack:has(:focus-visible) :is(#holidayLead,#atlasMount){position:relative;top:auto}
+@media(max-width:760px){
+ #chapterStack{gap:14px}
+ #homeCollections{gap:20px}
+ .storyChapter{--layer-bottom:calc(76px + env(safe-area-inset-bottom));border-radius:15px 15px 8px 8px;padding:14px 12px 19px}
+ .storyChapter .collectionHead h2{font-size:clamp(24px,6.2vw,32px)}
+ .storyChapter .collectionHead{gap:7px}
+ #holidayLead .name{font-size:28px}
+ #holidayTrack{--cards:1.65}
+ .storyChapter .mapCuisine select{max-width:124px}
+ #atlasJourney .journeyCard{flex-basis:min(85%,290px);grid-template-columns:76px minmax(0,1fr) 13px;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ #chapterStack .storyChapter,#chapterStack #holidayLead,#chapterStack #atlasMount{position:relative;top:auto}
+}
+
+.holidayMore{min-width:0}
+.holidayRailHead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 9px}
+.holidayRailHead h3{font-size:20px;letter-spacing:-.035em}
+@media(min-width:960px){.holidayChapter .holidayRailHead{display:none}}

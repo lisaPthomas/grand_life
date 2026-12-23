@@ -27,3 +27,17 @@ barBottom=0;paint();el('results').hidden=true;paint();assert(el('stickySearch').
 el('results').hidden=false;desktop=true;reduced=true;delete track['--scene-drift'];paint();assert.equal(track['--scene-drift'],undefined)
 assert(css.includes('prefers-reduced-motion:reduce'));assert(css.includes('#worldNav:not([hidden]){top:var(--sticky-offset)}'))
 console.log('Sticky masthead, responsive search rail, live count, active filters, view switch, scroll offsets and reduced-motion logic verified.')
+// Chapter stacking must track the measured dimensions of dynamic artwork and map content.
+const observed=[]
+const measured=[{getBoundingClientRect:()=>({height:724.2}),style:{setProperty(k,v){this[k]=v}}},{getBoundingClientRect:()=>({height:434}),style:{setProperty(k,v){this[k]=v}}}]
+el('chapterStack').querySelectorAll=()=>measured
+context.ResizeObserver=class{constructor(callback){this.callback=callback}observe(target){observed.push(target);this.callback([{target}])}}
+vm.runInContext('setupChapterStack()',context)
+assert.deepEqual(observed,measured)
+assert.equal(measured[0].style['--layer-height'],'725px')
+assert.equal(measured[1].style['--layer-height'],'434px')
+assert(css.includes('100dvh - var(--layer-height) - var(--layer-bottom)'))
+assert(css.includes('#holidayLead,#atlasMount{position:sticky'))
+assert(css.includes('#chapterStack:has(:focus-visible)'))
+assert(css.includes('#chapterStack .storyChapter,#chapterStack #holidayLead,#chapterStack #atlasMount{position:relative;top:auto}'))
+console.log('Measured chapter stacking, desktop pinning, keyboard and reduced-motion fallbacks verified.')

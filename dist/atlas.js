@@ -15,7 +15,7 @@ function initAtlas(){
  '<div id="station" aria-live="polite"></div>'
  const cuisine=$('mapCuisine')
  let places=[],allPlaces=[],lastCatalog
- const chart=$('chart'),marks=$('marks'),select=$('findStop'),station=$('station')
+ const chart=$('chart'),marks=$('marks'),select=$('findStop'),station=$('station'),journey=$('atlasJourney')
  let ratio=2.25,scale=1,cx=.5,cy=.5,selected=-1,width,height,base
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
  const pos=r=>[(r.lon+180)/360,(85-r.lat)/160]
@@ -52,21 +52,41 @@ function initAtlas(){
  }).join('')
  marks.innerHTML=html
  }
+ function syncJourney(){
+  if(!journey)return
+  for(const b of journey.querySelectorAll('[data-journey-stop]'))b.setAttribute?.('aria-pressed',Number(b.dataset?.journeyStop)===selected)
+ }
+ function paintJourney(){
+  if(!journey)return
+  // Six real map destinations; cuisine filtering applies to the map and this short list together.
+  const favorites=["Bongo Jacks","Zissou's","Moon Room","Lost Lagoon","Powder Room","Golden Watermelon"]
+  const picks=[...favorites.map(name=>places.find(r=>r.name===name)).filter(Boolean),...places.filter(r=>!favorites.includes(r.name))].slice(0,6)
+  journey.innerHTML=picks.length?picks.map(r=>'<button type="button" class="journeyCard" data-journey-stop="'+r.i+'" aria-pressed="false"><img alt="" loading="lazy" src="art/'+esc(art.worldCandids?.[r.name]||art.worldArt[r.name])+'.webp"><span><strong>'+esc(r.name)+'</strong><small>'+esc(r.location)+'</small><small class="journeyCount">'+r.count+' supper'+(r.count===1?'':'s')+'</small></span><span class="journeyArrow" aria-hidden="true">→</span></button>').join(''):'<p class="journeyEmpty">No worlds for this cuisine.</p>'
+  syncJourney()
+ }
+ if(journey)journey.onclick=e=>{
+  const b=e.target.closest('[data-journey-stop]');if(!b)return
+  focusPlace(Number(b.dataset.journeyStop))
+  if(matchMedia('(max-width:959px)').matches){
+   $('atlasMount').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+   select.focus({preventScroll:true})
+  }
+ }
  function focusPlace(i){
  const r=places.find(r=>r.i===i)
  if(!r)return
- selected=i;station.scrollTop=0;select.value=String(i)
+ selected=i;station.scrollTop=0;select.value=String(i);syncJourney()
  if(r.lon!==null){[cx,cy]=pos(r);scale=Math.max(scale,Math.min(17,4200/(base||chart.clientWidth||420)))}
  draw()
  station.innerHTML='<div class="stopCard"><img src="art/'+esc(art.worldCandids?.[r.name]||art.worldArt[r.name])+'.webp" alt=""><div><small>'+esc(r.location)+' · '+r.count+' supper'+(r.count===1?'':'s')+'</small><h3>'+esc(r.name)+'</h3><p>'+esc(r.desc)+'</p></div><button class="apply" data-world="'+i+'">Open world →</button></div>'
  }
  function listStops(items){
- selected=-1;select.value=''
+ selected=-1;select.value='';syncJourney()
  station.scrollTop=0;station.innerHTML='<div class="stopList">'+items.map(r=>'<button data-stop="'+r.i+'">'+esc(r.name)+' <small>'+esc(r.location)+'</small></button>').join('')+'</div>'
  station.scrollTop=0
  }
  function reset(){
- selected=-1;select.value='';scale=1;cx=cy=.5;hint();draw()
+ selected=-1;select.value='';scale=1;cx=cy=.5;syncJourney();hint();draw()
  }
  select.onchange=()=>select.value===''?reset():focusPlace(+select.value)
  $('fullMap').onclick=reset
@@ -120,6 +140,7 @@ function initAtlas(){
   places=allPlaces.map(r=>({...r,count:counts.get(norm(r.name))||0})).filter(r=>r.count)
   select.innerHTML='<option value="">Find a world ('+places.length+')</option>'+places.map(r=>'<option value="'+r.i+'">'+esc(r.name)+' · '+esc(r.location)+'</option>').join('')
   $('orbit').disabled=!places.some(r=>r.lon===null)
+  paintJourney()
   if(keepSelection&&places.some(r=>r.i===prior)){focusPlace(prior)}else reset()
  }
  cuisine.onchange=()=>applyCuisine()

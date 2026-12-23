@@ -196,10 +196,11 @@ function collectionTrack(id,html){
  track.innerHTML=html||'<p class="collectionEmpty">No matching suppers in this collection yet.</p>'
  track.scrollLeft=left
  for(const reel of track.querySelectorAll('.reel'))bindReel(reel)
- const controls=track.parentElement.querySelector('.collectionControls')
+ const controls=track.closest('.discoveryRow').querySelector('.collectionControls')
  controls.innerHTML='<button type="button" data-direction="-1" aria-label="Previous in '+esc(track.getAttribute('aria-label'))+'">‹</button><button type="button" data-direction="1" aria-label="Next in '+esc(track.getAttribute('aria-label'))+'">›</button>'
  const [prev,next]=controls.querySelectorAll('button')
  const sync=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2}
+ controls.hidden=track.hidden
  controls.onclick=e=>{
   const b=e.target.closest('[data-direction]')
   if(b)track.scrollBy({left:Number(b.dataset.direction)*Math.max(160,track.clientWidth*.82),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -210,7 +211,13 @@ function collectionTrack(id,html){
 }
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()
- collectionTrack('holidayTrack',holiday.map(supperCard).join(''))
+ const lead=$('holidayLead')
+ lead.hidden=!holiday.length
+ lead.innerHTML=holiday.length?supperCard(holiday[0]):''
+ for(const reel of lead.querySelectorAll('.reel'))bindReel(reel)
+ $('holidayTrack').hidden=holiday.length===1
+ $('holidayTrack').parentElement.hidden=holiday.length===1
+ collectionTrack('holidayTrack',holiday.slice(1).map(supperCard).join(''))
  collectionTrack('cozyTrack',cozy.map(supperCard).join(''))
  collectionTrack('topTrack',featured.map((r,i)=>'<div class="rankedCard"><span class="rankNumber" aria-label="Rank '+(i+1)+'">'+(i+1)+'</span>'+supperCard(r)+'</div>').join(''))
  const worlds=source.worlds.map(([name,desc],i)=>({name,desc,i,count:catalog.filter(r=>norm(r.col[0])===norm(name)).length})).filter(w=>w.count)
@@ -494,6 +501,18 @@ function paintStickyBrowse(){
   }
  }
 }
+function setupChapterStack(){
+ // Each chapter pins only once its full height has passed through the viewport.
+ // ResizeObserver keeps offsets correct when artwork, viewport or map selection changes.
+ const stack=$('chapterStack')
+ const observe=new ResizeObserver(entries=>{
+  for(const {target} of entries){
+   const height=target.getBoundingClientRect().height
+   if(height>0)target.style.setProperty('--layer-height',Math.ceil(height)+'px')
+  }
+ })
+ for(const el of stack.querySelectorAll('.storyChapter,#holidayLead,#atlasMount'))observe.observe(el)
+}
 function setupStickyBrowse(){
  $('stickyFind').innerHTML=icon('search',20)
  $('stickySearchForm').onsubmit=e=>{
@@ -532,6 +551,7 @@ $('supperFinder').onclick=openSupperFinder
 $('refineResults').onclick=()=>filterPanel('Refine your search',[18,19,14,17,...advancedKeys])
 setupPlanner()
 setupStickyBrowse()
+setupChapterStack()
 render()
 }
 init().catch(()=>{$('count').textContent='Couldn’t load suppers. Please refresh.'})
@@ -594,7 +614,7 @@ function paint(){
 $('records').innerHTML=available.map(({w,desc,i,n})=>{
 if(!norm(w+' '+desc).includes(norm($('findWorld').value)))return ''
 
-return `<button data-world="${i}"><img loading="lazy" src="art/${art.worldArt[w]}.webp" alt=""><b>${esc(w)}</b><span>${n+(n===1?' supper':' suppers')}</span></button>`
+return `<button data-world="${i}"><img loading="lazy" src="art/${esc(art.worldDestinations?.[w]||art.worldArt[w])}.webp" alt=""><b>${esc(w)}</b><span>${n+(n===1?' supper':' suppers')}</span></button>`
 }).join('')||'No matching worlds.'
 }
 $('findWorld').oninput=paint;paint()
