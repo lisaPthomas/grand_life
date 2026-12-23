@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Grand Life">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="style.css?v=aisles1">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="stylesheet" href="style.css?v=aisles2">
 </head><body>
 <header><nav class="wrap"><button class="brand" id="home" aria-label="Grand Life Supper Club home">
 <img src="grand-life-logo.png" width="456" height="126" alt="Grand Life Supper Club"></button>
@@ -33,10 +33,20 @@
 </section>
 <section class="hero wrap">
 <h1>What’s for <em>supper?</em></h1>
-<form id="bar"><label id="term">Search<input id="q" type="search" placeholder="Supper, dish or world" autocomplete="off"></label>
-<button type="button" data-f="11">Month<small>Any month</small></button><button type="button" data-f="18">Meal<small>Any meal</small></button><button type="button" data-f="19">Cuisine<small>Any cuisine</small></button><button aria-label="Search suppers" id="go" data-i="search"></button></form>
-<div id="chips"></div><div id="selected"></div></section>
-<section class="wrap" id="results"><div id="worldNav" role="navigation" aria-label="World navigation" hidden><button id="backWorld">← Back to Worlds</button><button id="allSuppers">↑ All suppers</button></div><div id="feature"></div><div class="heading"><h2 id="count" aria-live="polite">Loading suppers…</h2><button id="allCatalogTop" hidden>All suppers →</button><div class="views" role="group" aria-label="Card artwork"><button id="food" aria-pressed="true">Club Scenes</button><button id="illustrated" aria-pressed="false">Menu Prints</button><button id="covers" aria-pressed="false">Record Sleeves</button></div><label id="sorting"><span id="sorticon"></span><select aria-label="Sort suppers" id="order"><option value="mix">Club picks</option><option value="az">Supper A–Z</option><option value="world">World A–Z</option><option value="month">By month</option></select><span id="chev"></span></label></div>
+<p class="heroIntro">Pick a supper, press play and make a night of it. Every menu comes with a soundtrack and cooking plan.</p>
+<form id="bar" aria-label="Find a supper">
+  <label id="term"><span>Search</span><input id="q" type="search" placeholder="Try pasta, tacos or Zissou’s" autocomplete="off"></label>
+  <div class="mainFilters" role="group" aria-label="Primary filters">
+    <button type="button" data-f="18">Meal<small>Any meal</small></button>
+    <button type="button" data-filter-panel="food">Food<small>Any food</small></button>
+    <button type="button" data-f="14">Effort<small>Any effort</small></button>
+  </div>
+  <button type="submit" id="go"><span id="goLabel">Find a supper</span><span id="goCount"></span></button>
+</form>
+<div id="chips" class="searchActions"><button type="button" id="advancedFilters">More filters</button><button type="button" id="supperFinder">Help me choose</button></div>
+<div id="selected" aria-label="Active filters"></div>
+</section>
+<section class="wrap" id="results"><div id="worldNav" role="navigation" aria-label="World navigation" hidden><button id="backWorld">← Back to Worlds</button><button id="allSuppers">↑ All suppers</button></div><div id="feature"></div><section id="occasionBrowse" aria-labelledby="occasionBrowseTitle" hidden><div class="occasionHeading"><h2 id="occasionBrowseTitle">What kind of night are we having?</h2><button id="browseAll" type="button">Browse all suppers →</button></div><div id="occasionCards"></div></section><div class="heading"><h2 id="count" aria-live="polite">Loading suppers…</h2><button id="refineResults" type="button" hidden>Refine</button><details class="displayTools" id="displayTools"><summary>View options</summary><div class="displayMenu"><div class="views" role="group" aria-label="Card artwork"><button id="food" aria-pressed="true">Club Scenes</button><button id="illustrated" aria-pressed="false">Menu Prints</button><button id="covers" aria-pressed="false">Record Sleeves</button></div><label id="sorting"><span id="sorticon"></span><select aria-label="Sort suppers" id="order"><option value="mix">Club picks</option><option value="az">Supper A–Z</option><option value="world">World A–Z</option><option value="month">By month</option></select><span id="chev"></span></label></div></details></div>
 <div id="homeCollections" hidden>
 <section class="discoveryRow" aria-labelledby="holidayTitle"><div class="collectionHead"><h2 id="holidayTitle">Holiday Hosting</h2><div class="collectionControls"></div></div><div class="collectionTrack" id="holidayTrack" tabindex="0" aria-label="Holiday Hosting suppers"></div></section>
 <section class="discoveryRow" aria-labelledby="cozyTitle"><div class="collectionHead"><h2 id="cozyTitle">Warm and Cozy</h2><div class="collectionControls"></div></div><div class="collectionTrack" id="cozyTrack" tabindex="0" aria-label="Warm and Cozy suppers"></div></section>
@@ -48,5 +58,5 @@
 <footer class="wrap"><span>Social worlds. Good times. Always grand.</span><button id="source">Collection settings</button></footer>
 <nav class="dock" aria-label="Supper club"><button id="browse" data-i="search">Explore</button><button id="atlas" data-i="globe">Worlds</button><button id="aboutDock" aria-pressed="false" aria-controls="about"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9.3"/><path d="M12 11v5.5M12 7.6v.2"/></svg>About</button><button id="liked" data-i="heart">Saved</button><button id="roll" data-i="dice">Shuffle</button></nav>
 <dialog id="zoom" aria-label="Artwork"></dialog><dialog id="panel"></dialog><dialog id="kitchen" aria-label="Cooking guide"></dialog><div id="toast" role="status"></div>
-<script src="portions.js?v=party1" defer></script><script src="groceries.js?v=aisles1" defer></script><script src="app.js?v=aisles1" defer></script><script defer src="atlas.js?v=discover1"></script></body></html>
+<script src="portions.js?v=party1" defer></script><script src="groceries.js?v=aisles2" defer></script><script src="app.js?v=aisles2" defer></script><script defer src="atlas.js?v=discover1"></script></body></html>
 
