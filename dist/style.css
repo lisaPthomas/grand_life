@@ -794,3 +794,47 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 
 .weekly-list .weekly-scope{margin:8px 0 14px;color:var(--mute)}
 .weekly-list .party select{max-width:55%}
+
+/* A compact, magazine-style masthead and search rail. The slot keeps the
+   document's original geometry intact as the header changes position. */
+:root{--sticky-offset:0px;--sticky-scroll-room:138px}
+.mastheadSlot{height:139px}
+#siteMasthead.is-compact{position:fixed;z-index:12;top:0;inset-inline:0;border-bottom:2px solid var(--gold);box-shadow:0 2px 15px #42260b12}
+#siteMasthead.is-compact nav.wrap{height:64px}
+#siteMasthead.is-compact #home{width:clamp(138px,15vw,174px)}
+#siteMasthead.is-compact #manage{width:42px}
+#siteMasthead.is-compact .club-band{display:none}
+#stickySearch{position:fixed;inset-inline:0;top:66px;z-index:11;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 5px 12px #39230b14;padding:8px 0}
+.compactSearch{display:flex;align-items:center;justify-content:center;gap:10px}
+.compactField{display:flex;align-items:center;gap:4px;min-width:0;flex:1;max-width:470px;background:#fffcf6;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 15px}
+.compactField:focus-within{border-color:var(--ink)}
+.compactField input{width:100%;min-width:0;padding:4px 0;font-size:16px;border:none;background:transparent;outline:none}
+.compactField button{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff9eb}
+.compactSearch button:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+#stickyMatches{font-size:13px;color:var(--mute);white-space:nowrap}
+#stickyRefine{flex:none;gap:6px;min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:#fffcf6;font-size:14px}
+#stickyRefine.has-selection{background:#e3ebdd;border-color:var(--ink)}
+.srOnly{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#results,.discoveryRow,#feature{scroll-margin-top:var(--sticky-scroll-room)}
+#worldNav:not([hidden]){top:var(--sticky-offset)}
+@media(min-width:761px){
+ #homeCollections .collectionHead{position:sticky;top:var(--sticky-offset);z-index:2;background:var(--bg);margin-bottom:8px;padding:7px 0}
+}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference) and (hover:hover){
+ /* Move the complete Club Scene frame, not its contents, to preserve artwork and titles. */
+ #homeCollections .collectionTrack .reel.scene-motion{transform:translateY(var(--scene-drift,0%));transition:none}
+}
+@media(max-width:760px){
+ :root{--sticky-scroll-room:calc(80px + env(safe-area-inset-top))}
+ .mastheadSlot{height:auto}
+ #stickySearch{top:0;padding:calc(6px + env(safe-area-inset-top)) 0 6px}
+ .compactSearch{gap:7px}
+ .compactField{padding-left:12px}
+ .compactField button{width:44px;height:44px}
+ #stickyRefine{padding-inline:11px;font-size:13px}
+ #stickyMatches{display:none}
+ #stickySearch .compactField,#stickyRefine{min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+ #homeCollections .collectionTrack .reel.scene-motion{transform:none;transition:none}
+}
