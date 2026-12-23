@@ -207,6 +207,14 @@ function collectionTrack(id,html){
  if(!track.resizeWatcher){track.resizeWatcher=new ResizeObserver(()=>track.onscroll?.());track.resizeWatcher.observe(track)}
  sync()
 }
+
+/* Keep destination captions independent of the original world-detail polaroids. */
+function destinationPolaroid(world){
+ const src='art/'+esc(art.worldDestinations?.[world]||art.worldArt[world])+'.webp'
+ const caption=art.worldDestinationCaptions?.[world]
+ if(!caption||!art.worldDestinations?.[world])return '<img loading="lazy" src="'+src+'" alt="">'
+ return '<span class="worldPolaroid"><span class="worldPrint" style="--world-paper:url(&quot;'+src+'&quot;)"><img loading="lazy" src="'+src+'" alt=""><span class="worldNote"><span class="worldNoteInk">'+esc(caption)+'</span></span></span></span>'
+}
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()
  collectionTrack('holidayTrack',holiday.map(supperCard).join(''))
@@ -215,7 +223,7 @@ function renderCollections(){
  const worlds=source.worlds.map(([name,desc],i)=>({name,desc,i,count:catalog.filter(r=>norm(r.col[0])===norm(name)).length})).filter(w=>w.count)
  const offset=worlds.length?(new Date().getMonth()*7)%worlds.length:0
  const rotated=worlds.slice(offset).concat(worlds.slice(0,offset)).slice(0,12)
- collectionTrack('escapeTrack',rotated.map(w=>'<button class="escapeCard" data-world="'+w.i+'"><img loading="lazy" src="art/'+esc(art.worldDestinations?.[w.name]||art.worldArt[w.name])+'.webp" alt=""><span class="name">'+esc(w.name)+'</span><span class="season">'+w.count+' supper'+(w.count===1?'':'s')+'</span></button>').join(''))
+ collectionTrack('escapeTrack',rotated.map(w=>'<button class="escapeCard" data-world="'+w.i+'">'+destinationPolaroid(w.name)+'<span class="name">'+esc(w.name)+'</span><span class="season">'+w.count+' supper'+(w.count===1?'':'s')+'</span></button>').join(''))
 }
 
 function show(title,body,foot='',mode=''){panel.className=mode;panel.innerHTML='<div class="row">'+title+'<button class="round" aria-label="Close" data-close>'+icon('x')+'</button></div><div class="inner">'+body+'</div>'+foot;panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'Supper');if(!panel.open)panel.showModal();panel.scrollTop=0}
@@ -533,7 +541,7 @@ function paint(){
 $('records').innerHTML=available.map(({w,desc,i,n})=>{
 if(!norm(w+' '+desc).includes(norm($('findWorld').value)))return ''
 
-return `<button data-world="${i}"><img loading="lazy" src="art/${esc(art.worldDestinations?.[w]||art.worldArt[w])}.webp" alt=""><b>${esc(w)}</b><span>${n+(n===1?' supper':' suppers')}</span></button>`
+return `<button data-world="${i}">${destinationPolaroid(w)}<b>${esc(w)}</b><span>${n+(n===1?' supper':' suppers')}</span></button>`
 }).join('')||'No matching worlds.'
 }
 $('findWorld').oninput=paint;paint()
