@@ -146,6 +146,7 @@ if(curated){
  $('grid').innerHTML=filtered.slice(0,visibleLimit).map(supperCard).join('')||'<div class="empty"><h3>'+(only&&!saved.size?'No saved suppers yet':'No suppers match')+'</h3><p>'+(only&&!saved.size?'Tap the heart on a supper to save it here.':'Remove a filter or try a different search.')+'</p><button class="apply" data-clear>Explore all suppers</button></div>'
  for(const reel of $('grid').querySelectorAll('.reel'))bindReel(reel)
 }
+ updateCompactSearch(n)
 }
 // Original, compact Grand Life occasion emblems. Each is a decorative mark inside the accessible filter button.
 const occasionEmblems={
@@ -195,10 +196,11 @@ function collectionTrack(id,html){
  track.innerHTML=html||'<p class="collectionEmpty">No matching suppers in this collection yet.</p>'
  track.scrollLeft=left
  for(const reel of track.querySelectorAll('.reel'))bindReel(reel)
- const controls=track.parentElement.querySelector('.collectionControls')
+ const controls=track.closest('.discoveryRow').querySelector('.collectionControls')
  controls.innerHTML='<button type="button" data-direction="-1" aria-label="Previous in '+esc(track.getAttribute('aria-label'))+'">‹</button><button type="button" data-direction="1" aria-label="Next in '+esc(track.getAttribute('aria-label'))+'">›</button>'
  const [prev,next]=controls.querySelectorAll('button')
  const sync=()=>{prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-2}
+ controls.hidden=track.hidden
  controls.onclick=e=>{
   const b=e.target.closest('[data-direction]')
   if(b)track.scrollBy({left:Number(b.dataset.direction)*Math.max(160,track.clientWidth*.82),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -209,7 +211,13 @@ function collectionTrack(id,html){
 }
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()
- collectionTrack('holidayTrack',holiday.map(supperCard).join(''))
+ const lead=$('holidayLead')
+ lead.hidden=!holiday.length
+ lead.innerHTML=holiday.length?supperCard(holiday[0]):''
+ for(const reel of lead.querySelectorAll('.reel'))bindReel(reel)
+ $('holidayTrack').hidden=holiday.length===1
+ $('holidayTrack').parentElement.hidden=holiday.length===1
+ collectionTrack('holidayTrack',holiday.slice(1).map(supperCard).join(''))
  collectionTrack('cozyTrack',cozy.map(supperCard).join(''))
  collectionTrack('topTrack',featured.map((r,i)=>'<div class="rankedCard"><span class="rankNumber" aria-label="Rank '+(i+1)+'">'+(i+1)+'</span>'+supperCard(r)+'</div>').join(''))
  const worlds=source.worlds.map(([name,desc],i)=>({name,desc,i,count:catalog.filter(r=>norm(r.col[0])===norm(name)).length})).filter(w=>w.count)
@@ -222,7 +230,7 @@ function show(title,body,foot='',mode=''){panel.className=mode;panel.innerHTML='
 // One shared dialog for simple and advanced filtering. Each group is OR; groups combine with AND.
 const advancedKeys=[11,15,12,13,16,20,21]
 function picker(k){filterPanel(filterLabels[k],[Number(k)],true)}
-function filterPanel(title,keys,expandAll=false){
+function filterPanel(title,keys,expandAll=false,fromCompact=false){
  const draft=Object.fromEntries(Object.entries(chosen).map(([k,v])=>[k,[...v]])),expanded=new Set()
  const groupHtml=k=>'<details class="filterGroup" data-group="'+k+'" '+(expandAll||(keys.length<=2&&keys[0]===k)||draft[k]?.length?'open':'')+'><summary>'+esc(filterLabels[k])+'<span id="groupCount'+k+'"></span></summary><div class="filterBody">'+
   (values[k].length>16?'<label class="filterLookup"><span>Search '+esc(filterLabels[k].toLowerCase())+'</span><input type="search" placeholder="Find an option" data-lookup="'+k+'"></label>':'')+
@@ -253,7 +261,7 @@ function filterPanel(title,keys,expandAll=false){
   $('opts'+k).querySelector('[data-option="'+b.dataset.option+'"]')?.focus({preventScroll:true})
  }
  $('resetFilters').onclick=()=>{for(const k of keys)draft[k]=[];panel.querySelectorAll('[data-lookup]').forEach(i=>i.value='');paint()}
- $('applyFilters').onclick=()=>{chosen=draft;guidedMode=false;panel.close();render()}
+ $('applyFilters').onclick=()=>{chosen=draft;guidedMode=false;panel.close();if(fromCompact)showFullCatalog=true;render();if(fromCompact)showResultTop()}
 }
 function showResultTop(){
  $('results').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
@@ -449,6 +457,77 @@ if(d.like){let i=+d.like,id=catalog[i].id,origin=b.closest('.collectionTrack')?.
 if(panel.open){b.innerHTML=icon('heart')+(saved.has(id)?'Saved':'Save');b.classList.toggle('on',saved.has(id))}else (origin?$(origin):document).querySelector('[data-like="'+i+'"]')?.focus({preventScroll:true})}
 })
 panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
+// Scroll enhancements are confined to the catalog and never capture wheel/touch input.
+let stickyFrame=0
+function scheduleStickyBrowse(){
+ if(stickyFrame)return
+ stickyFrame=requestAnimationFrame(()=>{stickyFrame=0;paintStickyBrowse()})
+}
+function updateCompactSearch(n){
+ const input=$('stickyQuery')
+ if(document.activeElement!==input&&input.value!==q.value)input.value=q.value
+ $('stickyMatches').textContent=n+' supper'+(n===1?'':'s')
+ const active=Object.values(chosen).reduce((sum,tags)=>sum+tags.length,0)+(activeCollection?1:0)
+ $('stickyRefine').innerHTML=icon('tune',18)+'<span>Filters'+(active?' · '+active:'')+'</span>'
+ $('stickyRefine').setAttribute('aria-label','Refine search'+(active?' · '+active+' selected':''))
+ $('stickyRefine').classList.toggle('has-selection',Boolean(active))
+ scheduleStickyBrowse()
+}
+function paintStickyBrowse(){
+ const desktop=matchMedia('(min-width:761px)').matches
+ const masthead=$('siteMasthead'),rail=$('stickySearch')
+ const fixed=desktop&&window.scrollY>=100
+ masthead.classList.toggle('is-compact',fixed)
+ const visible=!$('results').hidden&&!!$('bar').offsetHeight
+ const threshold=fixed?masthead.offsetHeight:0
+ // A small overlap buffer keeps the bar stable when the original search is just leaving view.
+ const outside=$('bar').getBoundingClientRect().bottom<=threshold+8
+ const show=visible&&(outside||(document.activeElement===$('stickyQuery')&&!rail.hidden))
+ if(rail.hidden===show){
+  if(!show&&rail.contains(document.activeElement)){
+   if(visible)$('advancedFilters').focus({preventScroll:true})
+   else (planning?$('planTab'):$('aboutTab')).focus({preventScroll:true})
+  }
+  rail.hidden=!show
+ }
+ const offset=(fixed?masthead.offsetHeight:0)+(show?rail.offsetHeight:0)
+ document.documentElement.style.setProperty('--sticky-offset',offset+'px')
+ if(desktop&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!$('homeCollections').hidden){
+  for(const track of $('homeCollections').querySelectorAll('.collectionTrack:not(.escapeTrack)')){
+   const bounds=track.getBoundingClientRect()
+   if(bounds.bottom<0||bounds.top>window.innerHeight)continue
+   const phase=Math.max(-1,Math.min(1,(bounds.top+bounds.height/2-window.innerHeight/2)/(window.innerHeight/2+bounds.height/2)))
+   track.style.setProperty('--scene-drift',(phase*1.3).toFixed(2)+'%')
+  }
+ }
+}
+function setupChapterStack(){
+ // Each chapter pins only once its full height has passed through the viewport.
+ // ResizeObserver keeps offsets correct when artwork, viewport or map selection changes.
+ const stack=$('chapterStack')
+ const observe=new ResizeObserver(entries=>{
+  for(const {target} of entries){
+   const height=target.getBoundingClientRect().height
+   if(height>0)target.style.setProperty('--layer-height',Math.ceil(height)+'px')
+  }
+ })
+ for(const el of stack.querySelectorAll('.storyChapter,#holidayLead,#atlasMount'))observe.observe(el)
+}
+function setupStickyBrowse(){
+ $('stickyFind').innerHTML=icon('search',20)
+ $('stickySearchForm').onsubmit=e=>{
+  e.preventDefault();q.value=$('stickyQuery').value
+  $('stickyQuery').blur();guidedMode=false;showFullCatalog=true;render();showResultTop()
+ }
+ $('stickyRefine').onclick=()=>filterPanel('Refine your search',[18,19,14,17,...advancedKeys],false,true)
+ // If the user returns to the full form, keep the compact and full query in sync.
+ $('stickyQuery').oninput=()=>{q.value=$('stickyQuery').value;guidedMode=false;render()}
+ $('stickyQuery').onblur=()=>scheduleStickyBrowse()
+ window.addEventListener('scroll',scheduleStickyBrowse,{passive:true})
+ window.addEventListener('resize',scheduleStickyBrowse,{passive:true})
+ panel.addEventListener('close',scheduleStickyBrowse)
+ scheduleStickyBrowse()
+}
 async function init(){
 ;[source,pics,art,guides,family]=await Promise.all(['data','pics','art','guides','family'].map(n=>fetch(n+'.json'+(n==='data'?'?v=satin2018':n==='art'?'?v=satin2018':'')).then(r=>r.json())))
 descriptions=Object.fromEntries(source.worlds.map(([w,t])=>[norm(w),t]));setup(read('local',null)||source.rows)
@@ -471,6 +550,8 @@ $('advancedFilters').onclick=()=>filterPanel('More filters',advancedKeys)
 $('supperFinder').onclick=openSupperFinder
 $('refineResults').onclick=()=>filterPanel('Refine your search',[18,19,14,17,...advancedKeys])
 setupPlanner()
+setupStickyBrowse()
+setupChapterStack()
 render()
 }
 init().catch(()=>{$('count').textContent='Couldn’t load suppers. Please refresh.'})
@@ -1017,6 +1098,7 @@ function showPlan(open,about=false){
  $('liked').setAttribute('aria-pressed',!open&&!about&&only)
  if(open){if(autoWeek)weekStart=monday();loadPlan()}
  $('roll').disabled=$('random').disabled=!(open?weekly:filtered).length
+ scheduleStickyBrowse()
 }
 function shortDish(s){return s.split(/\n|\s+\(/)[0].trim()}
 function paintPlan(){
@@ -1222,6 +1304,7 @@ function bindReel(reel,initial,plan=false){
  function mark(j){
   if(j<0||j>=dots.length||active===j)return
   active=j
+  reel.classList.toggle('scene-motion',j===0)
   dots.forEach((dot,k)=>{
    dot.setAttribute('aria-pressed',j===k)
    reel.children[k].tabIndex=caption&&j===k?0:-1
@@ -1252,4 +1335,3 @@ function bindReel(reel,initial,plan=false){
  reel.onscroll=()=>{if(reel.clientWidth)mark(Math.round(reel.scrollLeft/reel.clientWidth))}
  reel.onclick=e=>{const b=e.target.closest('button');if(b)mark([...reel.children].indexOf(b))}
 }
-
