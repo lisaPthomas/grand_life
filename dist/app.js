@@ -215,7 +215,7 @@ function renderCollections(){
  const worlds=source.worlds.map(([name,desc],i)=>({name,desc,i,count:catalog.filter(r=>norm(r.col[0])===norm(name)).length})).filter(w=>w.count)
  const offset=worlds.length?(new Date().getMonth()*7)%worlds.length:0
  const rotated=worlds.slice(offset).concat(worlds.slice(0,offset)).slice(0,12)
- collectionTrack('escapeTrack',rotated.map(w=>'<button class="escapeCard" data-world="'+w.i+'"><img loading="lazy" src="art/'+esc(art.worldCandids?.[w.name]||art.worldArt[w.name])+'.webp" alt=""><span class="name">'+esc(w.name)+'</span><span class="season">'+w.count+' supper'+(w.count===1?'':'s')+'</span></button>').join(''))
+ collectionTrack('escapeTrack',rotated.map(w=>'<button class="escapeCard" data-world="'+w.i+'"><img loading="lazy" src="art/'+esc(art.worldDestinations?.[w.name]||art.worldArt[w.name])+'.webp" alt=""><span class="name">'+esc(w.name)+'</span><span class="season">'+w.count+' supper'+(w.count===1?'':'s')+'</span></button>').join(''))
 }
 
 function show(title,body,foot='',mode=''){panel.className=mode;panel.innerHTML='<div class="row">'+title+'<button class="round" aria-label="Close" data-close>'+icon('x')+'</button></div><div class="inner">'+body+'</div>'+foot;panel.setAttribute('aria-label',panel.querySelector('h2')?.textContent||'Supper');if(!panel.open)panel.showModal();panel.scrollTop=0}
