@@ -804,7 +804,8 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 #records .worldPrint img,.escapeCard .worldPrint img{display:block;width:100%;height:100%;aspect-ratio:550/676;object-fit:contain;background:transparent;box-shadow:none;border-radius:0;clip-path:inset(0 0 17.56% 0);transform:none}
 #records button:hover .worldPrint{transform:translateY(-4px)}
 #records button:hover .worldPrint img{transform:none}
-/* The lower 23px of each original card are unprinted, aged paper. Stretch
-   that portion only to make a naturally textured blank writing area. */
-#records .worldNote,.escapeCard .worldNote{position:absolute;inset:82.44% 0 0;display:flex;justify-content:center;align-items:center;text-align:center;padding:3% 4%;background-color:#f5e7cd;background-image:var(--world-paper);background-size:100% 2940%;background-position:center bottom;background-repeat:no-repeat}
+/* The lower 23px of the Zissou’s original card are unprinted, aged paper.
+   Reuse that one verified blank strip for every destination, so no old logo
+   fragments show through on cards with inconsistent footer margins. */
+#records .worldNote,.escapeCard .worldNote{position:absolute;inset:82.44% 0 0;display:flex;justify-content:center;align-items:center;text-align:center;padding:3% 4%;background-color:#f5e7cd;background-image:url(art/destination-54.webp);background-size:100% 2940%;background-position:center bottom;background-repeat:no-repeat}
 #records .worldNoteInk,.escapeCard .worldNoteInk{display:block;max-width:100%;font-family:Letter,"Bradley Hand",cursive;font-weight:700;font-size:clamp(12px,9.8cqw,31px);line-height:.94;letter-spacing:-.012em;color:#282820;transform:rotate(-1.5deg);text-shadow:.15px 0 currentColor;overflow-wrap:normal}
