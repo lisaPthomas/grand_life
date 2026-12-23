@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),panel=$('panel'),q=$('q')
 const shapes={calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C5 8 5 16 12 22C19 16 19 8 12 2Z',tune:'M3 7h4m6 0h8M3 17h8m6 0h4M13 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M17 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
-heart:'M20.5 5.5C18 3 14 3.4 12 6.5 10 3.4 6 3 3.5 5.5S1 12 4.5 15.3L12 22 19.5 15.3Q25 10 20.5 5.5Z',
+cart:'M2 3h3l3 12h12l2-8H6M9 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M19 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3',cartPlus:'M2 3h3l3 12h12l1-4M9 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M19 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M12 7h10M17 2v10',heart:'M20.5 5.5C18 3 14 3.4 12 6.5 10 3.4 6 3 3.5 5.5S1 12 4.5 15.3L12 22 19.5 15.3Q25 10 20.5 5.5Z',
 dice:'M4 2H20Q22 2 22 4V20Q22 22 20 22H4Q2 22 2 20V4Q2 2 4 2ZM7 7h.5m9.5 0h.5M12 12h.5M7 17h.5m9.5 0h.5',
 more:'M4 12h.1M12 12h.1M20 12h.1',
 search:'M17 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 16l6 6',
@@ -34,8 +34,62 @@ function editionImage(r,view=mode){
  if(!Number.isInteger(n)) return ''
  return view==='illustrated' ? 'figures/'+n : view==='food' ? 'world-frames/'+n : ''
 }
-let family,guides,art,mode=artworkViews[0],source,pics,descriptions={},catalog=[],values={},filtered=[],saved=new Set(read('saved',[])),only=false,chosen={},limit=24,toastId
-const savedFlag=i=>saved.has(catalog[i].id)
+let family,guides,art,mode=artworkViews[0],source,pics,descriptions={},catalog=[],values={},filtered=[],cart=loadCart(),chosen={},limit=24,toastId
+// Migrate favorites once; an intentionally empty cart must not restore old saves.
+function loadCart(){
+ const previous=read('cart',null)
+ const ids=previous===null?read('saved',[]):previous
+ const result=new Set(Array.isArray(ids)?ids.filter(id=>typeof id==='string'):[])
+ if(previous===null)save('cart',[...result])
+ return result
+}
+function cartSuppers(){
+ const byId=new Map(catalog.map(r=>[r.id,r]))
+ return [...cart].map(id=>byId.get(id)).filter(Boolean)
+}
+function cartMeals(){return cartSuppers().filter(r=>guides[r.id])}
+function cartLabel(r){return cart.has(r.id)?'In cart':'Add to cart'}
+function cartAction(r,detail=false){
+ const added=cart.has(r.id),label=cartLabel(r)
+ return `<button data-cart-add="${r.i}" class="${detail?'detail-cart':'like'} ${added?'on':''}" aria-label="${esc(added?'Open cart — '+r.col[1]+' is in cart':'Add '+r.col[1]+' to cart')}" title="${esc(label)}" ${added?'aria-haspopup="dialog"':''}>${icon(added?'check':'cartPlus')}${detail?label:''}</button>`
+}
+function syncCartUI(){
+ const count=cartSuppers().length
+ for(const id of ['cartButton','cartDock']){
+  const button=$(id)
+  button.innerHTML=icon('cart',id==='cartDock'?22:19)+'Cart'+(count?' <span class="cart-count">'+count+'</span>':'')
+  button.setAttribute('aria-label','Cart, '+count+' supper'+(count===1?'':'s'))
+ }
+ const sourceButton=document.querySelector('[data-plan-source=cart]')
+ if(sourceButton)sourceButton.textContent='From your cart'+(count?' ('+count+')':'')
+ document.querySelectorAll('[data-cart-add]').forEach(button=>{
+  const r=catalog[+button.dataset.cartAdd]
+  if(!r)return
+  const added=cart.has(r.id),label=cartLabel(r)
+  button.classList.toggle('on',added)
+  button.innerHTML=icon(added?'check':'cartPlus')+(button.classList.contains('detail-cart')?label:'')
+  button.setAttribute('aria-label',added?'Open cart — '+r.col[1]+' is in cart':'Add '+r.col[1]+' to cart')
+  button.title=label
+  if(added)button.setAttribute('aria-haspopup','dialog')
+  else button.removeAttribute('aria-haspopup')
+ })
+}
+function changeCart(r,add){
+ if(!r)return
+ add?cart.add(r.id):cart.delete(r.id)
+ save('cart',[...cart])
+ syncCartUI()
+ if(planning&&planMode==='cart')loadCartPlan()
+}
+function openCart(){
+ const rows=cartSuppers(),eligible=cartMeals().length
+ show('<h2>Your cart</h2>',
+  rows.length?'<p class="cart-intro">'+rows.length+' supper'+(rows.length===1?'':'s')+' ready to plan. Review your picks, then meal prep them together.</p><div class="cart-items">'+
+  rows.map(r=>`<article class="cart-item"><button class="cart-thumb" data-open="${r.i}" aria-label="View ${esc(r.col[1])}"><img src="${esc(planImage(r))}.webp" alt=""></button><div class="cart-copy"><span class="world">${esc(r.col[0])}</span><h3><button data-open="${r.i}">${esc(r.col[1])}</button></h3><p>${esc(shortDish(r.col[7]||r.col[6]||r.col[5]))}</p><small>${guides[r.id]?adults(r)+' adults'+(familyPlan(r)?' · 2 kids':''):'Cooking guides unavailable'}</small></div><button class="cart-remove" data-cart-remove="${r.i}" aria-label="Remove ${esc(r.col[1])} from cart">Remove</button></article>`).join('')+'</div>'+
+  (eligible<rows.length?'<p class="cart-notice">Only suppers with cooking guides can be included in Meal Prep.</p>':''):
+  '<div class="cart-empty">'+icon('cart',48)+'<h3>Nothing in your cart yet.</h3><p>Add the suppers you’d love to cook, then plan your shopping and prep in one place.</p></div>',
+  '<div class="foot cart-foot"><button class="under" data-close>Continue exploring</button><button class="apply" data-cart-prep '+(eligible?'':'disabled')+'>'+icon('calendar')+'Meal Prep'+(eligible?' · '+eligible:'')+'</button></div>','cart-panel')
+}
 function soundtrack(url,title){
  if(!/^https:\/\/open\.spotify\.com\/playlist\/[A-Za-z0-9]{22}(?:[?][^\s]*)?$/.test(url||''))return ''
  return '<a class="soundtrack" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="Listen on Spotify – '+esc(title)+'"><span aria-hidden="true">▶</span>Listen on Spotify</a>'
@@ -54,7 +108,7 @@ values[k]=arr?[...arr.filter(n=>list.includes(n)),...list.filter(n=>!arr.include
 }
 function matches(filters=chosen,omit=''){
 const query=key(q.value),world=query.replace(/^the /,''),exact=world&&catalog.some(r=>key(r.col[0]).replace(/^the /,'')===world),words=query.split(' '),fields=Object.keys(filters).filter(k=>k!=omit&&filters[k].length)
-return catalog.filter(r=>(!only||saved.has(r.id))&&(exact?key(r.col[0]).replace(/^the /,'')===world:words.every(w=>(' '+r.search).includes(' '+w)))&&fields.every(k=>filters[k].some(x=>r.f[k].includes(x))))}
+return catalog.filter(r=>(exact?key(r.col[0]).replace(/^the /,'')===world:words.every(w=>(' '+r.search).includes(' '+w)))&&fields.every(k=>filters[k].some(x=>r.f[k].includes(x))))}
 let picksMonth=-1,showFullCatalog=false
 function monthDistance(r,start){
  let best=12
@@ -78,18 +132,15 @@ filtered=matches()
 const sort=$('order').value
 picksMonth=new Date().getMonth()
 filtered.sort((a,b)=>sort==='az'?a.col[1].localeCompare(b.col[1]):sort==='world'?a.col[0].localeCompare(b.col[0]):sort==='month'?months.indexOf(a.col[11])-months.indexOf(b.col[11]):monthDistance(a,picksMonth)-monthDistance(b,picksMonth)||a.rank-b.rank)
-$('count').textContent=filtered.length+(only?' saved':'')+' supper'+(filtered.length===1?'':'s')
-$('saved').innerHTML=icon('heart')+'Saved'+(saved.size?' ('+saved.size+')':'')
-$('saved').classList.toggle('on',only);$('saved').setAttribute('aria-pressed',only)
+$('count').textContent=filtered.length+' supper'+(filtered.length===1?'':'s')
+syncCartUI()
 $('sorticon').innerHTML=icon('sort',17)+esc($('order').selectedOptions[0].text)
 $('roll').disabled=$('random').disabled=!filtered.length
-$('browse').setAttribute('aria-pressed',!only)
-$('liked').setAttribute('aria-pressed',only)
-$('liked').innerHTML=icon('heart',22)+'Saved'+(saved.size?' ('+saved.size+')':'')
+$('browse').setAttribute('aria-pressed',!planning&&$('about').hidden)
 $('chips').innerHTML=[15,12,13,14,16,17,20,21].map(k=>'<button class="chip '+(chosen[k]?.length?'on':'')+'" data-f="'+k+'">'+icon(names[k].toLowerCase())+names[k]+(chosen[k]?.length?' · '+chosen[k].length:'')+'</button>').join('')
 document.querySelectorAll('#bar [data-f]').forEach(b=>{let k=b.dataset.f,a=chosen[k]||[];b.querySelector('small').textContent=a.length?a[0]+(a.length>1?' +'+(a.length-1):''):'Any '+names[k].toLowerCase()})
 let active=Object.entries(chosen).flatMap(([k,a])=>a.map((v,j)=>'<button data-drop="'+k+'-'+j+'">'+esc(v)+icon('x',14)+'</button>')).join('')
-$('selected').innerHTML=active+(active||q.value||only?'<button data-clear>Clear all</button>':'')
+$('selected').innerHTML=active+(active||q.value?'<button data-clear>Clear all</button>':'')
 for(let t of artworkViews)$(t).setAttribute('aria-pressed',mode===t)
 let activeWorld=source.worlds.findIndex(([w])=>norm(q.value)===norm(w)&&catalog.some(r=>norm(r.col[0])===norm(w)))
 if(currentWorld!==activeWorld){
@@ -100,7 +151,7 @@ $('worldNav').hidden=activeWorld<0
 $('backWorld').textContent=worldReturn?.map?'← Back to Map':worldReturn?.escape?'← Back to Explore':'← Back to Worlds'
 currentWorld=activeWorld
 $('feature').innerHTML=activeWorld<0?'':worldHeader(activeWorld)
-const curated=!showFullCatalog&&!only&&!q.value.trim()&&!Object.values(chosen).some(a=>a.length)&&sort==='mix'
+const curated=!showFullCatalog&&!q.value.trim()&&!Object.values(chosen).some(a=>a.length)&&sort==='mix'
 $('homeCollections').hidden=!curated
 $('allCatalogTop').hidden=!curated
 $('grid').hidden=curated
@@ -110,14 +161,14 @@ if(curated){
  renderCollections()
  window.refreshHomeAtlas?.()
 }else{
- $('grid').innerHTML=filtered.slice(0,limit).map(supperCard).join('')||'<div class="empty"><h3>'+(only&&!saved.size?'No saved suppers yet':'No suppers match')+'</h3><p>'+(only&&!saved.size?'Tap the heart on a supper to save it here.':'Remove a filter or try a different search.')+'</p><button class="apply" data-clear>Explore all suppers</button></div>'
+ $('grid').innerHTML=filtered.slice(0,limit).map(supperCard).join('')||'<div class="empty"><h3>No suppers match</h3><p>Remove a filter or try a different search.</p><button class="apply" data-clear>Explore all suppers</button></div>'
  for(const reel of $('grid').querySelectorAll('.reel'))bindReel(reel)
 }
 }
 function supperCard(r){
 if(r.sleeve&&editionImage(r,'food'))return worldCard(r)
 let cover=editionImage(r)||(mode==='covers'&&r.sleeve?'art/'+r.sleeve:''), img=cover||mealPhoto(r)
-return `<article><button class="card" data-open="${r.i}"><span class="photo ${cover?'album':''}">${!cover && mode==="food"?filmPhoto(r):`<img alt="" loading="lazy" src="${img}.webp">`}</span><span class="world">${esc(r.col[0])}</span><span class="name">${esc(r.col[1])}</span>${cardMenuSummary(r)}</button><button aria-label="Save ${esc(r.col[1])}" aria-pressed="${savedFlag(r.i)}" data-like="${r.i}" class="like ${savedFlag(r.i)?'on':''}">${icon('heart')}</button></article>`
+return `<article><button class="card" data-open="${r.i}"><span class="photo ${cover?'album':''}">${!cover && mode==="food"?filmPhoto(r):`<img alt="" loading="lazy" src="${img}.webp">`}</span><span class="world">${esc(r.col[0])}</span><span class="name">${esc(r.col[1])}</span>${cardMenuSummary(r)}</button>${cartAction(r)}</article>`
 }
 // These collections use the sheet tags and the existing editorial Club Picks.
 function homeCollections(){
@@ -263,7 +314,7 @@ function course(c,n,j){
 }
 function detail(i,planView){
 let r=catalog[i],c=r.col,about=descriptions[norm(c[0])]
-show('<button data-like="'+i+'" class="'+(savedFlag(i)?'on':'')+'">'+icon('heart')+(savedFlag(i)?'Saved':'Save')+'</button><img class="supper-brand" src="grand-life-logo.png" alt="Grand Life Supper Club">',
+show(cartAction(r,true)+'<img class="supper-brand" src="grand-life-logo.png" alt="Grand Life Supper Club">',
  '<div class="supper-heading"><span class="world">'+esc(c[0])+' · '+esc(c[11])+'</span><h2>'+esc(c[1])+'</h2>'+'<div class="tags">'+[...r.f[18],...r.f[19]].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>'+
  '<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+supperPlanning(r)+
  '<section class="supper-atmosphere">'+soundtrack(r.playlist,c[1])+'<p class="notes">'+esc(c[2].replace(/\s*→\s*$/,'').replace(/^Field Notes:\s*/,''))+'</p></section>'+
@@ -303,9 +354,9 @@ if(r.sleeve&&editionImage(r,'food')){
 }else inner.insertAdjacentHTML('beforebegin','<div class="spread"><img src="'+mealPhoto(r)+'.webp" alt=""></div>')
 $('siblings').onclick=()=>{panel.close();clearAll();q.value=c[0];render();showWorldTop()}
 }
-function clearAll(){showPlan(false);showFullCatalog=false;only=false;chosen={};q.value='';$('order').value='mix';render()}
+function clearAll(){showPlan(false);showFullCatalog=false;chosen={};q.value='';$('order').value='mix';render()}
 function settings(){
-show('<h2>Collection settings</h2>',(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':'<details class="install"><summary>Install on your phone</summary><p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.</p><p>On Android, open the Chrome menu and choose Add to Home screen.</p><p>Sign in if prompted. Saved suppers and CSV imports are local to each browser or installed app.</p></details>')+'<p>'+catalog.length+' suppers · '+(read('local',null)?'Imported on this device':'Sheet snapshot · Dec 20, 2026')+'</p><p>Search across menus, worlds and field notes. Pick any matching tag in each category. Different categories narrow the results together.</p><p>Favorites and imports stay in this browser. AI-generated photos illustrate the mood of each menu.</p><h3>Refresh from Sheets</h3><p>Open the <a href="https://docs.google.com/spreadsheets/d/1FnudniyeFutz215eHQWwRtU2XFm4TPjrkKMjFmF8xDg/edit#gid=1781939525" target="_blank" rel="noopener">Suppers tab</a> and choose File → Download → Comma-separated values. Import the CSV below to replace the local collection. This won’t change your sheet.</p><input type="file" aria-label="Import Suppers CSV" id="csv" accept=".csv,text/csv"><p id="msg" role="status"></p><button class="under" id="restore">Restore original collection</button>')
+show('<h2>Collection settings</h2>',(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':'<details class="install"><summary>Install on your phone</summary><p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.</p><p>On Android, open the Chrome menu and choose Add to Home screen.</p><p>Sign in if prompted. Cart selections and CSV imports are local to each browser or installed app.</p></details>')+'<p>'+catalog.length+' suppers · '+(read('local',null)?'Imported on this device':'Sheet snapshot · Dec 20, 2026')+'</p><p>Search across menus, worlds and field notes. Pick any matching tag in each category. Different categories narrow the results together.</p><p>Cart selections and imports stay in this browser. AI-generated photos illustrate the mood of each menu.</p><h3>Refresh from Sheets</h3><p>Open the <a href="https://docs.google.com/spreadsheets/d/1FnudniyeFutz215eHQWwRtU2XFm4TPjrkKMjFmF8xDg/edit#gid=1781939525" target="_blank" rel="noopener">Suppers tab</a> and choose File → Download → Comma-separated values. Import the CSV below to replace the local collection. This won’t change your sheet.</p><input type="file" aria-label="Import Suppers CSV" id="csv" accept=".csv,text/csv"><p id="msg" role="status"></p><button class="under" id="restore">Restore original collection</button>')
 $('restore').onclick=()=>{save('local',null);setup(source.rows);panel.close();clearAll();window.scrollTo(0,0)}
 $('csv').onchange=async e=>{if(!e.target.files.length)return
 try{let [head,...content]=csv(await e.target.files[0].text()),indices=source.rows[0].map(h=>head.findIndex(x=>norm(x)===norm(h)))
@@ -327,8 +378,20 @@ if(d.f)picker(d.f)
 if(d.drop){let [k,i]=d.drop.split('-');chosen[k].splice(+i,1);render()}
 if('clear'in d)clearAll()
 if(d.open)detail(+d.open)
-if(d.like){let i=+d.like,id=catalog[i].id,origin=b.closest('.collectionTrack')?.id;saved.has(id)?saved.delete(id):saved.add(id);save('saved',[...saved]);render(false)
-if(panel.open){b.innerHTML=icon('heart')+(saved.has(id)?'Saved':'Save');b.classList.toggle('on',saved.has(id))}else (origin?$(origin):document).querySelector('[data-like="'+i+'"]')?.focus({preventScroll:true})}
+if(d.cartAdd!=null){
+ const r=catalog[+d.cartAdd]
+ if(cart.has(r.id))openCart()
+ else changeCart(r,true)
+}
+if(d.cartRemove!=null){
+ changeCart(catalog[+d.cartRemove],false)
+ openCart()
+ ;(panel.querySelector('[data-cart-remove]')||panel.querySelector('[data-close]')).focus({preventScroll:true})
+}
+if('cartPrep' in d){
+ panel.close();showPlan(true,false,'cart');window.scrollTo(0,0)
+ $('planTab').focus({preventScroll:true})
+}
 })
 panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
 async function init(){
@@ -340,13 +403,12 @@ $('home').onclick=()=>{$('order').value='mix';clearAll();window.scrollTo(0,0)}
 $('order').onchange=()=>render();q.oninput=()=>render()
 $('bar').onsubmit=e=>{e.preventDefault();q.blur();if(!q.value.trim()&&!Object.values(chosen).some(a=>a.length))showFullCatalog=true;render();$('results').scrollIntoView({behavior:'smooth'})}
 $('source').onclick=$('manage').onclick=settings
-$('saved').onclick=()=>{showPlan(false);only=!only;render()}
+$('cartButton').onclick=$('cartDock').onclick=openCart
 $('random').onclick=()=>{if(planning&&weekly.length)openMeal(weekly[Math.floor(Math.random()*weekly.length)]);else if(filtered.length)detail(filtered[Math.floor(Math.random()*filtered.length)].i)}
 $('atlas').onclick=$('worlds').onclick=gallery
 for(let t of artworkViews)$(t).onclick=()=>{mode=t;individual.clear();render(false)}
 $('roll').onclick=$('random').onclick
 $('browse').onclick=allSuppers
-$('liked').onclick=()=>{showPlan(false);only=true;render();window.scrollTo(0,0)}
 $('more').onclick=()=>{limit+=24;render(false)}
 $('allCatalogTop').onclick=$('viewCatalog').onclick=()=>{showFullCatalog=true;render();$('results').scrollIntoView({block:'start'});$('count').setAttribute('tabindex','-1');$('count').focus({preventScroll:true})}
 setupPlanner()
@@ -368,7 +430,7 @@ const [w]=source.worlds[i],r=catalog.find(r=>norm(r.col[0])===norm(w))
 if(!r){show('<h2>'+esc(w)+'</h2>',worldHeader(i)+'<p>No suppers in this collection yet.</p>','','preview');return}
 const mapOrigin=!!origin?.closest('#homeAtlas'),escapeOrigin=!!origin?.closest('#escapeTrack')
 worldReturn={i,map:mapOrigin,escape:escapeOrigin,search:$('findWorld')?.value||'',scroll:panel.scrollTop}
-if(panel.open)panel.close();showPlan(false);only=false;showFullCatalog=false
+if(panel.open)panel.close();showPlan(false);showFullCatalog=false
 chosen=mapOrigin&&$('mapCuisine').value?{19:[$('mapCuisine').value]}:{}
 q.value=r.col[0];render();showWorldTop()
 }
@@ -673,7 +735,7 @@ function worldMark(w,id,sub){
 }
 
 // Weekly supper club. A local Monday anchors each plan, including across DST.
-let planning=false,weekly=[],weekStart,autoWeek=true,weekPool=[]
+let planning=false,weekly=[],weekStart,autoWeek=true,weekPool=[],planMode='weekly'
 function monday(today=new Date()){
  const d=new Date(today.getFullYear(),today.getMonth(),today.getDate(),12)
  d.setDate(d.getDate()-(d.getDay()+6)%7)
@@ -745,7 +807,8 @@ function openMeal(r){
  detail(r.i,planArtwork)
  panel.querySelector('[data-menu=weeknight]').click()
 }
-function showPlan(open,about=false){
+function loadCartPlan(){weekly=cartMeals();weekPool=[];paintPlan();$('roll').disabled=$('random').disabled=!weekly.length}
+function showPlan(open,about=false,selection=planMode){
  $('about').hidden=!about
  $('aboutTab').setAttribute('aria-pressed',about)
  $('aboutDock').setAttribute('aria-pressed',about)
@@ -754,37 +817,48 @@ function showPlan(open,about=false){
  document.querySelector('.hero').hidden=$('results').hidden=open||about
  $('catalogTab').setAttribute('aria-pressed',!open&&!about)
  $('planTab').setAttribute('aria-pressed',open)
- $('browse').setAttribute('aria-pressed',!open&&!about&&!only)
- $('liked').setAttribute('aria-pressed',!open&&!about&&only)
- if(open){if(autoWeek)weekStart=monday();loadPlan()}
+ $('browse').setAttribute('aria-pressed',!open&&!about)
+ if(open){planMode=selection;if(planMode==='cart')loadCartPlan();else{if(autoWeek||!weekStart)weekStart=monday();loadPlan()}}
  $('roll').disabled=$('random').disabled=!(open?weekly:filtered).length
 }
 function shortDish(s){return s.split(/\n|\s+\(/)[0].trim()}
 function paintPlan(){
- const end=shiftDay(weekStart,6),month=months[shiftDay(weekStart,3).getMonth()]
+ const fromCart=planMode==='cart'
+ const date=weekStart||monday(),end=shiftDay(date,6),month=months[shiftDay(date,3).getMonth()]
  const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'})
- const current=stamp(monday())===stamp(weekStart)
- $('planner').innerHTML=`<div class="plan-head"><div class="weekbar"><button data-week="-1" aria-label="Previous week">‹</button>
- <strong aria-live="polite">${fmt(weekStart)} – ${fmt(end)}, ${end.getFullYear()}</strong>
+ const current=stamp(monday())===stamp(date)
+ const count=cartSuppers().length
+ const head=fromCart?`<h1>From your <em>cart</em></h1>
+ <p>${weekly.length} supper${weekly.length===1?'':'s'} · Weeknight recipes, shopping lists and game plans.</p>
+ ${count>weekly.length?'<p class="cart-notice">Suppers without cooking guides are not included.</p>':''}
+ <div class="cart-plan-actions"><button class="under" data-open-cart>Edit cart ${count?'('+count+')':''}</button>${weekly.length?'<button class="apply" id="weekShop">Cart shopping list</button>':''}</div>`:
+ `<div class="weekbar"><button data-week="-1" aria-label="Previous week">‹</button>
+ <strong aria-live="polite">${fmt(date)} – ${fmt(end)}, ${end.getFullYear()}</strong>
  <button data-week="1" aria-label="Next week">›</button></div>
  <h1>${current?'This week’s':'Your weekly'} <em>suppers</em></h1>
  <p>${weekly.length===4?'Four dinners':weekly.length+' available dinners'} from the ${month} menu, with Weeknight guides.</p>
- ${current?'':'<button class="under" data-week="0">Back to this week</button>'}</div>
- <div class="views plan-art" role="group" aria-label="Meal Prep artwork">${artworkViews.map(t=>`<button data-edition="${t}" aria-pressed="${planArtwork===t}">${esc($(t).textContent)}</button>`).join('')}</div>
+ ${current?'':'<button class="under" data-week="0">Back to this week</button>'}`
+ $('planner').innerHTML=`<div class="views plan-source" role="group" aria-label="Meal Prep source"><button data-plan-source="weekly" aria-pressed="${!fromCart}">Weekly picks</button><button data-plan-source="cart" aria-pressed="${fromCart}">From your cart${count?' ('+count+')':''}</button></div>
+ <div class="plan-head">${head}</div>
+ ${weekly.length?`<div class="views plan-art" role="group" aria-label="Meal Prep artwork">${artworkViews.map(t=>`<button data-edition="${t}" aria-pressed="${planArtwork===t}">${esc($(t).textContent)}</button>`).join('')}</div>
  <div class="mealgrid">${weekly.map((r,j)=>`<article class="mealcard"><button class="card" data-meal="${j}">
- <span class="photo album"><img src="${esc(planImage(r))}.webp" alt=""></span><b class="nightLabel">Night 0${j+1}</b>
+ <span class="photo album"><img src="${esc(planImage(r))}.webp" alt=""></span><b class="nightLabel">${fromCart?'Supper':'Night'} ${String(j+1).padStart(2,'0')}</b>
  <span class="world">${esc(r.col[0])}</span><span class="name">${esc(r.col[1])}</span>
- <span class="dish">${esc(shortDish(r.col[7]))}${r.col[6]?' · '+esc(shortDish(r.col[6])):''}</span></button>
- <div class="mealfoot"><button data-meal="${j}">View supper ↗</button>${weekPool.length>weekly.length?`<button data-swap="${j}" aria-label="Swap ${esc(r.col[1])}">Swap ⇄</button>`:''}</div></article>`).join('')}</div>
- ${weekly.length?'<div class="weeklybar"><button class="apply" id="weekShop">Weekly shopping list</button></div>':''}`
+ <span class="dish">${esc(shortDish(r.col[7]))}${r.col[6]?' · '+esc(shortDish(r.col[6])):''}</span>${fromCart?`<span class="prep-party">${adults(r)} adults${familyPlan(r)?' · 2 kids':''}</span>`:''}</button>
+ <div class="mealfoot"><button data-meal="${j}">View supper ↗</button>${!fromCart&&weekPool.length>weekly.length?`<button data-swap="${j}" aria-label="Swap ${esc(r.col[1])}">Swap ⇄</button>`:''}</div></article>`).join('')}</div>
+ ${fromCart?'':'<div class="weeklybar"><button class="apply" id="weekShop">Weekly shopping list</button></div>'}`:fromCart?'<div class="cart-empty"><p>Add suppers with cooking guides to your cart to start meal prep.</p><button class="apply" data-explore>Explore suppers</button></div>':''}`
 }
 function setupPlanner(){
+ panel.addEventListener('close',()=>{if(planning&&planMode==='cart')loadCartPlan()})
  $('aboutDock').onclick=$('aboutTab').onclick=()=>{showPlan(false,true);window.scrollTo(0,0)}
  $('planTab').onclick=()=>showPlan(true)
  $('catalogTab').onclick=allSuppers
  $('planner').onclick=e=>{
   const b=e.target.closest('button');if(!b)return
   const d=b.dataset
+  if(d.planSource){showPlan(true,false,d.planSource);$('planner').querySelector('[data-plan-source="'+d.planSource+'"]').focus({preventScroll:true});return}
+  if('openCart' in d){openCart();return}
+  if('explore' in d){allSuppers();return}
   if(d.edition){
    planArtwork=d.edition
    $('planner').querySelectorAll('[data-edition]').forEach(btn=>btn.setAttribute('aria-pressed',btn===b))
@@ -807,7 +881,7 @@ function setupPlanner(){
   }
   if(b.id==='weekShop')weeklyShop()
  }
- function rollover(){refreshClubPicks();if(planning&&autoWeek&&!panel.open&&stamp(weekStart)!==stamp(monday()))showPlan(true)}
+ function rollover(){refreshClubPicks();if(planning&&planMode==='weekly'&&autoWeek&&!panel.open&&stamp(weekStart)!==stamp(monday()))showPlan(true)}
  window.addEventListener('pageshow',rollover)
  window.addEventListener('focus',rollover)
  document.addEventListener('visibilitychange',rollover)
@@ -815,7 +889,7 @@ function setupPlanner(){
 }
 async function weeklyShop(){
  const meals=weekly.slice()
- show('<h2>Weekly shopping list</h2>','<p>Loading ingredients…</p>','','weekly-list')
+ show('<h2>'+(planMode==='cart'?'Cart':'Weekly')+' shopping list</h2>','<p>Loading ingredients…</p>','','weekly-list')
  const target=panel.querySelector('.inner'),items=[]
  try{
   const sets=await Promise.all(meals.map(async r=>{
@@ -828,7 +902,7 @@ async function weeklyShop(){
    const checked=read(storage,[]).includes(idx)
    return `<label><input type="checkbox" data-idx="${items.push({storage,idx})-1}" ${checked?'checked':''}><span>${esc(name)}</span></label>`
   }
-  target.innerHTML='<p>Grouped by supper. Add up shared ingredients across nights. Checkmarks sync with each Weeknight list.</p>'+meals.map((r,j)=>{
+  target.innerHTML='<p>Grouped by supper. Add up shared ingredients across suppers. Checkmarks sync with each Weeknight list.</p>'+meals.map((r,j)=>{
    const page=weeknightPage(sets[j],1,r),storage='checked-'+guides[r.id][1]+'-'+page.id+(page.scaled?'-'+adults(r):'')
    const kids=familyPlan(r)
    const adultList=page.lines.map(([h,line],idx)=>h?'<h4>'+esc(line)+'</h4>':item(storage,idx,line)).join('')
@@ -862,7 +936,7 @@ function worldCard(r){
  const title=esc(r.col[1])
  return `<article class="world-card">${artCarousel(r)}
  <button class="card" data-open="${r.i}"><span class="world">${esc(r.col[0])}</span><span class="name">${title}</span>${cardMenuSummary(r)}</button>
- <button aria-label="Save ${title}" aria-pressed="${savedFlag(r.i)}" data-like="${r.i}" class="like ${savedFlag(r.i)?'on':''}">${icon('heart')}</button></article>`
+ ${cartAction(r)}</article>`
 }
 function artCarousel(r,zoom=false){
  const title=esc(r.col[1]),labels=artworkViews.map(id=>esc($(id).textContent))
