@@ -984,3 +984,67 @@ article:has(>.card-actions)>.card{height:auto;flex:1}
  .trophy-heading{gap:8px;margin:18px 0 12px}
  .trophy-stats span{font-size:11px;line-height:1.25}
 }
+
+/* Make each cooking style an explicit, selectable menu comparison. */
+#panel.detail .menu-choice-section{margin-bottom:22px}
+#panel.detail .menu-choice-section h3{font-size:clamp(21px,2.5vw,26px);margin:0 0 10px;letter-spacing:-.025em}
+#panel.detail .menu-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:none;margin:0;padding:0}
+#panel.detail .menu-toggle .menu-choice{
+ display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:7px;text-align:left;
+ min-width:0;min-height:110px;padding:13px 15px;
+ color:var(--ink);border:1px solid #cdbd9e;border-radius:14px;background:#fffaf0;
+ box-shadow:0 2px 5px #43250d08;overflow-wrap:anywhere
+}
+#panel.detail .menu-toggle .menu-choice[aria-pressed=true]{
+ border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),0 3px 8px #173f3514;background:#e5ede0
+}
+#panel.detail .menu-toggle .menu-choice:hover{border-color:var(--ink);color:var(--ink)}
+.menu-choice-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.menu-choice-heading strong{font:700 clamp(19px,2.3vw,26px)/1.1 var(--ser);letter-spacing:-.03em}
+.menu-choice-check{width:19px;height:19px;border:1.5px solid #a89980;border-radius:50%;flex:0 0 auto;display:grid;place-items:center}
+.menu-choice[aria-pressed=true] .menu-choice-check{border-color:var(--ink);background:var(--ink)}
+.menu-choice[aria-pressed=true] .menu-choice-check:after{content:"";width:8px;height:4px;border-left:2px solid #fffaf0;border-bottom:2px solid #fffaf0;transform:translateY(-1px) rotate(-45deg)}
+.menu-choice-food{font:700 15px/1.35 DM,sans-serif}
+.menu-choice-drinks{font:400 13px/1.4 DM,sans-serif;color:var(--mute)}
+.menu-choice-unavailable{font:700 12px/1.3 DM,sans-serif;color:#923923}
+#panel.detail .menu-choice-note{font:400 13px/1.45 DM,sans-serif;color:var(--mute);margin:9px 0 0}
+.planning-selection{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;margin:10px 0}
+#panel.detail .planning-selection .planning-summary{margin:0}
+#panel.detail .change-menu{min-height:36px;font-size:13px;line-height:1.2;text-decoration:underline;text-underline-offset:3px;color:var(--hot);padding:4px 2px}
+#panel.detail .change-menu:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+@media(max-width:760px){
+ #panel.detail .menu-choice-section{margin-bottom:18px}
+ #panel.detail .menu-toggle{gap:8px}
+ #panel.detail .menu-toggle .menu-choice{padding:11px 10px;gap:6px}
+ .menu-choice-heading strong{font-size:clamp(18px,5vw,23px)}
+ .menu-choice-food{font-size:14px}
+ .menu-choice-drinks{font-size:13px}
+}
+
+
+/* Trophy Room belongs to the main masthead, not the Explore / Meal Prep switch. */
+header #trophyTab{white-space:nowrap;flex-shrink:0;min-height:44px;color:var(--ink)}
+header #trophyTab:hover,header #trophyTab[aria-pressed=true]{color:#835b0c}
+header #trophyTab[aria-pressed=true] .trophy{fill:#fab42a;stroke:#835b0c}
+header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;border-radius:8px}
+@media(min-width:761px){
+ header #trophyTab{margin-left:auto}
+ header #cartButton{margin-left:0}
+}
+@media(min-width:761px) and (max-width:925px){
+ header #trophyTab{width:42px;gap:0}
+ header #trophyTab span{display:none}
+}
+@media(min-width:761px) and (max-width:1200px){
+ header #random{font-size:0;gap:0;width:42px;min-width:42px;padding:0}
+ header #random svg{display:block}
+}
+@media(max-width:760px){
+ header nav.wrap{grid-template-columns:40px 40px minmax(0,1fr) 44px 42px;gap:0}
+ header #home{grid-area:1/3;min-width:0;max-width:100%;justify-self:center}
+ header #trophyTab{grid-area:1/4;justify-self:center;width:44px;height:44px;flex-direction:column;gap:2px}
+ header #trophyTab svg{width:21px;height:21px}
+ header #trophyTab span{font-size:0;line-height:1}
+ header #trophyTab span:after{content:"Trophy";font:700 9px/1 DM,sans-serif}
+ header #manage{grid-area:1/5}
+}

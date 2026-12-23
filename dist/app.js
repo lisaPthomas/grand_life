@@ -454,10 +454,30 @@ function partyNote(r,k,page,weeknight){
  return '<div class="portion-tip"><b>'+Portions.format(n/4)+'× the four-person menu</b> '+tips[k]+'</div>'
 }
 
-function menuToggle(){
- return '<div class="views menu-toggle" role="group" aria-label="Cooking style">'+
-  '<button data-menu="weeknight" aria-controls="supperMenu" aria-pressed="false">Weeknight</button>'+
-  '<button data-menu="weekend" aria-controls="supperMenu" aria-pressed="true">Weekend</button></div>'
+// The comparison and the displayed menu use the same course definitions.
+function menuCourses(r,weeknight){
+ const plates=weeknight?[['Main',7],['Side',6]]:[['Main',7],['Side',6],['Starter',5],['Dessert',8]]
+ const drinks=weeknight?[['Beer pairing',9],['Wine pairing',10]]:[['Cocktail',3],['Zero proof',4],['Beer pairing',9],['Wine pairing',10]]
+ const present=rows=>rows.filter(([,j])=>r.col[j])
+ return {plates:present(plates),drinks:present(drinks)}
+}
+function menuToggle(r){
+ const card=weeknight=>{
+  const {plates,drinks}=menuCourses(r,weeknight)
+  const food=[...plates].sort((a,b)=>a[1]===5?-1:b[1]===5?1:0).map(([label])=>label).join(' + ')
+  const drinkLabels=drinks.filter(([,j])=>j<9).map(([label])=>label==='Zero proof'?'Zero-proof':label)
+  const hasBeer=drinks.some(([,j])=>j===9),hasWine=drinks.some(([,j])=>j===10)
+  if(hasBeer||hasWine)drinkLabels.push(hasBeer&&hasWine?'Beer or wine pairing':hasBeer?'Beer pairing':'Wine pairing')
+  const unavailable=guides[r.id]&&!weeknight&&noAdultPages.has(guides[r.id][0])
+  return '<button type="button" class="menu-choice" data-menu="'+(weeknight?'weeknight':'weekend')+'" aria-controls="supperMenu" aria-pressed="'+!weeknight+'">'+
+   '<span class="menu-choice-heading"><strong>'+(weeknight?'Weeknight':'Weekend')+'</strong><span class="menu-choice-check" aria-hidden="true"></span></span>'+
+   '<span class="menu-choice-food">'+esc(food||'Menu not available')+'</span>'+
+   (drinkLabels.length?'<span class="menu-choice-drinks">'+esc(drinkLabels.join(' · '))+'</span>':'')+
+   (unavailable?'<span class="menu-choice-unavailable">Adult cooking guides unavailable</span>':'')+'</button>'
+ }
+ return '<section class="menu-choice-section" aria-labelledby="menuChoiceTitle"><h3 id="menuChoiceTitle">Choose your menu</h3>'+
+  '<div class="menu-toggle" role="group" aria-label="Cooking style">'+card(true)+card(false)+'</div>'+
+  '<p class="menu-choice-note">'+(guides[r.id]?'Your choice updates the menu, recipes, shopping list and game plan.':'Your choice updates the menu below.')+'</p></section>'
 }
 // Give the dish name visual priority without losing any of the sheet's details.
 function menuItem(c,label,j){
@@ -471,13 +491,12 @@ function menuItem(c,label,j){
 }
 function supperMenu(r,weeknight){
  const c=r.col
- const plates=weeknight?[['Main',7],['Side',6]]:[['Main',7],['Side',6],['Starter',5],['Dessert',8]]
- const drinks=weeknight?[['Beer pairing',9],['Wine pairing',10]]:[['Cocktail',3],['Zero proof',4],['Beer pairing',9],['Wine pairing',10]]
+ const {plates,drinks}=menuCourses(r,weeknight)
  const group=(title,rows,kind)=>{
   const html=rows.map(([label,j])=>menuItem(c,label,j)).join('')
   return html?'<section class="menu-group '+kind+'"><h3>'+title+'</h3><div class="menu-grid">'+html+'</div></section>':''
  }
- return group(weeknight?'Weeknight menu':'On the menu',plates,'menu-plates')+group(weeknight?'Pairings':'Drinks & pairings',drinks,'menu-drinks')
+ return group(weeknight?'Weeknight menu':'Weekend menu',plates,'menu-plates')+group(weeknight?'Pairings':'Drinks & pairings',drinks,'menu-drinks')
 }
 function planningSummary(r,weeknight){
  const missing=!weeknight&&noAdultPages.has(guides[r.id]?.[0])
@@ -490,7 +509,7 @@ function planningSummary(r,weeknight){
 function supperPlanning(r){
  return '<section class="supper-planning" aria-labelledby="planningTitle"><h3 id="planningTitle">Plan your supper</h3>'+
   '<div class="party-options">'+partyPicker(r,'partySize')+babyGrand(r)+'</div>'+
-  menuToggle()+'<p class="planning-summary" id="planningSummary" aria-live="polite">'+esc(planningSummary(r,false))+'</p>'+
+  '<div class="planning-selection"><p class="planning-summary" id="planningSummary" aria-live="polite">'+esc(planningSummary(r,false))+'</p><button type="button" class="change-menu" id="changeMenu">Change menu</button></div>'+
   (guides[r.id]?guideButtons(r):'<p>Cooking guides are not available for this supper yet.</p>')+'</section>'
 }
 function course(c,n,j){
@@ -500,7 +519,7 @@ function detail(i,planView){
 let r=catalog[i],c=r.col,about=descriptions[norm(c[0])]
 show('<span aria-hidden="true"></span><img class="supper-brand" src="grand-life-logo.png" alt="Grand Life Supper Club">',
  '<div class="supper-heading"><span class="world">'+esc(c[0])+' · '+esc(c[11])+'</span><h2>'+esc(c[1])+'</h2>'+'<div class="tags">'+[...r.f[18],...r.f[19]].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>'+
- supperActions(r,true)+'<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+supperPlanning(r)+
+ supperActions(r,true)+menuToggle(r)+'<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+supperPlanning(r)+
  '<section class="supper-atmosphere">'+soundtrack(r.playlist,c[1])+'<p class="notes">'+esc(c[2].replace(/\s*→\s*$/,'').replace(/^Field Notes:\s*/,''))+'</p></section>'+
  (about?'<details><summary>About '+esc(c[0])+'</summary>'+esc(about)+'</details>':'')+'<details><summary>All supper tags</summary>'+Object.keys(names).map(k=>course(c,names[k],k)).join('')+'</details><button id="siblings" class="under">Explore '+esc(c[0])+'</button><small>Grand Life Supper Club · AI-generated food imagery</small>','','detail')
 const missingWeekend=noAdultPages.has(guides[r.id]?.[0])
@@ -515,12 +534,15 @@ const toggle=panel.querySelector('.menu-toggle')
 toggle.onclick=e=>{
  const button=e.target.closest('[data-menu]')
  if(!button||button.getAttribute('aria-pressed')==='true')return
- const previousTop=toggle.getBoundingClientRect().top
  for(const option of toggle.children)option.setAttribute('aria-pressed',option===button)
  if(missingWeekend&&$('partySize'))$('partySize').closest('label').style.display=button.dataset.menu==='weeknight'?'':'none'
  $('supperMenu').innerHTML=supperMenu(r,button.dataset.menu==='weeknight')
  updateSummary()
- if(e.isTrusted)panel.scrollTop+=toggle.getBoundingClientRect().top-previousTop
+}
+$('changeMenu').onclick=()=>{
+ const active=toggle.querySelector('[aria-pressed=true]')
+ active?.focus({preventScroll:true})
+ toggle.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
 }
 const selected=planView||individual.get(r.id)||mode
 const inner=panel.querySelector('.inner')
@@ -914,8 +936,8 @@ async function openKitchen(r,k,refocus=false){
    (data.some(d=>d.adapted)?'<p class="portion-tip">Adapted from the menu for '+esc(data.filter(d=>d.adapted).map(d=>d.title).join(' and '))+'. Quantities are estimates.</p>':'')+
    (k===1?'<p>Grouped by dish. Add quantities for ingredients used in both.</p>':k===2?'<p>Cooking highlights in suggested order. See Recipes for every step.</p>':''):''
   const hasPage=!!page?.lines.length
-  area.innerHTML=(hasPage?partyPicker(r,'servings'):'')+notice+partyNote(r,k,page,weeknight)+familyGuide(r,k,!hasPage)+
-   (hasPage&&!weeknight&&familyPlan(r)?'<div class="guideinfo">Full supper · '+adults(r)+' adults</div>':'')
+  const modeNotice=weeknight?notice:'<div class="guideinfo">Weekend · '+(hasPage?'Full supper · '+adults(r)+' adults':'Adult guide unavailable')+'</div>'
+  area.innerHTML=(hasPage?partyPicker(r,'servings'):'')+modeNotice+partyNote(r,k,page,weeknight)+familyGuide(r,k,!hasPage)
   if($('servings')){
    $('servings').onchange=e=>{setAdults(r,Number(e.target.value));openKitchen(r,k,true)}
    if(refocus)$('servings').focus({preventScroll:true})
@@ -1139,6 +1161,7 @@ function openMeal(r){
 function showPlan(open,about=false,trophy=false){
  trophyView=trophy
  $('trophyRoom').hidden=!trophy
+ $('supperViews').hidden=trophy
  $('trophyTab').setAttribute('aria-pressed',trophy)
  $('about').hidden=!about
  $('aboutTab').setAttribute('aria-pressed',about)
