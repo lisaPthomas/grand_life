@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),panel=$('panel'),q=$('q')
 const shapes={calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C5 8 5 16 12 22C19 16 19 8 12 2Z',tune:'M3 7h4m6 0h8M3 17h8m6 0h4M13 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M17 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
-heart:'M20.5 5.5C18 3 14 3.4 12 6.5 10 3.4 6 3 3.5 5.5S1 12 4.5 15.3L12 22 19.5 15.3Q25 10 20.5 5.5Z',
+cart:'M2 3h3l3 12h12l2-8H6M9 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M19 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3',trophy:'M7 3h10v7a5 5 0 0 1-10 0V3M7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5M12 15v5m-5 1h10',heart:'M20.5 5.5C18 3 14 3.4 12 6.5 10 3.4 6 3 3.5 5.5S1 12 4.5 15.3L12 22 19.5 15.3Q25 10 20.5 5.5Z',
 dice:'M4 2H20Q22 2 22 4V20Q22 22 20 22H4Q2 22 2 20V4Q2 2 4 2ZM7 7h.5m9.5 0h.5M12 12h.5M7 17h.5m9.5 0h.5',
 more:'M4 12h.1M12 12h.1M20 12h.1',
 search:'M17 10.5a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 16l6 6',
@@ -37,6 +37,123 @@ function editionImage(r,view=mode){
 let activeCollection='',guidedMode=false
 let family,guides,art,mode=artworkViews[0],source,pics,descriptions={},catalog=[],values={},filtered=[],saved=new Set(read('saved',[])),only=false,chosen={},limit=24,toastId
 const savedFlag=i=>saved.has(catalog[i].id)
+let cartStart=null,planSource='weekly',trophyView=false,trophyFilter='all'
+let trophies=read('trophy-room',[])
+if(!Array.isArray(trophies))trophies=[]
+function activeCartWeek(){return cartStart||monday()}
+function setCartWeek(date){cartStart=stamp(date)===stamp(monday())?null:date}
+function cartKey(date=activeCartWeek()){return 'cart-week-'+stamp(date)}
+function cartIds(date=activeCartWeek()){
+ const ids=read(cartKey(date),[])
+ return new Set(Array.isArray(ids)?ids:[])
+}
+function cartSuppers(date=activeCartWeek()){
+ const byId=new Map(catalog.map(r=>[r.id,r]))
+ return [...cartIds(date)].map(id=>byId.get(id)).filter(Boolean)
+}
+function cartMeals(date=activeCartWeek()){return cartSuppers(date).filter(r=>guides[r.id])}
+function weekLabel(date=activeCartWeek()){
+ const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'})
+ return fmt(date)+' – '+fmt(shiftDay(date,6))
+}
+function trophyEntries(r){return trophies.filter(entry=>entry.supper===r.id)}
+function actionButton(r,kind,large=false){
+ const inCart=cartIds().has(r.id),tried=trophyEntries(r).length,savedIt=saved.has(r.id)
+ const state=kind==='save'?savedIt:kind==='cart'?inCart:tried>0
+ const title=kind==='save'?(savedIt?'Saved':'Save'):kind==='cart'?(inCart?'In cart':large?'Add to cart':'Cart'):(tried?(large?'Log again':'Tried'):large?'Log supper':'Trophy')
+ const label=kind==='save'?(savedIt?'Remove '+r.col[1]+' from saved':'Save '+r.col[1]):kind==='cart'?(inCart?'View cart — '+r.col[1]+' added':'Add '+r.col[1]+' to cart for '+weekLabel()):(tried?'Log another visit to ':'Log supper or party: ')+r.col[1]
+ const data=kind==='save'?'like':kind==='cart'?'cart-add':'trophy-add'
+ const pic=kind==='save'?'heart':kind==='cart'?'cart':'trophy'
+ const detail=large?(kind==='cart'?weekLabel():kind==='trophy'?(tried?tried+' logged':'Tried it?'):'For someday'):''
+ return `<button type="button" data-${data}="${r.i}" class="club-action action-${kind}${state?' on':''}" ${kind==='save'?'aria-pressed="'+state+'"':kind==='trophy'||inCart?'aria-haspopup="dialog"':''} aria-label="${esc(label)}" title="${esc(label)}">${icon(pic,large?22:17)}<span><strong>${title}</strong>${detail?'<small>'+esc(detail)+'</small>':''}</span></button>`
+}
+function supperActions(r,large=false){
+ return '<div class="supper-actions '+(large?'detail-actions':'card-actions')+'" role="group" aria-label="Supper actions">'+['save','cart','trophy'].map(k=>actionButton(r,k,large)).join('')+'</div>'
+}
+let lastCartStamp=''
+function syncClubActions(){
+ lastCartStamp=stamp(activeCartWeek())
+ const count=cartSuppers().length
+ for(const id of ['cartButton','cartDock']){
+  const button=$(id)
+  button.innerHTML=icon('cart',id==='cartDock'?22:19)+'Cart'+(count?' <span class="club-count">'+count+'</span>':'')
+  button.setAttribute('aria-label','Cart for '+weekLabel()+', '+count+' supper'+(count===1?'':'s'))
+ }
+ for(const id of ['saved','liked']){
+  $(id).innerHTML=icon('heart',id==='liked'?22:19)+'Saved'+(saved.size?' <span class="club-count">'+saved.size+'</span>':'')
+  $(id).classList.toggle('on',only);$(id).setAttribute('aria-pressed',only&&!planning&&!trophyView&&$('about').hidden)
+ }
+ document.querySelectorAll('.supper-actions').forEach(group=>{
+  const button=group.querySelector('[data-like]')
+  const r=catalog[+button?.dataset.like]
+  if(!r)return
+  const focus=document.activeElement,active=group.contains(focus)?[...group.children].indexOf(focus):-1
+  group.innerHTML=['save','cart','trophy'].map(k=>actionButton(r,k,group.classList.contains('detail-actions'))).join('')
+  if(active>=0)group.children[active]?.focus({preventScroll:true})
+ })
+ const sourceButton=document.querySelector('[data-plan-source=cart]')
+ if(sourceButton)sourceButton.textContent='From your cart'+(cartSuppers(weekStart||activeCartWeek()).length?' ('+cartSuppers(weekStart||activeCartWeek()).length+')':'')
+}
+function clubToast(message){$('toast').textContent=message;clearTimeout(toastId);toastId=setTimeout(()=>$('toast').textContent='',2500)}
+function setCartItem(r,add,date=activeCartWeek()){
+ if(!r)return
+ const ids=cartIds(date)
+ add?ids.add(r.id):ids.delete(r.id)
+ save(cartKey(date),[...ids])
+ syncClubActions()
+ if(planning&&planSource==='cart'&&stamp(weekStart)===stamp(date))loadPlan()
+}
+function openCart(){
+ const date=activeCartWeek(),rows=cartSuppers(date),eligible=cartMeals(date).length
+ show('<h2>Your cart</h2>',
+  '<div class="cart-week"><button data-cart-week="-1" aria-label="Previous cart week">‹</button><div><strong>'+esc(weekLabel(date))+'</strong><small>'+ (stamp(date)===stamp(monday())?'This week':date.getFullYear())+'</small></div><button data-cart-week="1" aria-label="Next cart week">›</button></div>'+
+  (cartStart?'<button class="under cart-current" data-cart-week="0">Back to this week</button>':'')+
+  (rows.length?'<p class="cart-intro">'+rows.length+' supper'+(rows.length===1?'':'s')+' planned for this week.</p><div class="cart-items">'+
+  rows.map(r=>`<article class="cart-item"><button class="cart-thumb" data-open="${r.i}" aria-label="View ${esc(r.col[1])}"><img src="${esc(planImage(r))}.webp" alt=""></button><div class="cart-copy"><span class="world">${esc(r.col[0])}</span><h3><button data-open="${r.i}">${esc(r.col[1])}</button></h3><p>${esc(shortDish(r.col[7]||r.col[6]||r.col[5]))}</p><small>${guides[r.id]?adults(r)+' adults'+(familyPlan(r)?' · 2 kids':''):'Cooking guides unavailable'}</small></div><button class="cart-remove" data-cart-remove="${r.i}" aria-label="Remove ${esc(r.col[1])} from cart">Remove</button></article>`).join('')+'</div>'+
+  (eligible<rows.length?'<p class="cart-notice">Only suppers with cooking guides are included in Meal Prep.</p>':''):
+  '<div class="club-empty">'+icon('cart',44)+'<h3>Plan a grand week.</h3><p>Add suppers from Explore or Saved. Each week has its own cart.</p></div>'),
+  '<div class="foot cart-foot"><button class="under" data-close>Keep exploring</button><button class="apply" data-cart-prep '+(eligible?'':'disabled')+'>'+icon('calendar')+'Meal Prep'+(eligible?' · '+eligible:'')+'</button></div>','cart-panel')
+}
+function localDay(d=new Date()){
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function showLog(r,entry){
+ const editing=!!entry,day=entry?.date||localDay(),type=entry?.type||'supper'
+ show('<h2>'+ (editing?'Edit memory':'Log an experience')+'</h2>',
+  '<div class="log-supper"><img src="'+esc(planImage(r))+'.webp" alt=""><div><span class="world">'+esc(r.col[0])+'</span><h3>'+esc(r.col[1])+'</h3></div></div>'+
+  '<form id="trophyForm" class="trophy-form"><label>When did you make it?<input type="date" name="date" max="'+localDay()+'" required value="'+esc(day)+'"></label>'+
+  '<fieldset><legend>What was the occasion?</legend><div class="log-options">'+
+  ['supper','party'].map(t=>'<label><input type="radio" name="type" value="'+t+'" '+(type===t?'checked':'')+'><span>'+icon(t==='party'?'occasion':'craving',21)+(t==='party'?'Hosted party':'Supper')+'</span></label>').join('')+'</div></fieldset>'+
+  '<label>Rating <small>(optional)</small><select name="rating"><option value="">Not rated</option>'+[5,4,3,2,1].map(n=>'<option value="'+n+'" '+(entry?.rating===n?'selected':'')+'>'+['','★','★★','★★★','★★★★','★★★★★'][n]+'</option>').join('')+'</select></label>'+
+  '<label>Field notes <small>(optional)</small><textarea name="notes" maxlength="600" rows="3" placeholder="Who was there? What made it special?">'+esc(entry?.notes||'')+'</textarea></label>'+
+  '<button class="apply log-submit" type="submit">'+icon('trophy')+(editing?'Save memory':'Add to Trophy Room')+'</button></form>'+
+  (editing?'<button class="under remove-memory" data-remove-log="'+esc(entry.id)+'">Remove memory</button>':'<button class="under log-back" data-open="'+r.i+'">Back to supper</button>'),'','trophy-log')
+ $('trophyForm').onsubmit=e=>{
+  e.preventDefault()
+  const f=new FormData(e.currentTarget),date=String(f.get('date')),kind=String(f.get('type')),rating=Number(f.get('rating'))||0
+  if(!date||date>localDay()||!['supper','party'].includes(kind))return
+  const record={id:entry?.id||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8),supper:r.id,date,type:kind,rating,notes:String(f.get('notes')||'').trim()}
+  trophies=editing?trophies.map(t=>t.id===entry.id?record:t):[record,...trophies]
+  save('trophy-room',trophies);syncClubActions();panel.close();trophyFilter='all';showTrophyRoom()
+ }
+}
+function trophyStats(entries){
+ return {suppers:new Set(entries.map(t=>t.supper)).size,worlds:new Set(entries.map(t=>t.supper.split('|')[0])).size,parties:entries.filter(t=>t.type==='party').length}
+}
+function showTrophyRoom(){
+ showPlan(false,false,true);paintTrophyRoom();window.scrollTo(0,0);$('trophyTab').focus({preventScroll:true})
+}
+function paintTrophyRoom(){
+ const stats=trophyStats(trophies),byId=new Map(catalog.map(r=>[r.id,r]))
+ const entries=trophies.filter(t=>trophyFilter==='all'||t.type===trophyFilter).slice().sort((a,b)=>b.date.localeCompare(a.date))
+ const numbers=[[stats.suppers,'Suppers tried'],[stats.worlds,'Worlds visited'],[stats.parties,'Parties hosted']]
+ $('trophyRoom').innerHTML=`<div class="trophy-marquee"><div class="trophy-emblem">${icon('trophy',35)}</div><h1>The Trophy <em>Room</em></h1><p>Good times worth remembering.</p><div class="trophy-stats">${numbers.map(([n,label])=>'<div><strong>'+n+'</strong><span>'+label+'</span></div>').join('')}</div></div>
+ <div class="trophy-heading"><h2>Your memories</h2><div class="views" role="group" aria-label="Filter memories">${[['all','All'],['supper','Suppers'],['party','Parties']].map(([id,label])=>'<button data-trophy-filter="'+id+'" aria-pressed="'+(id===trophyFilter)+'">'+label+'</button>').join('')}</div></div>
+ ${entries.length?'<div class="trophy-grid">'+entries.map(t=>{
+ const r=byId.get(t.supper),[world,name]=t.supper.split('|'),date=new Date(t.date+'T12:00:00'),when=Number.isNaN(+date)?t.date:date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
+ return `<article class="memory-card"><div class="memory-art">${r?'<button data-open="'+r.i+'" aria-label="View '+esc(name)+'"><img src="'+esc(planImage(r))+'.webp" alt=""></button>':'<div class="memory-placeholder">'+icon('trophy',44)+'</div>'}<span class="memory-ribbon">${icon('trophy',15)} ${t.type==='party'?'Hosted party':'Supper'}</span></div><div class="memory-body"><span class="world">${esc(world)}</span><h3>${esc(name)}</h3><span class="memory-date">${esc(when)}</span>${t.rating?'<div class="memory-rating" aria-label="'+t.rating+' out of 5 stars">'+'★'.repeat(Math.min(5,Math.max(0,t.rating)))+'</div>':''}${t.notes?'<p>'+esc(t.notes)+'</p>':''}<button class="under" data-edit-log="${esc(t.id)}">Edit memory</button></div></article>`
+ }).join('')+'</div>':'<div class="club-empty trophy-empty">'+icon('trophy',48)+'<h3>'+ (trophies.length?'No memories of this kind yet.':'Your story starts at the table.')+'</h3><p>'+ (trophies.length?'Log a supper or hosted party to see it here.':'Tap the trophy on a supper after you’ve made it. Keep a record of the worlds you’ve visited and good times you’ve hosted.')+'</p><button class="apply" data-explore-club>Explore suppers</button></div>'}`
+}
 function soundtrack(url,title){
  if(!/^https:\/\/open\.spotify\.com\/playlist\/[A-Za-z0-9]{22}(?:[?][^\s]*)?$/.test(url||''))return ''
  return '<a class="soundtrack" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" aria-label="Listen on Spotify – '+esc(title)+'"><span aria-hidden="true">▶</span>Listen on Spotify</a>'
@@ -102,13 +219,10 @@ $('go').disabled=!n
 const extraCount=[11,12,13,15,16,20,21].reduce((n,k)=>n+(chosen[k]?.length||0),0)
 $('advancedFilters').innerHTML=icon('tune',17)+'More filters'+(extraCount?' · '+extraCount:'')
 $('supperFinder').innerHTML=icon('dice',17)+'Help me choose'
-$('saved').innerHTML=icon('heart')+'Saved'+(saved.size?' ('+saved.size+')':'')
-$('saved').classList.toggle('on',only);$('saved').setAttribute('aria-pressed',only)
+syncClubActions()
 $('sorticon').innerHTML=icon('sort',17)+esc($('order').selectedOptions[0].text)
 $('roll').disabled=$('random').disabled=!filtered.length
-$('browse').setAttribute('aria-pressed',!only)
-$('liked').setAttribute('aria-pressed',only)
-$('liked').innerHTML=icon('heart',22)+'Saved'+(saved.size?' ('+saved.size+')':'')
+$('browse').setAttribute('aria-pressed',!only&&!planning&&!trophyView&&$('about').hidden)
 document.querySelectorAll('#bar [data-f]').forEach(b=>{let k=b.dataset.f,a=chosen[k]||[];b.querySelector('small').textContent=a.length?labelTag(k,a[0])+(a.length>1?' +'+(a.length-1):''):'Any '+filterLabels[k].toLowerCase();b.classList.toggle('has-selection',!!a.length)})
 const food=[...(chosen[19]||[]),...(chosen[17]||[])]
 const foodBtn=document.querySelector('[data-filter-panel=food]')
@@ -170,7 +284,7 @@ function renderOccasions(){
 function supperCard(r){
 if(r.sleeve&&editionImage(r,'food'))return worldCard(r)
 let cover=editionImage(r)||(mode==='covers'&&r.sleeve?'art/'+r.sleeve:''), img=cover||mealPhoto(r)
-return `<article><button class="card" data-open="${r.i}"><span class="photo ${cover?'album':''}">${!cover && mode==="food"?filmPhoto(r):`<img alt="" loading="lazy" src="${img}.webp">`}</span><span class="world">${esc(r.col[0])}</span><span class="name">${esc(r.col[1])}</span>${cardMenuSummary(r)}</button><button aria-label="Save ${esc(r.col[1])}" aria-pressed="${savedFlag(r.i)}" data-like="${r.i}" class="like ${savedFlag(r.i)?'on':''}">${icon('heart')}</button></article>`
+return `<article><button class="card" data-open="${r.i}"><span class="photo ${cover?'album':''}">${!cover && mode==="food"?filmPhoto(r):`<img alt="" loading="lazy" src="${img}.webp">`}</span><span class="world">${esc(r.col[0])}</span><span class="name">${esc(r.col[1])}</span>${cardMenuSummary(r)}</button>${supperActions(r)}</article>`
 }
 // These collections use the sheet tags and the existing editorial Club Picks.
 function homeCollections(){
@@ -385,9 +499,9 @@ function course(c,n,j){
 }
 function detail(i,planView){
 let r=catalog[i],c=r.col,about=descriptions[norm(c[0])]
-show('<button data-like="'+i+'" class="'+(savedFlag(i)?'on':'')+'">'+icon('heart')+(savedFlag(i)?'Saved':'Save')+'</button><img class="supper-brand" src="grand-life-logo.png" alt="Grand Life Supper Club">',
+show('<span aria-hidden="true"></span><img class="supper-brand" src="grand-life-logo.png" alt="Grand Life Supper Club">',
  '<div class="supper-heading"><span class="world">'+esc(c[0])+' · '+esc(c[11])+'</span><h2>'+esc(c[1])+'</h2>'+'<div class="tags">'+[...r.f[18],...r.f[19]].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>'+
- '<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+supperPlanning(r)+
+ supperActions(r,true)+'<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+supperPlanning(r)+
  '<section class="supper-atmosphere">'+soundtrack(r.playlist,c[1])+'<p class="notes">'+esc(c[2].replace(/\s*→\s*$/,'').replace(/^Field Notes:\s*/,''))+'</p></section>'+
  (about?'<details><summary>About '+esc(c[0])+'</summary>'+esc(about)+'</details>':'')+'<details><summary>All supper tags</summary>'+Object.keys(names).map(k=>course(c,names[k],k)).join('')+'</details><button id="siblings" class="under">Explore '+esc(c[0])+'</button><small>Grand Life Supper Club · AI-generated food imagery</small>','','detail')
 const missingWeekend=noAdultPages.has(guides[r.id]?.[0])
@@ -420,7 +534,7 @@ $('siblings').onclick=()=>{panel.close();clearAll();q.value=c[0];render();showWo
 }
 function clearAll(){showPlan(false);showFullCatalog=false;only=false;activeCollection='';guidedMode=false;chosen={};q.value='';$('order').value='mix';render()}
 function settings(){
-show('<h2>Collection settings</h2>',(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':'<details class="install"><summary>Install on your phone</summary><p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.</p><p>On Android, open the Chrome menu and choose Add to Home screen.</p><p>Sign in if prompted. Saved suppers and CSV imports are local to each browser or installed app.</p></details>')+'<p>'+catalog.length+' suppers · '+(read('local',null)?'Imported on this device':'Sheet snapshot · Dec 20, 2026')+'</p><p>Search across menus, worlds and field notes. Pick any matching tag in each category. Different categories narrow the results together.</p><p>Favorites and imports stay in this browser. AI-generated photos illustrate the mood of each menu.</p><h3>Refresh from Sheets</h3><p>Open the <a href="https://docs.google.com/spreadsheets/d/1FnudniyeFutz215eHQWwRtU2XFm4TPjrkKMjFmF8xDg/edit#gid=1781939525" target="_blank" rel="noopener">Suppers tab</a> and choose File → Download → Comma-separated values. Import the CSV below to replace the local collection. This won’t change your sheet.</p><input type="file" aria-label="Import Suppers CSV" id="csv" accept=".csv,text/csv"><p id="msg" role="status"></p><button class="under" id="restore">Restore original collection</button>')
+show('<h2>Collection settings</h2>',(matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':'<details class="install"><summary>Install on your phone</summary><p>On iPhone, open this page in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App and tap Add.</p><p>On Android, open the Chrome menu and choose Add to Home screen.</p><p>Sign in if prompted. Saved suppers and CSV imports are local to each browser or installed app.</p></details>')+'<p>'+catalog.length+' suppers · '+(read('local',null)?'Imported on this device':'Sheet snapshot · Dec 20, 2026')+'</p><p>Search across menus, worlds and field notes. Pick any matching tag in each category. Different categories narrow the results together.</p><p>Saved suppers, weekly carts, Trophy Room memories and imports stay in this browser. AI-generated photos illustrate the mood of each menu.</p><h3>Refresh from Sheets</h3><p>Open the <a href="https://docs.google.com/spreadsheets/d/1FnudniyeFutz215eHQWwRtU2XFm4TPjrkKMjFmF8xDg/edit#gid=1781939525" target="_blank" rel="noopener">Suppers tab</a> and choose File → Download → Comma-separated values. Import the CSV below to replace the local collection. This won’t change your sheet.</p><input type="file" aria-label="Import Suppers CSV" id="csv" accept=".csv,text/csv"><p id="msg" role="status"></p><button class="under" id="restore">Restore original collection</button>')
 $('restore').onclick=()=>{save('local',null);setup(source.rows);panel.close();clearAll();window.scrollTo(0,0)}
 $('csv').onchange=async e=>{if(!e.target.files.length)return
 try{let [head,...content]=csv(await e.target.files[0].text()),indices=source.rows[0].map(h=>head.findIndex(x=>norm(x)===norm(h)))
@@ -445,8 +559,24 @@ if('dropCollection'in d){activeCollection='';guidedMode=false;render()}
 if(d.drop){let [k,i]=d.drop.split('-');chosen[k].splice(+i,1);guidedMode=false;render()}
 if('clear'in d)clearAll()
 if(d.open)detail(+d.open)
-if(d.like){let i=+d.like,id=catalog[i].id,origin=b.closest('.collectionTrack')?.id;saved.has(id)?saved.delete(id):saved.add(id);save('saved',[...saved]);render(false)
-if(panel.open){b.innerHTML=icon('heart')+(saved.has(id)?'Saved':'Save');b.classList.toggle('on',saved.has(id))}else (origin?$(origin):document).querySelector('[data-like="'+i+'"]')?.focus({preventScroll:true})}
+if(d.like!=null){
+ const r=catalog[+d.like]
+ saved.has(r.id)?saved.delete(r.id):saved.add(r.id);save('saved',[...saved])
+ if(only&&!planning&&!trophyView)render(false);else syncClubActions()
+}
+if(d.cartAdd!=null){
+ const r=catalog[+d.cartAdd]
+ if(cartIds().has(r.id))openCart();else{setCartItem(r,true);if(!panel.open)clubToast('Added to cart · '+weekLabel())}
+}
+if(d.cartWeek!=null){setCartWeek(+d.cartWeek?shiftDay(activeCartWeek(),7*Number(d.cartWeek)):monday());syncClubActions();openCart();panel.querySelector('[data-cart-week="'+(+d.cartWeek||1)+'"]')?.focus({preventScroll:true})}
+if(d.cartRemove!=null){setCartItem(catalog[+d.cartRemove],false);openCart();(panel.querySelector('[data-cart-remove]')||panel.querySelector('.round')).focus({preventScroll:true})}
+if('cartPrep'in d){if(cartMeals().length){weekStart=activeCartWeek();autoWeek=stamp(weekStart)===stamp(monday());planSource='cart';panel.close();showPlan(true);window.scrollTo(0,0)}}
+if(d.trophyAdd!=null)showLog(catalog[+d.trophyAdd])
+if(d.trophyFilter){trophyFilter=d.trophyFilter;paintTrophyRoom();$('trophyRoom').querySelector('[data-trophy-filter="'+d.trophyFilter+'"]').focus({preventScroll:true})}
+if(d.editLog){const entry=trophies.find(t=>t.id===d.editLog),r=entry&&catalog.find(r=>r.id===entry.supper);if(r)showLog(r,entry)}
+if(d.removeLog){const entry=trophies.find(t=>t.id===d.removeLog);if(entry)show('<h2>Remove this memory?</h2>','<p>This removes only the logged experience, not the supper from Saved or Cart.</p>','<div class="foot"><button data-close>Cancel</button><button class="apply" data-confirm-log="'+esc(entry.id)+'">Remove memory</button></div>','trophy-log')}
+if(d.confirmLog){trophies=trophies.filter(t=>t.id!==d.confirmLog);save('trophy-room',trophies);syncClubActions();panel.close();showTrophyRoom()}
+if('exploreClub'in d)allSuppers()
 })
 panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
 async function init(){
@@ -458,13 +588,14 @@ $('home').onclick=()=>{$('order').value='mix';clearAll();window.scrollTo(0,0)}
 $('order').onchange=()=>{guidedMode=false;render()};q.oninput=()=>{guidedMode=false;render()}
 $('bar').onsubmit=e=>{e.preventDefault();q.blur();showFullCatalog=true;render();showResultTop()}
 $('source').onclick=$('manage').onclick=settings
-$('saved').onclick=()=>{showPlan(false);only=!only;guidedMode=false;render()}
+$('saved').onclick=$('liked').onclick=()=>{showPlan(false);only=true;showFullCatalog=true;activeCollection='';guidedMode=false;chosen={};q.value='';$('order').value='mix';render();showResultTop()}
+$('cartButton').onclick=$('cartDock').onclick=openCart
+$('trophyTab').onclick=showTrophyRoom
 $('random').onclick=()=>{if(planning&&weekly.length)openMeal(weekly[Math.floor(Math.random()*weekly.length)]);else if(filtered.length)detail(filtered[Math.floor(Math.random()*filtered.length)].i)}
 $('atlas').onclick=$('worlds').onclick=gallery
 for(let t of artworkViews)$(t).onclick=()=>{mode=t;individual.clear();render(false)}
 $('roll').onclick=$('random').onclick
 $('browse').onclick=allSuppers
-$('liked').onclick=()=>{showPlan(false);only=true;guidedMode=false;render();window.scrollTo(0,0)}
 $('more').onclick=()=>{if(guidedMode)guidedMode=false;else limit+=24;render(false)}
 $('viewCatalog').onclick=$('browseAll').onclick=()=>{showFullCatalog=true;render();showResultTop()}
 $('advancedFilters').onclick=()=>filterPanel('More filters',advancedKeys)
@@ -989,6 +1120,7 @@ function rankWeek(start,pool,keep,recent){
 }
 function planKey(){return 'meals-'+stamp(weekStart)}
 function loadPlan(){
+ if(planSource==='cart'){setCartWeek(weekStart);weekly=cartMeals(weekStart);weekPool=[];syncClubActions();paintPlan();$('roll').disabled=$('random').disabled=!weekly.length;return}
  weekPool=weekOptions(weekStart,catalog)
  const ids=read(planKey(),[])
  const kept=Array.isArray(ids)?[...new Set(ids)].map(id=>weekPool.find(r=>r.id===id)).filter(Boolean).slice(0,4):[]
@@ -1001,49 +1133,59 @@ function planImage(r){
  return editionImage(r,planArtwork)||(r.sleeve?'art/'+r.sleeve:mealPhoto(r))
 }
 function openMeal(r){
+ setCartWeek(weekStart);syncClubActions()
  detail(r.i,planArtwork)
  panel.querySelector('[data-menu=weeknight]').click()
 }
-function showPlan(open,about=false){
+function showPlan(open,about=false,trophy=false){
+ trophyView=trophy
+ $('trophyRoom').hidden=!trophy
+ $('trophyTab').setAttribute('aria-pressed',trophy)
  $('about').hidden=!about
  $('aboutTab').setAttribute('aria-pressed',about)
- $('aboutDock').setAttribute('aria-pressed',about)
+ $('aboutDock')?.setAttribute('aria-pressed',about)
  planning=open
  $('planner').hidden=!open
- document.querySelector('.hero').hidden=$('results').hidden=open||about
- $('catalogTab').setAttribute('aria-pressed',!open&&!about)
+ document.querySelector('.hero').hidden=$('results').hidden=open||about||trophy
+ $('catalogTab').setAttribute('aria-pressed',!open&&!about&&!trophy)
  $('planTab').setAttribute('aria-pressed',open)
- $('browse').setAttribute('aria-pressed',!open&&!about&&!only)
- $('liked').setAttribute('aria-pressed',!open&&!about&&only)
- if(open){if(autoWeek)weekStart=monday();loadPlan()}
+ $('browse').setAttribute('aria-pressed',!open&&!about&&!trophy&&!only)
+ $('liked').setAttribute('aria-pressed',!open&&!about&&!trophy&&only)
+ if(open){if(autoWeek||!weekStart)weekStart=monday();setCartWeek(weekStart);syncClubActions();loadPlan()}
  $('roll').disabled=$('random').disabled=!(open?weekly:filtered).length
 }
 function shortDish(s){return s.split(/\n|\s+\(/)[0].trim()}
 function paintPlan(){
  const end=shiftDay(weekStart,6),month=months[shiftDay(weekStart,3).getMonth()]
  const fmt=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'})
- const current=stamp(monday())===stamp(weekStart)
- $('planner').innerHTML=`<div class="plan-head"><div class="weekbar"><button data-week="-1" aria-label="Previous week">‹</button>
+ const current=stamp(monday())===stamp(weekStart),fromCart=planSource==='cart',count=cartSuppers(weekStart).length
+ $('planner').innerHTML=`<div class="views plan-source" role="group" aria-label="Meal Prep source"><button data-plan-source="weekly" aria-pressed="${!fromCart}">Weekly picks</button><button data-plan-source="cart" aria-pressed="${fromCart}">From your cart${count?' ('+count+')':''}</button></div>
+ <div class="plan-head"><div class="weekbar"><button data-week="-1" aria-label="Previous week">‹</button>
  <strong aria-live="polite">${fmt(weekStart)} – ${fmt(end)}, ${end.getFullYear()}</strong>
  <button data-week="1" aria-label="Next week">›</button></div>
- <h1>${current?'This week’s':'Your weekly'} <em>suppers</em></h1>
- <p>${weekly.length===4?'Four dinners':weekly.length+' available dinners'} from the ${month} menu, with Weeknight guides.</p>
- ${current?'':'<button class="under" data-week="0">Back to this week</button>'}</div>
- <div class="views plan-art" role="group" aria-label="Meal Prep artwork">${artworkViews.map(t=>`<button data-edition="${t}" aria-pressed="${planArtwork===t}">${esc($(t).textContent)}</button>`).join('')}</div>
+ <h1>${fromCart?'Your weekly':current?'This week’s':'Your weekly'} <em>${fromCart?'cart':'suppers'}</em></h1>
+ <p>${fromCart?weekly.length+' supper'+(weekly.length===1?'':'s')+' · Weeknight recipes, shopping lists and game plans.':(weekly.length===4?'Four dinners':weekly.length+' available dinners')+' from the '+month+' menu, with Weeknight guides.'}</p>
+ ${count>weekly.length&&fromCart?'<p class="cart-notice">Suppers without cooking guides are not included.</p>':''}
+ ${current?'':'<button class="under" data-week="0">Back to this week</button>'}
+ ${fromCart?'<div class="cart-plan-actions"><button class="under" data-open-cart>Edit cart</button>'+(weekly.length?'<button class="apply" id="weekShop">Weekly shopping list</button>':'')+'</div>':''}</div>
+ ${weekly.length?`<div class="views plan-art" role="group" aria-label="Meal Prep artwork">${artworkViews.map(t=>`<button data-edition="${t}" aria-pressed="${planArtwork===t}">${esc($(t).textContent)}</button>`).join('')}</div>
  <div class="mealgrid">${weekly.map((r,j)=>`<article class="mealcard"><button class="card" data-meal="${j}">
- <span class="photo album"><img src="${esc(planImage(r))}.webp" alt=""></span><b class="nightLabel">Night 0${j+1}</b>
+ <span class="photo album"><img src="${esc(planImage(r))}.webp" alt=""></span><b class="nightLabel">${fromCart?'Supper':'Night'} ${String(j+1).padStart(2,'0')}</b>
  <span class="world">${esc(r.col[0])}</span><span class="name">${esc(r.col[1])}</span>
- <span class="dish">${esc(shortDish(r.col[7]))}${r.col[6]?' · '+esc(shortDish(r.col[6])):''}</span></button>
- <div class="mealfoot"><button data-meal="${j}">View supper ↗</button>${weekPool.length>weekly.length?`<button data-swap="${j}" aria-label="Swap ${esc(r.col[1])}">Swap ⇄</button>`:''}</div></article>`).join('')}</div>
- ${weekly.length?'<div class="weeklybar"><button class="apply" id="weekShop">Weekly shopping list</button></div>':''}`
+ <span class="dish">${esc(shortDish(r.col[7]))}${r.col[6]?' · '+esc(shortDish(r.col[6])):''}</span>${fromCart?'<span class="prep-party">'+adults(r)+' adults'+(familyPlan(r)?' · 2 kids':'')+'</span>':''}</button>
+ <div class="mealfoot"><button data-meal="${j}">View supper ↗</button>${!fromCart&&weekPool.length>weekly.length?`<button data-swap="${j}" aria-label="Swap ${esc(r.col[1])}">Swap ⇄</button>`:''}</div>${supperActions(r)}</article>`).join('')}</div>
+ ${fromCart?'':'<div class="weeklybar"><button class="apply" id="weekShop">Weekly shopping list</button></div>'}`:fromCart?'<div class="club-empty"><h3>Build your own weekly menu.</h3><p>Add some suppers to this week’s cart to get started.</p><button class="apply" data-explore-club>Explore suppers</button></div>':''}`
 }
 function setupPlanner(){
- $('aboutDock').onclick=$('aboutTab').onclick=()=>{showPlan(false,true);window.scrollTo(0,0)}
+ $('aboutTab').onclick=()=>{showPlan(false,true);window.scrollTo(0,0)}
+ panel.addEventListener('close',()=>{if(planning&&planSource==='cart')paintPlan()})
  $('planTab').onclick=()=>showPlan(true)
  $('catalogTab').onclick=allSuppers
  $('planner').onclick=e=>{
   const b=e.target.closest('button');if(!b)return
   const d=b.dataset
+  if(d.planSource){planSource=d.planSource;if(planSource==='cart')setCartWeek(weekStart);loadPlan();$('planner').querySelector('[data-plan-source="'+d.planSource+'"]').focus({preventScroll:true});return}
+  if('openCart'in d){setCartWeek(weekStart);syncClubActions();openCart();return}
   if(d.edition){
    planArtwork=d.edition
    $('planner').querySelectorAll('[data-edition]').forEach(btn=>btn.setAttribute('aria-pressed',btn===b))
@@ -1052,7 +1194,7 @@ function setupPlanner(){
   }
   if(d.week!=null){
    weekStart=+d.week?shiftDay(weekStart,7*Number(d.week)):monday()
-   autoWeek=stamp(weekStart)===stamp(monday());loadPlan()
+   autoWeek=stamp(weekStart)===stamp(monday());setCartWeek(weekStart);syncClubActions();loadPlan()
    $('planner').querySelector('[data-week="'+(+d.week||1)+'"]').focus({preventScroll:true})
   }
   if(d.meal!=null)openMeal(weekly[+d.meal])
@@ -1066,7 +1208,7 @@ function setupPlanner(){
   }
   if(b.id==='weekShop')weeklyShop()
  }
- function rollover(){refreshClubPicks();if(planning&&autoWeek&&!panel.open&&stamp(weekStart)!==stamp(monday()))showPlan(true)}
+ function rollover(){refreshClubPicks();if(planning&&autoWeek&&!panel.open&&stamp(weekStart)!==stamp(monday()))showPlan(true);if(!cartStart&&!panel.open&&lastCartStamp!==stamp(monday()))syncClubActions()}
  window.addEventListener('pageshow',rollover)
  window.addEventListener('focus',rollover)
  document.addEventListener('visibilitychange',rollover)
@@ -1202,7 +1344,7 @@ function worldCard(r){
  const title=esc(r.col[1])
  return `<article class="world-card">${artCarousel(r)}
  <button class="card" data-open="${r.i}"><span class="world">${esc(r.col[0])}</span><span class="name">${title}</span>${cardMenuSummary(r)}</button>
- <button aria-label="Save ${title}" aria-pressed="${savedFlag(r.i)}" data-like="${r.i}" class="like ${savedFlag(r.i)?'on':''}">${icon('heart')}</button></article>`
+ ${supperActions(r)}</article>`
 }
 function artCarousel(r,zoom=false){
  const title=esc(r.col[1]),labels=artworkViews.map(id=>esc($(id).textContent))
