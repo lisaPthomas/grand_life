@@ -491,6 +491,72 @@ function weeknightPage(dishes,k,r){
  return result
 }
 
+function renderRecipes(area,page,key){
+ const checked=new Set(read(key,[]))
+ const groups=[]
+ let mode='',list='',html=''
+ function closeList(){
+  if(list)html+='</'+list+'>'
+  list=''
+ }
+ for(const [i,[level,line]] of page.lines.entries()){
+  const value=esc(line),title=line.trim().replace(/:$/,'')
+  const ingredients=/^(ingredients|you['’]ll need|what you['’]ll need)$/i.test(title)
+  const method=/^(method|instructions|directions|make it|preparation|steps|make|how to make it)$/i.test(title)
+  const subheading=ingredients||method||/^(to serve|assembly|garnish|equipment|to finish|to make|to assemble)$/i.test(title)
+  if(subheading||level){
+   closeList()
+   mode=ingredients?'ul':method?'ol':''
+   if(subheading)html+='<h4>'+value+'</h4>'
+   else if(level===1){
+    groups.push({i,line})
+    html+='<h3 tabindex="-1" data-dish="'+i+'">'+value+'</h3>'
+   }else html+=level===3?'<p>'+value+'</p>':'<div class="timing">'+value+'</div>'
+   continue
+  }
+  if(/^(note|tip|gl note|optional|serves|pairing)\s*[:—]|^\d+[.)]\s/i.test(title)){
+   closeList()
+   mode=''
+  }
+  if(!mode){html+='<p>'+value+'</p>';continue}
+  if(!list){list=mode;html+='<'+list+'>'}
+  html+=mode==='ul'?'<li><label><input type="checkbox" data-prep="'+i+'" '+(checked.has(i)?'checked':'')+'><span>'+value+'</span></label></li>':'<li>'+value+'</li>'
+ }
+ closeList()
+ area.insertAdjacentHTML('beforeend','<div class="recipe-book">'+html+'</div>')
+ const book=area.querySelector('.recipe-book')
+ if(book.querySelector('[data-prep]')){
+  book.insertAdjacentHTML('afterbegin','<button type="button" class="under">Clear ingredient checks</button>')
+  book.onchange=e=>{
+   const i=Number(e.target.dataset.prep)
+   if(e.target.checked)checked.add(i)
+   else checked.delete(i)
+   save(key,[...checked])
+  }
+  book.querySelector('button').onclick=()=>{
+   checked.clear()
+   save(key,[])
+   book.querySelectorAll('input').forEach(input=>input.checked=false)
+  }
+ }
+ const first=Math.max(0,groups.findLastIndex(g=>g.i<page.start))
+ const targets=groups.slice(first)
+ if(targets.length<2)return
+ const bar=kitchen.querySelector('.row')
+ bar.insertAdjacentHTML('beforeend','<select class="recipe-jump" aria-label="Jump to a recipe"><option value="">Jump to a recipe…</option><option value="top">Back to top</option>'+
+  targets.map(g=>'<option value="'+g.i+'">'+esc(g.line)+'</option>').join('')+'</select>')
+ const jump=bar.querySelector('.recipe-jump')
+ jump.onchange=()=>{
+  const target=book.querySelector('[data-dish="'+jump.value+'"]')
+  if(target){
+   const top=getComputedStyle(bar).position==='sticky'?bar.getBoundingClientRect().bottom:kitchen.getBoundingClientRect().top
+   kitchen.scrollTop+=target.getBoundingClientRect().top-top-10
+   target.focus({preventScroll:true})
+  }else kitchen.scrollTop=0
+  jump.value=''
+ }
+}
+
 let kitchenRequest=0
 async function openKitchen(r,k,refocus=false){
  const request=++kitchenRequest, [file,doc]=guides[r.id]
@@ -520,6 +586,7 @@ async function openKitchen(r,k,refocus=false){
    area.insertAdjacentHTML('beforeend',familyPlan(r)?'<p>The full supper '+sections[k].toLowerCase()+' section isn’t available yet.</p>':'<p>This section isn’t available for this supper yet.</p>')
    return
   }
+  if(k===0)return renderRecipes(area,page,'prep-'+doc+'-'+page.id+'-'+adults(r))
   const storage='checked-'+doc+'-'+page.id+(page.scaled?'-'+adults(r):''),done=new Set(read(storage,[]))
   let checks=0
   const html=page.lines.map(([heading,line],idx)=>{
