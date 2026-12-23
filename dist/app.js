@@ -533,7 +533,7 @@ function paint(){
 $('records').innerHTML=available.map(({w,desc,i,n})=>{
 if(!norm(w+' '+desc).includes(norm($('findWorld').value)))return ''
 
-return `<button data-world="${i}"><img loading="lazy" src="art/${esc(art.worldCandids?.[w]||art.worldArt[w])}.webp" alt=""><b>${esc(w)}</b><span>${n+(n===1?' supper':' suppers')}</span></button>`
+return `<button data-world="${i}"><img loading="lazy" src="art/${esc(art.worldDestinations?.[w]||art.worldArt[w])}.webp" alt=""><b>${esc(w)}</b><span>${n+(n===1?' supper':' suppers')}</span></button>`
 }).join('')||'No matching worlds.'
 }
 $('findWorld').oninput=paint;paint()
