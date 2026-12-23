@@ -320,28 +320,21 @@ function collectionTrack(id,html){
  if(!track.resizeWatcher){track.resizeWatcher=new ResizeObserver(()=>track.onscroll?.());track.resizeWatcher.observe(track)}
  sync()
 }
-/* A printed travel-sticker caption for the two world discovery surfaces only. */
+/* A destination caption typeset directly on the Polaroid's paper margin. */
 function destinationPolaroid(world){
  const src='art/'+esc(art.worldDestinations?.[world]||art.worldArt[world])+'.webp'
  const caption=art.worldDestinationCaptions?.[world]
  if(!caption||!art.worldDestinations?.[world])return '<img loading="lazy" src="'+src+'" alt="">'
- // Balance long descriptions without changing their wording.
+ // Treat “That” as part of the first line and keep the headline balanced.
  const words=caption.split(' ')
- let lines=[caption]
- if(caption.length>15&&words.length>1){
-  let best=Infinity
-  for(let i=1;i<words.length;i++){
-   const pair=[words.slice(0,i).join(' '),words.slice(i).join(' ')]
-   const score=Math.max(...pair.map(s=>s.length))+Math.abs(pair[0].length-pair[1].length)*.12
-   if(score<best){best=score;lines=pair}
-  }
+ let first=caption,second='',best=Infinity
+ for(let i=1;i<words.length;i++){
+  const a=words.slice(0,i).join(' '),b=words.slice(i).join(' ')
+  const x=a.length+5,y=b.length
+  const score=Math.max(x,y)+Math.abs(x-y)*.12
+  if(score<best){best=score;first=a;second=b}
  }
- const max=Math.max(...lines.map(s=>s.length))
- const scale=max>17?7.5:max>14?8.4:9.4
- let seed=0
- for(const ch of world)seed=(Math.imul(seed,31)+ch.charCodeAt(0))>>>0
- const tilt=[-4,3,-2,4][seed%4]
- return '<span class="worldPolaroid"><span class="worldPrint"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldSticker" data-tone="'+(seed%3)+'" style="--sticker-tilt:'+tilt+'deg;--caption-scale:'+scale+'cqw"><span class="worldStickerText"><span class="worldStickerThat">That</span><span class="worldStickerCaption">'+lines.map(esc).join('<br>')+'</span></span></span></span></span>'
+ return '<span class="worldPolaroid"><span class="worldPrint"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldPostcard"><span class="worldPostcardLine"><span class="worldPostcardThat">That</span> '+esc(first)+'</span>'+(second?'<span class="worldPostcardLine">'+esc(second)+'</span>':'')+'</span></span></span>'
 }
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()

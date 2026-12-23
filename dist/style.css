@@ -1049,7 +1049,8 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
  header #manage{grid-area:1/5}
 }
 
-/* Discovery-card travel stickers, distinct from the original inside-world art. */
+/* Grand Life postcard lettering: use the masthead's warm paper, brick red,
+   deep green and existing display serif, rather than a separate sticker. */
 .worldPolaroid{display:block;width:100%;position:relative}
 .worldPrint{display:block;position:relative;width:100%;aspect-ratio:550/676;container-type:inline-size;isolation:isolate;overflow:hidden;background:#f5e7cd;border-radius:4px;box-shadow:0 3px 6px #34230b22}
 .escapeCard .worldPolaroid{display:grid;place-items:center;aspect-ratio:1;background:#eee2c8;border-radius:7px;box-shadow:0 3px 7px #34230b21}
@@ -1057,16 +1058,12 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
 #records .worldPrint img,.escapeCard .worldPrint img{display:block;width:100%;height:100%;aspect-ratio:550/676;object-fit:contain;background:transparent;box-shadow:none;border-radius:0;clip-path:inset(0 0 17.56% 0);transform:none}
 #records button:hover .worldPrint{transform:translateY(-4px)}
 #records button:hover .worldPrint img{transform:none}
-/* Keep the original photo and replace just the printed footer with a verified
-   blank paper texture; the new sticker overlaps the lower edge of the scene. */
 .worldPaper{position:absolute;inset:82.44% 0 0;background:#f5e7cd url(art/destination-54.webp) center bottom/106% 2940% no-repeat}
-@font-face{font-family:WorldMarker;src:url(Kalam-Bold-latin.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
-#records .worldSticker,.escapeCard .worldSticker{--sticker-fill:#f8e5b7;--sticker-rim:#a33d24;--sticker-type:#692c20;--sticker-that:#a33d24;--sticker-shape:polygon(100.0% 50.0%,90.7% 58.1%,96.2% 69.1%,84.5% 73.1%,85.4% 85.4%,73.1% 84.5%,69.1% 96.2%,58.1% 90.7%,50.0% 100.0%,41.9% 90.7%,30.9% 96.2%,26.9% 84.5%,14.6% 85.4%,15.5% 73.1%,3.8% 69.1%,9.3% 58.1%,0.0% 50.0%,9.3% 41.9%,3.8% 30.9%,15.5% 26.9%,14.6% 14.6%,26.9% 15.5%,30.9% 3.8%,41.9% 9.3%,50.0% 0.0%,58.1% 9.3%,69.1% 3.8%,73.1% 15.5%,85.4% 14.6%,84.5% 26.9%,96.2% 30.9%,90.7% 41.9%);position:absolute;left:6%;right:6%;bottom:3.3%;height:43cqw;display:flex;align-items:center;justify-content:center;isolation:isolate;transform:rotate(var(--sticker-tilt));filter:drop-shadow(1px 2px 1px #25170d66);text-align:center;pointer-events:none;line-height:1}
-#records .worldSticker[data-tone="1"],.escapeCard .worldSticker[data-tone="1"]{--sticker-fill:#f0c568;--sticker-rim:#254f49;--sticker-type:#173e36;--sticker-that:#8b351d}
-#records .worldSticker[data-tone="2"],.escapeCard .worldSticker[data-tone="2"]{--sticker-fill:#28544e;--sticker-rim:#e6ba69;--sticker-type:#fff0cc;--sticker-that:#ffdd91}
-.worldSticker:before,.worldSticker:after{content:"";position:absolute;clip-path:var(--sticker-shape);z-index:-1}
-.worldSticker:before{inset:0;background:var(--sticker-rim)}
-.worldSticker:after{inset:1.3cqw;background:repeating-linear-gradient(112deg,#fff0 0 2px,#542c1210 2px 3px),var(--sticker-fill)}
-#records .worldStickerText,.escapeCard .worldStickerText{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.05em;width:80%;text-align:center}
-#records .worldStickerThat,.escapeCard .worldStickerThat{display:block;font:700 clamp(13px,11cqw,34px)/.95 WorldMarker,Letter,cursive;color:var(--sticker-that);transform:rotate(-5deg);text-shadow:.25px .2px currentColor}
-#records .worldStickerCaption,.escapeCard .worldStickerCaption{display:block;font:400 clamp(11px,var(--caption-scale,9.4cqw),28px)/.98 Poster,Impact,sans-serif;letter-spacing:.025em;color:var(--sticker-type);text-transform:uppercase;text-shadow:.25px .25px currentColor;white-space:nowrap}
+/* Small mid-century atomic glints echo the existing Grand Life marks. They
+   sit at the paper/photo seam, not behind the words or over the world logo. */
+#records .worldPostcard,.escapeCard .worldPostcard{position:absolute;inset:82.44% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:0 5% 1%;text-align:center;color:#183e38;font:700 clamp(10px,9.1cqw,28px)/1.01 var(--ser);letter-spacing:-.045em;text-shadow:.15px .15px #402c1a24}
+#records .worldPostcardLine,.escapeCard .worldPostcardLine{display:block;font:inherit;color:inherit;letter-spacing:inherit;white-space:nowrap}
+#records .worldPostcardThat,.escapeCard .worldPostcardThat{font:italic 400 1.18em/.8 var(--ser);color:#a73723;letter-spacing:-.055em;display:inline-block;transform:rotate(-5deg) translateY(.025em)}
+.worldPostcard:before,.worldPostcard:after{content:"";position:absolute;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none}
+.worldPostcard:before{width:6.6cqw;height:8cqw;top:-4.3cqw;left:6.2%;background:#e2ac46;filter:drop-shadow(0 1px 0 #67451950);transform:rotate(10deg)}
+.worldPostcard:after{width:3.8cqw;height:4.6cqw;top:-.8cqw;left:12.3%;background:#b33f24;transform:rotate(-10deg)}
