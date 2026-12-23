@@ -658,3 +658,25 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 #kitchen .checklist li:has(input:checked){background:#eff2e7}
 #kitchen .checklist ul{padding:0;overflow:hidden}
 #kitchen .checklist label{padding:12px 14px}
+
+/* Weekly grocery list */
+.weekly-list .row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 18px;background:#f6e7c9;border-bottom:4px solid #cc461f}
+.weekly-list .row h2{font-size:clamp(1.18rem,5vw,1.45rem)}
+.aisle-nav{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px}
+.aisle-nav select,.aisle-nav button{width:100%;min-height:44px;padding:8px 10px;background:#fffaf0;color:#0b5350;border:1px solid #bda67e;border-radius:11px;font:700 16px DM,sans-serif}
+.aisle-nav button{font-size:14px}
+.aisle-nav button[aria-pressed=true]{background:#0b5350;color:white}
+.aisle-nav progress{grid-column:1;grid-row:2;width:100%;height:9px;accent-color:#0b5350}
+.aisle-nav output{font-size:13px;font-weight:700;text-align:right;color:#0b5350}
+.weekly-list .inner{padding:14px 18px 36px;overflow-wrap:anywhere}
+.weekly-list .inner p,.weekly-list details{font-size:14px}
+.weekly-list h3{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:3px double #bda67e;margin:24px 0 10px;padding-top:10px;color:#893418;font:700 1.32rem/1.2 var(--ser)}
+.weekly-list small{display:block;font:400 13px/1.35 DM,sans-serif;color:#675c4d;margin-top:4px}
+.weekly-list h3 small{flex:none;letter-spacing:normal;font-weight:700;color:#0b5350}
+.weekly-list label{padding:13px;background:#fffaf0;border:1px solid var(--line);border-top:0;line-height:1.35}
+.weekly-list label:first-of-type{border-top:1px solid var(--line)}
+.weekly-list label:has(input:checked){background:#eff2e7}
+.weekly-list label[hidden]{display:none}
+.weekly-list input{accent-color:#0b5350}
+@media(max-width:480px){.weekly-list .inner,.weekly-list .row{padding-inline:13px}}
+@media(max-height:490px){.weekly-list .row{position:static}}
