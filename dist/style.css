@@ -755,11 +755,11 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
  .occasionEmblem{width:43px;height:43px}
  .occasionCard strong{font-size:clamp(14px,3.8vw,18px)}
  .occasionCard small{font-size:11px;margin-top:3px}
- .heading{gap:8px;padding:11px 0}
+ .heading{position:relative;gap:8px;padding:11px 0}
  .heading #count{font-size:23px;flex-basis:100%}
  .heading .displayTools>summary,#refineResults{min-height:38px;padding:8px 12px;font-size:12px}
- .displayMenu{left:0;right:auto;width:max-content;max-width:92vw}
- .heading:has(#refineResults:not([hidden])) .displayMenu{left:auto;right:auto;transform:translateX(-65px);max-width:92vw}
+ .displayTools{position:static}
+ .displayMenu{left:0;right:0;top:100%;width:auto;max-width:none;transform:none}
  .displayMenu .views button{font-size:12px;min-height:36px;padding:6px 8px}
  #panel.discoveryFilters .inner{padding:12px}
 }
