@@ -795,6 +795,42 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
 .weekly-list .weekly-scope{margin:8px 0 14px;color:var(--mute)}
 .weekly-list .party select{max-width:55%}
 
+/* Make each cooking style an explicit, selectable menu comparison. */
+#panel.detail .menu-choice-section{margin-bottom:22px}
+#panel.detail .menu-choice-section h3{font-size:clamp(21px,2.5vw,26px);margin:0 0 10px;letter-spacing:-.025em}
+#panel.detail .menu-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;max-width:none;margin:0;padding:0}
+#panel.detail .menu-toggle .menu-choice{
+ display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:7px;text-align:left;
+ min-width:0;min-height:110px;padding:13px 15px;
+ color:var(--ink);border:1px solid #cdbd9e;border-radius:14px;background:#fffaf0;
+ box-shadow:0 2px 5px #43250d08;overflow-wrap:anywhere
+}
+#panel.detail .menu-toggle .menu-choice[aria-pressed=true]{
+ border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),0 3px 8px #173f3514;background:#e5ede0
+}
+#panel.detail .menu-toggle .menu-choice:hover{border-color:var(--ink);color:var(--ink)}
+.menu-choice-heading{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.menu-choice-heading strong{font:700 clamp(19px,2.3vw,26px)/1.1 var(--ser);letter-spacing:-.03em}
+.menu-choice-check{width:19px;height:19px;border:1.5px solid #a89980;border-radius:50%;flex:0 0 auto;display:grid;place-items:center}
+.menu-choice[aria-pressed=true] .menu-choice-check{border-color:var(--ink);background:var(--ink)}
+.menu-choice[aria-pressed=true] .menu-choice-check:after{content:"";width:8px;height:4px;border-left:2px solid #fffaf0;border-bottom:2px solid #fffaf0;transform:translateY(-1px) rotate(-45deg)}
+.menu-choice-food{font:700 15px/1.35 DM,sans-serif}
+.menu-choice-drinks{font:400 13px/1.4 DM,sans-serif;color:var(--mute)}
+.menu-choice-unavailable{font:700 12px/1.3 DM,sans-serif;color:#923923}
+#panel.detail .menu-choice-note{font:400 13px/1.45 DM,sans-serif;color:var(--mute);margin:9px 0 0}
+.planning-selection{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px 10px;margin:10px 0}
+#panel.detail .planning-selection .planning-summary{margin:0}
+#panel.detail .change-menu{min-height:36px;font-size:13px;line-height:1.2;text-decoration:underline;text-underline-offset:3px;color:var(--hot);padding:4px 2px}
+#panel.detail .change-menu:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+@media(max-width:760px){
+ #panel.detail .menu-choice-section{margin-bottom:18px}
+ #panel.detail .menu-toggle{gap:8px}
+ #panel.detail .menu-toggle .menu-choice{padding:11px 10px;gap:6px}
+ .menu-choice-heading strong{font-size:clamp(18px,5vw,23px)}
+ .menu-choice-food{font-size:14px}
+ .menu-choice-drinks{font-size:13px}
+}
+
 /* Destination-only Polaroids: retain the photography and replace the printed
    bottom logo with a legible handwritten note on the original paper texture. */
 .worldPolaroid{display:block;width:100%;position:relative}
@@ -808,4 +844,10 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
    Reuse that one verified blank strip for every destination, so no old logo
    fragments show through on cards with inconsistent footer margins. */
 #records .worldNote,.escapeCard .worldNote{position:absolute;inset:82.44% 0 0;display:flex;justify-content:center;align-items:center;text-align:center;padding:3% 4%;background-color:#f5e7cd;background-image:url(art/destination-54.webp);background-size:106% 2940%;background-position:center bottom;background-repeat:no-repeat}
-#records .worldNoteInk,.escapeCard .worldNoteInk{display:block;max-width:100%;font-family:Letter,"Bradley Hand",cursive;font-weight:700;font-size:clamp(12px,9.8cqw,31px);line-height:.94;letter-spacing:-.012em;color:#282820;transform:rotate(-1.5deg);text-shadow:.15px 0 currentColor;overflow-wrap:normal}
+@font-face{font-family:WorldMarker;src:url(Kalam-Bold-latin.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+/* Printed felt-tip handwriting with lightly varied letter position and
+   ink pressure; real live text, not rasterized counterfeit handwriting. */
+#records .worldNoteInk,.escapeCard .worldNoteInk{display:block;max-width:100%;font-family:WorldMarker,Letter,"Bradley Hand",cursive;font-weight:700;font-size:clamp(11px,8.7cqw,28px);line-height:1.02;letter-spacing:-.026em;color:#24211d;transform:translateX(var(--note-shift,0)) rotate(var(--note-tilt,-1deg));text-shadow:.12px .16px #24211d55;overflow-wrap:normal;text-wrap:balance}
+#records .worldNoteInk span,.escapeCard .worldNoteInk span{font:inherit;color:inherit;letter-spacing:inherit}
+#records .worldInkWord,.escapeCard .worldInkWord{display:inline-block;white-space:nowrap;transform:rotate(var(--word-tilt,0));transform-origin:50% 72%}
+#records .worldInkLetter,.escapeCard .worldInkLetter{display:inline-block;transform:translateY(var(--letter-y,0)) rotate(var(--letter-tilt,0)) scaleY(var(--letter-height,1));transform-origin:50% 72%;opacity:var(--letter-ink,1)}
