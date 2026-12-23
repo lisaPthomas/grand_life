@@ -213,7 +213,7 @@ function destinationPolaroid(world){
  const src='art/'+esc(art.worldDestinations?.[world]||art.worldArt[world])+'.webp'
  const caption=art.worldDestinationCaptions?.[world]
  if(!caption||!art.worldDestinations?.[world])return '<img loading="lazy" src="'+src+'" alt="">'
- return '<span class="worldPolaroid"><span class="worldPrint" style="--world-paper:url(&quot;'+src+'&quot;)"><img loading="lazy" src="'+src+'" alt=""><span class="worldNote"><span class="worldNoteInk">'+esc(caption)+'</span></span></span></span>'
+ return '<span class="worldPolaroid"><span class="worldPrint"><img loading="lazy" src="'+src+'" alt=""><span class="worldNote"><span class="worldNoteInk">'+esc(caption)+'</span></span></span></span>'
 }
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()
