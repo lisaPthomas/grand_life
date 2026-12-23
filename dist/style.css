@@ -626,3 +626,24 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
  #panel.detail .menu-drinks .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  #panel.detail .menu-drinks .menu-dish{font-size:16px}
 }
+
+/* Recipe reader */
+#kitchen .recipe-jump{
+ display:block;width:100%;min-height:44px;margin-top:9px;padding:8px 12px;
+ font:700 16px DM,sans-serif;background:#fffaf0;color:#0b5350;
+ border:1px solid #bda67e;border-radius:10px;text-overflow:ellipsis
+}
+#kitchen .recipe-book h3{
+ padding:13px 0 10px;border-top:3px double #bda67e;color:#893418;
+ font:700 1.45rem/1.2 var(--ser);text-wrap:balance
+}
+#kitchen .recipe-book h4{
+ color:#0b5350;font:700 13px DM,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-top:22px
+}
+.recipe-book ul{list-style:none;padding:0 14px;background:#fffaf0;border:1px solid var(--line);border-radius:14px;margin:8px 0 18px}
+#kitchen .recipe-book li:last-child label{border:0}
+.recipe-book ol{padding-left:2em;margin:10px 0 24px}
+.recipe-book ol li{padding:4px 0 10px 6px;white-space:pre-line}
+.recipe-book ol li::marker{font:700 1.15em var(--ser);color:#973514}
+@media(max-width:520px){#kitchen .inner:has(.recipe-book){padding:16px 15px 40px}}
+@media(max-height:510px){#kitchen .row:has(.recipe-jump){position:static}}
