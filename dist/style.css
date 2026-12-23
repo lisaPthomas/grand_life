@@ -767,3 +767,5 @@ img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
  #bar .mainFilters button{padding-inline:7px}
  #bar .mainFilters button:after{right:8px}
 }
+.filterBody .opts .expandOptions{border:0;background:transparent;color:var(--hot);text-decoration:underline;text-underline-offset:3px;font-weight:700;padding:9px 12px}
+.occasionCard img{object-position:center 54%}

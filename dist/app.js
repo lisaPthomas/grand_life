@@ -59,12 +59,12 @@ const filterLabels={...names,14:'Effort',17:'Craving'}
 const labelTag=(k,v)=>Number(k)===14?(effortLabels[v]||v):v
 const hasTag=(r,k,...tags)=>tags.some(t=>r.f[k]?.includes(t))
 const occasionCollections=[
- {id:'easy',title:'Easy weeknights',desc:'Low-effort dinners',test:r=>hasTag(r,18,'Dinner')&&hasTag(r,14,"Let's Keep It Easy","Running on Empty")},
- {id:'date',title:'Date night',desc:'Something romantic',test:r=>hasTag(r,15,'Romantic')},
- {id:'family',title:'Family night',desc:'With a kids’ menu',test:r=>!!r.baby&&(hasTag(r,15,'Family Style')||hasTag(r,17,'Dad Approved'))},
- {id:'party',title:'Dinner party',desc:'Made for hosting',test:r=>hasTag(r,18,'Dinner')&&hasTag(r,15,'Party','Fancy','Celebration')},
- {id:'cozy',title:'Cozy nights',desc:'Stay in and unwind',test:r=>hasTag(r,15,'Cozy','Rainy Day','Candlelit')||hasTag(r,12,'Cozy Fireplace','Snow Outside')},
- {id:'season',title:'This month',desc:'Seasonal picks',test:r=>hasTag(r,11,months[new Date().getMonth()])}
+ {id:'easy',title:'Easy weeknights',cover:'Radio Heart',test:r=>hasTag(r,18,'Dinner')&&hasTag(r,14,"Let's Keep It Easy","Running on Empty")},
+ {id:'date',title:'Date night',cover:'Love Me Right',test:r=>hasTag(r,15,'Romantic')},
+ {id:'family',title:'Family night',cover:'Take It Easy',test:r=>!!r.baby&&(hasTag(r,15,'Family Style')||hasTag(r,17,'Dad Approved'))},
+ {id:'party',title:'Dinner party',cover:'Space Walker',test:r=>hasTag(r,18,'Dinner')&&hasTag(r,15,'Party','Fancy','Celebration')},
+ {id:'cozy',title:'Cozy nights',cover:'All Day Rain',test:r=>hasTag(r,15,'Cozy','Rainy Day','Candlelit')||hasTag(r,12,'Cozy Fireplace','Snow Outside')},
+ {id:'season',title:'This month',cover:'Jingle Jangle',test:r=>hasTag(r,11,months[new Date().getMonth()])}
 ]
 const collectionById=id=>occasionCollections.find(c=>c.id===id)
 function matches(filters=chosen,omit='',context={}){
@@ -148,10 +148,12 @@ if(curated){
 }
 }
 function renderOccasions(){
+ const used=new Set()
  $('occasionCards').innerHTML=occasionCollections.map(c=>{
   const rows=catalog.filter(c.test).sort((a,b)=>monthDistance(a,picksMonth)-monthDistance(b,picksMonth)||a.rank-b.rank)
-  const cover=rows.find(r=>editionImage(r,'food'))||rows[0]
-  const img=cover?(editionImage(cover,'food')||mealPhoto(cover))+'.webp':''
+  const candidate=rows.find(r=>r.col[1]===c.cover&&!used.has(r.col[0]))||rows.find(r=>art.worldCandids?.[r.col[0]]&&!used.has(r.col[0]))||rows.find(r=>!used.has(r.col[0]))||rows[0]
+  if(candidate)used.add(candidate.col[0])
+  const img=candidate?(art.worldCandids?.[candidate.col[0]]?'art/'+art.worldCandids[candidate.col[0]]:editionImage(candidate,'food')||mealPhoto(candidate))+'.webp':''
   return '<button type="button" class="occasionCard" data-occasion-collection="'+c.id+'" '+(!rows.length?'disabled':'')+'>'+
   (img?'<img src="'+esc(img)+'" alt="" loading="lazy">':'')+
   '<span><strong>'+esc(c.title)+'</strong><small>'+rows.length+' supper'+(rows.length===1?'':'s')+'</small></span></button>'
@@ -213,8 +215,8 @@ function show(title,body,foot='',mode=''){panel.className=mode;panel.innerHTML='
 const advancedKeys=[11,15,12,13,16,20,21]
 function picker(k){filterPanel(filterLabels[k],[Number(k)],true)}
 function filterPanel(title,keys,expandAll=false){
- const draft=Object.fromEntries(Object.entries(chosen).map(([k,v])=>[k,[...v]]))
- const groupHtml=k=>'<details class="filterGroup" data-group="'+k+'" '+(expandAll||keys.length===1||keys[0]===k||draft[k]?.length?'open':'')+'><summary>'+esc(filterLabels[k])+'<span id="groupCount'+k+'"></span></summary><div class="filterBody">'+
+ const draft=Object.fromEntries(Object.entries(chosen).map(([k,v])=>[k,[...v]])),expanded=new Set()
+ const groupHtml=k=>'<details class="filterGroup" data-group="'+k+'" '+(expandAll||(keys.length<=2&&keys[0]===k)||draft[k]?.length?'open':'')+'><summary>'+esc(filterLabels[k])+'<span id="groupCount'+k+'"></span></summary><div class="filterBody">'+
   (values[k].length>16?'<label class="filterLookup"><span>Search '+esc(filterLabels[k].toLowerCase())+'</span><input type="search" placeholder="Find an option" data-lookup="'+k+'"></label>':'')+
   '<div class="opts" id="opts'+k+'"></div></div></details>'
  show('<h2>'+esc(title)+'</h2>', '<div class="filterGroups">'+keys.map(groupHtml).join('')+'</div>','<div class="foot"><button class="under" id="resetFilters">Clear '+(keys.length===1?'selection':'these filters')+'</button><button class="apply" id="applyFilters" aria-live="polite"></button></div>','discoveryFilters')
@@ -226,12 +228,17 @@ function filterPanel(title,keys,expandAll=false){
    const selected=draft[k]||[],base=matches(draft,k),lookup=key(panel.querySelector('[data-lookup="'+k+'"]')?.value||'')
    $('groupCount'+k).textContent=selected.length?selected.length+' selected':''
    const choices=values[k].map((v,i)=>({v,i,count:base.filter(r=>r.f[k].includes(v)).length})).filter(({v,count})=>(count||selected.includes(v))&&key(labelTag(k,v)).includes(lookup))
-   $('opts'+k).innerHTML=choices.map(({v,i,count})=>'<button type="button" aria-pressed="'+selected.includes(v)+'" class="'+(selected.includes(v)?'on':'')+'" data-group-option="'+k+'" data-option="'+i+'">'+esc(labelTag(k,v))+' <span>'+count+'</span></button>').join('')||'<p class="noOptions">No matching options. Try clearing another filter.</p>'
+   const truncate=![11,14,18].includes(k)&&choices.length>8&&!lookup
+   const visible=truncate&&!expanded.has(k)?[...choices].sort((a,b)=>Number(selected.includes(b.v))-Number(selected.includes(a.v))||b.count-a.count||a.i-b.i).slice(0,Math.max(8,selected.length)):choices
+   $('opts'+k).innerHTML=(visible.map(({v,i,count})=>'<button type="button" aria-pressed="'+selected.includes(v)+'" class="'+(selected.includes(v)?'on':'')+'" data-group-option="'+k+'" data-option="'+i+'">'+esc(labelTag(k,v))+' <span>'+count+'</span></button>').join('')||'<p class="noOptions">No matching options. Try clearing another filter.</p>')+
+    (truncate?'<button type="button" class="expandOptions" data-expand-group="'+k+'" aria-expanded="'+expanded.has(k)+'">'+(expanded.has(k)?'Show fewer':'Show all '+choices.length+' options')+'</button>':'')
   }
  }
  paint()
  panel.querySelectorAll('[data-lookup]').forEach(input=>input.oninput=paint)
  panel.querySelector('.filterGroups').onclick=e=>{
+  const toggle=e.target.closest('[data-expand-group]')
+  if(toggle){const k=Number(toggle.dataset.expandGroup);expanded.has(k)?expanded.delete(k):expanded.add(k);paint();$('opts'+k).querySelector('[data-expand-group]')?.focus({preventScroll:true});return}
   const b=e.target.closest('[data-group-option]');if(!b)return
   const k=b.dataset.groupOption,v=values[k][+b.dataset.option],sel=draft[k]||[]
   draft[k]=sel.includes(v)?sel.filter(x=>x!==v):sel.concat(v);paint()
