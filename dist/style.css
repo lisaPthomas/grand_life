@@ -1101,3 +1101,31 @@ header #mobileMenu,header #shoppingButton{display:none}
  #panel.detail .supper-heading .detail-actions{margin-top:7px}
  #panel.detail>.inner{padding-top:14px}
 }
+
+/* Original Polaroid footer treatment, with the destination in place of the
+   Grand Life wordmark. Applies only to the gallery and home discovery row. */
+.worldPolaroid{display:block;width:100%;position:relative}
+.worldPrint{display:block;position:relative;width:100%;aspect-ratio:550/676;container-type:inline-size;isolation:isolate;overflow:hidden;background:#f4e7ce;border-radius:4px;box-shadow:0 3px 6px #34230b22}
+.escapeCard .worldPolaroid{display:grid;place-items:center;aspect-ratio:1;background:#eee2c8;border-radius:7px;box-shadow:0 3px 7px #34230b21}
+.escapeCard .worldPrint{width:81.3609467%;height:100%;box-shadow:none}
+#records .worldPrint img,.escapeCard .worldPrint img{display:block;width:100%;height:100%;aspect-ratio:550/676;object-fit:contain;background:transparent;box-shadow:none;border-radius:0;clip-path:inset(0 0 17.56% 0);transform:none}
+#records button:hover .worldPrint{transform:translateY(-4px)}
+#records button:hover .worldPrint img{transform:none}
+.worldPaper{position:absolute;inset:82.44% 0 0;background:#f5e7cd url(art/destination-54.webp) center bottom/106% 2940% no-repeat}
+#records .worldStrip,.escapeCard .worldStrip{
+ position:absolute;top:82.44%;bottom:0;left:4.55%;right:4.55%;
+ display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:2cqw;row-gap:.3cqw;align-items:center;align-content:center;
+ padding-bottom:1.3cqw;text-align:center;pointer-events:none
+}
+#records .worldStripRail,.escapeCard .worldStripRail{
+ display:block;width:min(100%,18cqw);height:5.7cqw;justify-self:center;
+ background:linear-gradient(to bottom,#a52218 0 20%,transparent 20% 39%,#c49226 39% 59%,transparent 59% 80%,#16543d 80% 100%)
+}
+#records .worldStripTitle,.escapeCard .worldStripTitle{
+ display:block;grid-column:2;white-space:nowrap;color:#a52218;font:700 clamp(7px,8.6cqw,27px)/1.02 Fra,Georgia,serif;
+ letter-spacing:-.035em
+}
+#records .worldStripSub,.escapeCard .worldStripSub{
+ display:block;grid-column:1/-1;justify-self:center;white-space:nowrap;color:#16543d;font:italic 400 clamp(6.5px,var(--caption-bottom),26px)/1.05 Fra,Georgia,serif;
+ letter-spacing:-.025em
+}
