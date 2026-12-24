@@ -1054,22 +1054,34 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
 .menu-summary .menu-spark{color:var(--hot);font-family:system-ui,sans-serif;font-size:.88em;line-height:1;vertical-align:.02em}
 .menu-summary .menu-cocktail{font:inherit}
 
-/* Vintage die-cut luggage labels on the destination Polaroids. */
+/* Collected mid-century travel decals and faded instant-film prints.
+   Applied only to the Worlds gallery and Escape for the Evening. */
 .worldPolaroid{display:block;width:100%;position:relative}
-.worldPrint{display:block;position:relative;width:100%;aspect-ratio:550/676;container-type:inline-size;isolation:isolate;overflow:hidden;background:#f5e7cd;border-radius:4px;box-shadow:0 3px 6px #34230b22}
+.worldPrint{display:block;position:relative;width:100%;aspect-ratio:550/676;container-type:inline-size;isolation:isolate;overflow:hidden;background:#f4e7ce;border-radius:4px;box-shadow:0 3px 6px #34230b22}
 .escapeCard .worldPolaroid{display:grid;place-items:center;aspect-ratio:1;background:#eee2c8;border-radius:7px;box-shadow:0 3px 7px #34230b21}
 .escapeCard .worldPrint{width:81.3609467%;height:100%;box-shadow:none}
-#records .worldPrint img,.escapeCard .worldPrint img{display:block;width:100%;height:100%;aspect-ratio:550/676;object-fit:contain;background:transparent;box-shadow:none;border-radius:0;clip-path:inset(0 0 17.56% 0);transform:none}
+#records .worldPrint img,.escapeCard .worldPrint img{display:block;width:100%;height:100%;aspect-ratio:550/676;object-fit:contain;background:transparent;box-shadow:none;border-radius:0;clip-path:inset(0 0 17.56% 0);transform:none;filter:contrast(.91) saturate(.87) sepia(.09) brightness(1.035)}
 #records button:hover .worldPrint{transform:translateY(-4px)}
 #records button:hover .worldPrint img{transform:none}
+.worldFilm{position:absolute;inset:3.7% 4.55% 17.56%;pointer-events:none;background:linear-gradient(142deg,#e9c7a814,transparent 46%,#2174790a 100%),radial-gradient(ellipse at 52% 44%,transparent 62%,#68462912 100%);mix-blend-mode:screen}
 .worldPaper{position:absolute;inset:82.44% 0 0;background:#f5e7cd url(art/destination-54.webp) center bottom/106% 2940% no-repeat}
-/* Dark, world-specific inks, a narrow paper edge and two pinstripes recall
-   old hotel and airline travel decals. Only the lower photo edge is covered. */
-#records .worldLuggageLabel,.escapeCard .worldLuggageLabel{position:absolute;left:7%;right:7%;bottom:3%;height:34cqw;display:flex;align-items:center;justify-content:center;isolation:isolate;box-sizing:border-box;padding:2cqw 5cqw;border:1.05cqw solid #f7e6c5;border-radius:7cqw/5.5cqw;background:repeating-linear-gradient(111deg,#fff0 0 2px,#ffffff08 2px 3px),var(--tone0,#173e34);box-shadow:0 .65cqw .75cqw #3923175c;color:#faedcf;transform:rotate(var(--label-tilt));pointer-events:none;text-align:center}
+/* A mix of old suitcase-label silhouettes, with a genuine paper edge and
+   printed ink, using existing world colors. The destination stays readable. */
+#records .worldLuggageLabel,.escapeCard .worldLuggageLabel{
+ --decal-bg:var(--tone0,#173e34);--decal-ink:#f9ebcd;--decal-trim:var(--tone2,#e5b448);--decal-accent:var(--tone1,#ca5030);
+ position:absolute;left:6%;right:6%;bottom:2.4%;height:37cqw;display:flex;align-items:center;justify-content:center;isolation:isolate;box-sizing:border-box;padding:2.7cqw 5.5cqw 3.8cqw;
+ border:1.12cqw solid #f5e8c8;border-radius:17cqw;background:repeating-linear-gradient(103deg,#0000 0 2px,#ffffff08 2px 3px),var(--decal-bg);box-shadow:0 .5cqw .72cqw #3923176a;color:var(--decal-ink);transform:rotate(var(--label-tilt));pointer-events:none;text-align:center
+}
 .worldLuggageLabel:before,.worldLuggageLabel:after{content:"";position:absolute;pointer-events:none;border-style:solid;z-index:-1}
-.worldLuggageLabel:before{inset:.6cqw;border-width:.6cqw;border-color:var(--tone2,#e5b448);border-radius:5.8cqw/4.3cqw}
-.worldLuggageLabel:after{inset:1.65cqw;border-width:.22cqw;border-color:var(--tone1,#ca5030);border-radius:4.65cqw/3.4cqw}
-#records .worldLuggageText,.escapeCard .worldLuggageText{display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;gap:1cqw;line-height:1}
-#records .worldLuggageLead,.escapeCard .worldLuggageLead{display:flex;align-items:center;justify-content:center;gap:1.7cqw;color:var(--tone2,#e5b448);font:700 clamp(8px,6.1cqw,17px)/1 DM,sans-serif;letter-spacing:.15em;text-transform:uppercase}
-.worldLuggageLead:before,.worldLuggageLead:after{content:"";display:block;width:3.3cqw;height:3.3cqw;flex:none;background:currentColor;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
-#records .worldLuggageCaption,.escapeCard .worldLuggageCaption{display:block;white-space:nowrap;font:700 clamp(9.5px,9.2cqw,28px)/.96 Salon,Georgia,serif;letter-spacing:0;color:#faedcf;text-shadow:0 .22px #faedcf45}
+.worldLuggageLabel:before{inset:.55cqw;border-width:.7cqw;border-color:var(--decal-trim);border-radius:inherit}
+.worldLuggageLabel:after{inset:1.65cqw;border-width:.23cqw;border-color:var(--decal-accent);border-radius:inherit}
+#records .worldLuggageLabel.decal-arch,.escapeCard .worldLuggageLabel.decal-arch{
+ border-radius:26% 26% 12% 12%/46% 46% 22% 22%;--decal-bg:#f0dda9;--decal-ink:var(--tone0,#173e34);--decal-trim:var(--tone1,#ca5030);--decal-accent:var(--tone0,#173e34)
+}
+#records .worldLuggageLabel.decal-ticket,.escapeCard .worldLuggageLabel.decal-ticket{border-radius:6cqw 13cqw 6cqw 13cqw/6cqw 13cqw 6cqw 13cqw}
+#records .worldLuggageText,.escapeCard .worldLuggageText{display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;gap:.8cqw;line-height:1}
+#records .worldLuggageLead,.escapeCard .worldLuggageLead{display:flex;align-items:center;justify-content:center;gap:1.55cqw;color:var(--decal-ink);font:700 clamp(7.5px,5.5cqw,16px)/1 DM,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+.worldLuggageLead:before,.worldLuggageLead:after{content:"";display:block;width:9cqw;height:2.25cqw;flex:none;background:linear-gradient(to bottom,var(--decal-trim) 0 31%,transparent 31% 58%,var(--decal-accent) 58% 92%,transparent 92%);clip-path:polygon(0 0,100% 0,100% 100%,18% 100%)}
+.worldLuggageLead:after{transform:scaleX(-1)}
+#records .worldLuggageCaption,.escapeCard .worldLuggageCaption{display:block;white-space:nowrap;font:700 clamp(9px,9.05cqw,28px)/.96 Salon,Georgia,serif;letter-spacing:-.012em;color:var(--decal-ink);text-shadow:0 .18px currentColor}
+#records .worldLuggageMark,.escapeCard .worldLuggageMark{position:absolute;bottom:2.25cqw;left:50%;transform:translateX(-50%);width:3.5cqw;height:3.5cqw;background:var(--decal-trim);clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%)}

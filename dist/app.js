@@ -371,8 +371,9 @@ function destinationPolaroid(world,i){
   const score=Math.max(a.length,b.length)+Math.abs(a.length-b.length)*.12
   if(score<best){best=score;first=a;second=b}
  }
- const tilt=[-2.5,2,-1.5,1.25][i%4]
- return '<span class="worldPolaroid"><span class="worldPrint" style="'+worldColors(i)+';--label-tilt:'+tilt+'deg"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldLuggageLabel"><span class="worldLuggageText"><span class="worldLuggageLead">That</span><span class="worldLuggageCaption">'+esc(first)+(second?'<br>'+esc(second):'')+'</span></span></span></span></span>'
+ const tilt=[-3.1,2.7,-1.5,1.9][i%4]
+ const decal=['decal-oval','decal-arch','decal-ticket'][i%3]
+ return '<span class="worldPolaroid"><span class="worldPrint" style="'+worldColors(i)+';--label-tilt:'+tilt+'deg"><img loading="lazy" src="'+src+'" alt=""><span class="worldFilm" aria-hidden="true"></span><span class="worldPaper" aria-hidden="true"></span><span class="worldLuggageLabel '+decal+'"><span class="worldLuggageText"><span class="worldLuggageLead">That</span><span class="worldLuggageCaption">'+esc(first)+(second?'<br>'+esc(second):'')+'</span></span><span class="worldLuggageMark" aria-hidden="true"></span></span></span></span>'
 }
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()
