@@ -358,27 +358,21 @@ function collectionTrack(id,html){
  if(!track.resizeWatcher){track.resizeWatcher=new ResizeObserver(()=>track.onscroll?.());track.resizeWatcher.observe(track)}
  sync()
 }
-/* A destination caption typeset directly on the Polaroid's paper margin. */
+/* A die-cut luggage decal applied to the two world-discovery surfaces only. */
 function destinationPolaroid(world,i){
  const src='art/'+esc(art.worldDestinations?.[world]||art.worldArt[world])+'.webp'
  const caption=art.worldDestinationCaptions?.[world]
  if(!caption||!art.worldDestinations?.[world])return '<img loading="lazy" src="'+src+'" alt="">'
- // Treat “That” as part of the first line and keep the headline balanced.
  const words=caption.replace(/\b[a-z]/g,ch=>ch.toUpperCase()).split(' ')
- let first=caption,second='',best=Infinity
- for(let i=1;i<words.length;i++){
-  const a=words.slice(0,i).join(' '),b=words.slice(i).join(' ')
-  const x=a.length+5,y=b.length
-  const score=Math.max(x,y)+Math.abs(x-y)*.12
+ let first=words.join(' '),second='',best=Infinity
+ // The small lead-in occupies its own line, so the setting reads as a title.
+ for(let j=1;j<words.length;j++){
+  const a=words.slice(0,j).join(' '),b=words.slice(j).join(' ')
+  const score=Math.max(a.length,b.length)+Math.abs(a.length-b.length)*.12
   if(score<best){best=score;first=a;second=b}
  }
- // Travel-print motifs echo the clubs' existing visual themes; colors come from
- // the same world palette used by the detail page.
- const awning=[2,4,5,11,22,28,31,32,33,34,37,41,50,52,54]
- const checker=[0,8,9,16,18,23,24,27,35,39,47]
- const atomic=[6,26,40,45,46,48,49]
- const trim=awning.includes(i)?'awning':checker.includes(i)?'checker':atomic.includes(i)?'atomic':'diamond'
- return '<span class="worldPolaroid"><span class="worldPrint" data-trim="'+trim+'" style="'+worldColors(i)+'"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldPostcard"><span class="worldPostcardLine"><span class="worldPostcardThat">That</span> '+esc(first)+'</span>'+(second?'<span class="worldPostcardLine">'+esc(second)+'</span>':'')+'</span><span class="worldPostcardTrim" aria-hidden="true"></span></span></span>'
+ const tilt=[-2.5,2,-1.5,1.25][i%4]
+ return '<span class="worldPolaroid"><span class="worldPrint" style="'+worldColors(i)+';--label-tilt:'+tilt+'deg"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldLuggageLabel"><span class="worldLuggageText"><span class="worldLuggageLead">That</span><span class="worldLuggageCaption">'+esc(first)+(second?'<br>'+esc(second):'')+'</span></span></span></span></span>'
 }
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()

@@ -1054,8 +1054,7 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
 .menu-summary .menu-spark{color:var(--hot);font-family:system-ui,sans-serif;font-size:.88em;line-height:1;vertical-align:.02em}
 .menu-summary .menu-cocktail{font:inherit}
 
-/* Grand Life postcard lettering: the existing Bodoni-inspired Salon face,
-   with a composed red lead-in and title-case editorial typography. */
+/* Vintage die-cut luggage labels on the destination Polaroids. */
 .worldPolaroid{display:block;width:100%;position:relative}
 .worldPrint{display:block;position:relative;width:100%;aspect-ratio:550/676;container-type:inline-size;isolation:isolate;overflow:hidden;background:#f5e7cd;border-radius:4px;box-shadow:0 3px 6px #34230b22}
 .escapeCard .worldPolaroid{display:grid;place-items:center;aspect-ratio:1;background:#eee2c8;border-radius:7px;box-shadow:0 3px 7px #34230b21}
@@ -1064,20 +1063,13 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
 #records button:hover .worldPrint{transform:translateY(-4px)}
 #records button:hover .worldPrint img{transform:none}
 .worldPaper{position:absolute;inset:82.44% 0 0;background:#f5e7cd url(art/destination-54.webp) center bottom/106% 2940% no-repeat}
-/* Small mid-century atomic glints echo the existing Grand Life marks. They
-   sit at the paper/photo seam, not behind the words or over the world logo. */
-#records .worldPostcard,.escapeCard .worldPostcard{position:absolute;inset:82.44% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:0 5% 3.5cqw;text-align:center;color:#183e38;font:700 clamp(9.8px,9cqw,28px)/.99 Salon,Georgia,serif;letter-spacing:0;text-shadow:none}
-#records .worldPostcardLine,.escapeCard .worldPostcardLine{display:block;font:inherit;color:inherit;letter-spacing:inherit;white-space:nowrap}
-#records .worldPostcardThat,.escapeCard .worldPostcardThat{font:inherit;color:#a73723;letter-spacing:inherit;display:inline}
-.worldPostcard:before,.worldPostcard:after{content:"";position:absolute;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none}
-.worldPostcard:before{width:9.2cqw;height:11cqw;top:-10.2cqw;left:6.4%;background:var(--tone2,#e2ac46);filter:drop-shadow(0 1px 0 #67451950);transform:rotate(12deg)}
-.worldPostcard:after{width:4.8cqw;height:5.6cqw;top:-5cqw;left:14.5%;background:var(--tone1,#b33f24);transform:rotate(-10deg)}
-
-/* A tiny, world-specific trim inspired by the club-scene cover borders:
-   pool awnings, dance-floor checkerboards, atomic lounges, and woven diamonds.
-   It is printed on the lower paper edge, not laid over the actual photograph. */
-#records .worldPostcardTrim,.escapeCard .worldPostcardTrim{position:absolute;left:4.5%;right:4.5%;bottom:.85cqw;height:2.1cqw;display:block;pointer-events:none;opacity:.95;background-color:var(--tone2,#d8a027);border-top:.25cqw solid var(--tone0,#173e34);border-bottom:.25cqw solid var(--tone0,#173e34)}
-.worldPrint[data-trim="awning"] .worldPostcardTrim{background:repeating-linear-gradient(115deg,var(--tone0) 0 1.55cqw,var(--tone2) 1.55cqw 3.1cqw,var(--tone1) 3.1cqw 4.65cqw,#f5e7cd 4.65cqw 6.2cqw)}
-.worldPrint[data-trim="checker"] .worldPostcardTrim{background:conic-gradient(var(--tone0) 25%,var(--tone2) 0 50%,var(--tone1) 0 75%,#f5e7cd 0) 0 0/3.2cqw 1.6cqw}
-.worldPrint[data-trim="atomic"] .worldPostcardTrim{background:radial-gradient(ellipse,var(--tone2) 0 30%,transparent 33%) 0 0/2.7cqw 1.6cqw repeat-x,var(--tone0);border-color:var(--tone1)}
-.worldPrint[data-trim="diamond"] .worldPostcardTrim{background:conic-gradient(from 45deg,var(--tone1) 25%,var(--tone2) 0 50%,var(--tone0) 0 75%,#f5e7cd 0) 0 50%/3.8cqw 1.8cqw}
+/* Dark, world-specific inks, a narrow paper edge and two pinstripes recall
+   old hotel and airline travel decals. Only the lower photo edge is covered. */
+#records .worldLuggageLabel,.escapeCard .worldLuggageLabel{position:absolute;left:7%;right:7%;bottom:3%;height:34cqw;display:flex;align-items:center;justify-content:center;isolation:isolate;box-sizing:border-box;padding:2cqw 5cqw;border:1.05cqw solid #f7e6c5;border-radius:7cqw/5.5cqw;background:repeating-linear-gradient(111deg,#fff0 0 2px,#ffffff08 2px 3px),var(--tone0,#173e34);box-shadow:0 .65cqw .75cqw #3923175c;color:#faedcf;transform:rotate(var(--label-tilt));pointer-events:none;text-align:center}
+.worldLuggageLabel:before,.worldLuggageLabel:after{content:"";position:absolute;pointer-events:none;border-style:solid;z-index:-1}
+.worldLuggageLabel:before{inset:.6cqw;border-width:.6cqw;border-color:var(--tone2,#e5b448);border-radius:5.8cqw/4.3cqw}
+.worldLuggageLabel:after{inset:1.65cqw;border-width:.22cqw;border-color:var(--tone1,#ca5030);border-radius:4.65cqw/3.4cqw}
+#records .worldLuggageText,.escapeCard .worldLuggageText{display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;gap:1cqw;line-height:1}
+#records .worldLuggageLead,.escapeCard .worldLuggageLead{display:flex;align-items:center;justify-content:center;gap:1.7cqw;color:var(--tone2,#e5b448);font:700 clamp(8px,6.1cqw,17px)/1 DM,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.worldLuggageLead:before,.worldLuggageLead:after{content:"";display:block;width:3.3cqw;height:3.3cqw;flex:none;background:currentColor;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+#records .worldLuggageCaption,.escapeCard .worldLuggageCaption{display:block;white-space:nowrap;font:700 clamp(9.5px,9.2cqw,28px)/.96 Salon,Georgia,serif;letter-spacing:0;color:#faedcf;text-shadow:0 .22px #faedcf45}
