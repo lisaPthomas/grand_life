@@ -10,7 +10,7 @@ let refresh
 function initAtlas(){
  if(refresh)return
  if(!source||!catalog.length)return
- $('atlasMount').innerHTML='<div class="atlasBar"><select id="findStop" aria-label="Find a world"><option value="">Find a world</option></select><button id="fullMap">Reset map</button><button id="orbit">✦ Beyond Earth</button></div>'+
+ $('atlasMount').innerHTML='<div class="atlasBar"><select id="findStop" aria-label="Find a destination"><option value="">Find a destination</option></select><button id="fullMap">Reset map</button><button id="orbit">✦ Beyond Earth</button></div>'+
  '<div id="chart" aria-label="Interactive world map"><div id="paper"></div><div id="marks"></div><div class="chartZoom"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div><div class="compass" aria-hidden="true">N<svg width="44" height="44" viewBox="-25 -25 50 50"><circle r="16" fill="#fff3df" stroke="#173f35"/><path fill="#173f35" d="M0-25L5-5 23 0 5 5 0 23-5 5-23 0-5-5Z"/><path fill="#c4331d" d="M0-25L5-5 0 0-5-5Z"/><path fill="#f5af1b" d="M0 0L5 5 0 23Z M0 0L-5-5 -23 0Z M0 0L5 5 23 0Z"/><circle r="3" fill="#fff3df"/></svg></div></div>'+
  '<div id="station" aria-live="polite"></div>'
  const cuisine=$('mapCuisine')
@@ -19,7 +19,7 @@ function initAtlas(){
  let ratio=2.25,scale=1,cx=.5,cy=.5,selected=-1,width,height,base
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
  const pos=r=>[(r.lon+180)/360,(85-r.lat)/160]
- const hint=()=>{station.innerHTML='<div class="mapHint"><strong>'+(places.length?'Pick a pin to explore':'No mapped worlds for this cuisine')+'</strong><span>'+(places.length?'Drag to travel · Zoom for more names':'Try another cuisine to explore more worlds.')+'</span><small>Imaginary venues placed by setting and inspiration · Map by Natural Earth</small></div>'}
+ const hint=()=>{station.innerHTML='<div class="mapHint"><strong>'+(places.length?'Pick a pin to explore':'No mapped destinations for this cuisine')+'</strong><span>'+(places.length?'Drag to travel · Zoom for more names':'Try another cuisine to explore more destinations.')+'</span><small>Imaginary venues placed by setting and inspiration · Map by Natural Earth</small></div>'}
  function draw(){
  width=chart.clientWidth;height=chart.clientHeight
  if(!width||!height)return
@@ -118,7 +118,7 @@ function initAtlas(){
    const k=norm(r.col[0]);counts.set(k,(counts.get(k)||0)+1)
   }
   places=allPlaces.map(r=>({...r,count:counts.get(norm(r.name))||0})).filter(r=>r.count)
-  select.innerHTML='<option value="">Find a world ('+places.length+')</option>'+places.map(r=>'<option value="'+r.i+'">'+esc(r.name)+' · '+esc(r.location)+'</option>').join('')
+  select.innerHTML='<option value="">Find a destination ('+places.length+')</option>'+places.map(r=>'<option value="'+r.i+'">'+esc(r.name)+' · '+esc(r.location)+'</option>').join('')
   $('orbit').disabled=!places.some(r=>r.lon===null)
   if(keepSelection&&places.some(r=>r.i===prior)){focusPlace(prior)}else reset()
  }

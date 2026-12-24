@@ -1129,3 +1129,129 @@ header #mobileMenu,header #shoppingButton{display:none}
  display:block;grid-column:1/-1;justify-self:center;white-space:nowrap;color:#16543d;font:italic 400 clamp(6.5px,var(--caption-bottom),26px)/1.05 Fra,Georgia,serif;
  letter-spacing:-.025em
 }
+
+/* Grand Life Transmissions — the record shop. */
+header #transmissionsTab{white-space:nowrap;min-height:44px}
+header #transmissionsTab[aria-pressed=true]{color:var(--hot)}
+@media(min-width:761px){
+ header nav.wrap{gap:clamp(10px,1.45vw,24px)}
+ header #home{position:static;transform:none;flex:0 0 auto;margin-right:clamp(5px,1vw,22px);width:clamp(145px,15vw,216px)}
+ header #trophyTab{margin-left:auto}
+ header #worlds,header #aboutTab,header #transmissionsTab,header #saved{flex-shrink:0}
+ header #transmissionsTab:focus-visible{outline:2px solid var(--hot);outline-offset:3px;border-radius:5px}
+}
+@media(min-width:761px) and (max-width:1090px){
+ header nav.wrap{gap:10px}
+ header #worlds,header #transmissionsTab,header #aboutTab,header #saved{gap:4px;font-size:12px}
+ header #worlds svg,header #transmissionsTab svg,header #aboutTab svg{display:none}
+ header #home{width:140px;margin-right:0}
+ header #trophyTab{width:38px;gap:0}
+ header #trophyTab span{display:none}
+ header #cartButton{font-size:12px;gap:4px}
+}
+@media(max-width:760px){
+ .dock #atlas{font-size:10px;letter-spacing:-.3px}
+}
+#transmissions{padding-top:36px;padding-bottom:40px}
+.transmissions-heading{text-align:center;margin:0 auto 26px;max-width:850px}
+.transmissions-heading h1{font-size:clamp(2.65rem,5vw,4.7rem);margin:0 0 9px}
+.transmissions-heading p{font-size:16px;color:var(--mute)}
+.transmission-controls{display:flex;align-items:flex-end;justify-content:center;gap:14px;max-width:760px;margin:0 auto 24px}
+.transmission-controls label{display:flex;flex-direction:column;gap:5px;font-weight:700;font-size:13px;flex:1;min-width:0}
+.transmission-controls label:first-child{flex:1.5}
+.transmission-controls input,.transmission-controls select{border:1px solid var(--line);border-radius:8px;background:#fffbef;min-height:46px;width:100%;padding:10px 12px;font-size:16px}
+.transmission-controls input:focus,.transmission-controls select:focus{outline:2px solid var(--hot);outline-offset:2px}
+#transmissionClear{text-decoration:underline;white-space:nowrap;min-height:46px}
+#transmissionCount{font-size:14px;font-weight:700;color:var(--mute);padding:12px 0 18px;border-top:1px solid var(--line)}
+#transmissionGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
+.transmission-card{min-width:0;display:flex;flex-direction:column}
+.record-link{display:block;position:relative;aspect-ratio:1;background:#243b32;overflow:hidden;border-radius:4px;box-shadow:0 4px 10px #34230b25}
+.record-link img{object-fit:contain;width:100%;height:100%}
+.record-link:hover img,.record-link:focus-visible img{transform:scale(1.025)}
+.record-play{position:absolute;right:10px;bottom:10px;font-size:19px;width:42px;height:42px;display:grid;place-items:center;padding-left:2px;border:1px solid #fff3df;background:var(--ink);color:var(--bg);border-radius:50%;box-shadow:0 2px 8px #17130955}
+.record-copy{display:flex;flex-direction:column;flex:1;padding:3px 0 0}
+.record-copy .world{font-size:11px;letter-spacing:1.2px;margin:12px 0 3px}
+.record-copy h2{font-size:clamp(1.2rem,2vw,1.65rem);overflow-wrap:anywhere;margin-bottom:7px}
+.record-notes{color:var(--mute);font-size:14px;line-height:1.45;flex:1;overflow-wrap:anywhere}
+.record-note-source{font-size:11px;color:var(--mute);margin-top:2px}
+.record-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;margin-top:13px;padding-top:9px;border-top:1px solid var(--line)}
+.record-actions a,.record-actions button{font-size:13px;font-weight:700;min-height:36px;white-space:nowrap}
+.record-actions a{display:inline-flex;align-items:center;background:var(--ink);color:var(--bg);border-radius:30px;text-decoration:none;padding:0 13px}
+.record-actions a:hover{background:var(--hot)}
+.record-actions button{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.record-actions button:hover{color:var(--hot)}
+.record-link:focus-visible,.record-actions a:focus-visible,.record-actions button:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.transmission-empty{text-align:center;grid-column:1/-1;padding:60px 14px}
+.transmission-empty p{margin:8px 0 14px;color:var(--mute)}
+#transmissionMore{display:flex;margin:32px auto 0}
+@media(max-width:1100px){#transmissionGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ #transmissions{padding-top:26px}
+ .transmissions-heading h1{font-size:clamp(2.25rem,8vw,3.5rem)}
+ .transmissions-heading p{font-size:14px}
+ .transmission-controls{gap:8px;flex-wrap:wrap;margin-bottom:13px}
+ .transmission-controls label:first-child{flex:1 1 100%}
+ .transmission-controls input,.transmission-controls select{min-height:44px}
+ #transmissionGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:25px 14px}
+ .record-copy .world{font-size:10px}
+ .record-copy h2{font-size:1.25rem}
+ .record-notes{font-size:12px}
+ .record-actions{gap:3px 8px}
+ .record-actions a,.record-actions button{font-size:12px;min-height:44px}
+ .record-actions a{padding:0 10px}
+ .record-play{width:34px;height:34px;font-size:14px;right:7px;bottom:7px}
+}
+@media(min-width:1100px){
+ header #home{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;width:clamp(160px,15vw,216px)}
+ header #saved{margin-left:auto}
+ header #trophyTab{margin-left:0}
+}
+
+/* The same circular Grand Life marks and pill silhouettes as the home occasion filters. */
+.transmission-crates{margin:0 0 22px}
+.transmission-crates .occasionHeading{margin-bottom:13px}
+.transmission-crates .occasionHeading h2{font-size:clamp(23px,2.7vw,32px)}
+#transmissionMoods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.transmission-mood.occasionCard{min-height:76px;grid-template-columns:46px minmax(0,1fr);gap:8px;padding:8px 10px 8px 8px}
+.transmission-mood .occasionEmblem{width:46px;height:46px}
+.transmission-mood strong{font-size:clamp(15px,1.35vw,18px);letter-spacing:-.035em}
+.transmission-mood small{font-size:11px;line-height:1.2;white-space:normal}
+.transmission-mood[aria-pressed=true]{background:#f4e1b7;border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot);color:var(--hot)}
+.transmission-mood[aria-pressed=true] small{color:var(--ink)}
+#transmissionClear{min-height:36px;font-size:13px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;color:var(--hot)}
+#transmissionMoodMore{display:none}
+@media(max-width:1180px){#transmissionMoods{grid-template-columns:repeat(4,minmax(0,1fr))}.transmission-mood strong{font-size:17px}}
+@media(max-width:900px){#transmissionMoods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .transmission-crates{margin-bottom:14px}
+ .transmission-crates .occasionHeading{margin-bottom:9px;align-items:center}
+ .transmission-crates .occasionHeading h2{font-size:23px}
+ #transmissionMoods{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .transmission-mood.occasionCard{min-height:64px;grid-template-columns:39px minmax(0,1fr);gap:6px;padding:7px 7px 7px 6px}
+ .transmission-mood .occasionEmblem{width:39px;height:39px}
+ .transmission-mood strong{font-size:clamp(14px,3.8vw,18px)}
+ .transmission-mood small{font-size:10.5px;margin-top:3px}
+ #transmissionMoods:not(.expanded) .transmission-mood:nth-child(n+7):not([aria-pressed=true]){display:none}
+ #transmissionMoodMore{display:block;margin:8px auto 0;min-height:44px;border:1px solid var(--line);border-radius:24px;padding:7px 17px;font-size:13px;font-weight:700;background:#fffbf1}
+}
+@media(max-width:360px){.transmission-mood.occasionCard{grid-template-columns:32px minmax(0,1fr);gap:5px}.transmission-mood .occasionEmblem{width:32px;height:32px}.transmission-mood small{font-size:10px}}
+
+/* Main sections share a separate row on phones. */
+header .club-sections{display:contents}
+.record-notes .menu-spark{color:var(--hot);font-family:system-ui,sans-serif;font-size:.88em;line-height:1;vertical-align:.02em}
+@media(max-width:760px){
+ header nav.wrap{height:auto;grid-template-rows:clamp(64px,18vw,80px) 44px}
+ header .club-sections{grid-area:2/1/3/-1;display:flex;justify-content:space-evenly;align-items:center;border-top:1px solid var(--line)}
+ header #worlds,header #aboutTab,header #transmissionsTab{
+  display:flex;flex:1 0 auto;align-items:center;justify-content:center;width:auto;height:44px;min-height:44px;margin:0;padding:0 3px;gap:5px;font-size:13px;white-space:nowrap
+ }
+ header #worlds:before{content:none;display:none}
+ header #worlds svg,header #aboutTab svg,header #transmissionsTab svg{display:block;width:16px;height:16px}
+ header .club-sections button:focus-visible{outline:2px solid var(--hot);outline-offset:-2px;border-radius:8px}
+ .club-band{letter-spacing:.1em;gap:2.1vw;white-space:nowrap}
+}
+@media(max-width:375px){
+ header #worlds,header #aboutTab,header #transmissionsTab{font-size:12px;gap:4px}
+ header #worlds svg,header #aboutTab svg,header #transmissionsTab svg{width:15px;height:15px}
+ .club-band{gap:1.45vw;letter-spacing:.06em}
+}
