@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),panel=$('panel'),q=$('q')
-const shapes={menu:'M3 6h18M3 12h18M3 18h18',shopping:'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-9v.1',calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C5 8 5 16 12 22C19 16 19 8 12 2Z',tune:'M3 7h4m6 0h8M3 17h8m6 0h4M13 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M17 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+const shapes={record:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M4 12a8 8 0 0 1 8-8M20 12a8 8 0 0 1-8 8',menu:'M3 6h18M3 12h18M3 18h18',shopping:'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-9v.1',calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C5 8 5 16 12 22C19 16 19 8 12 2Z',tune:'M3 7h4m6 0h8M3 17h8m6 0h4M13 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M17 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
 cart:'M2 3h3l3 12h12l2-8H6M9 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M19 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3',trophy:'M7 3h10v7a5 5 0 0 1-10 0V3M7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5M12 15v5m-5 1h10',heart:'M20.5 5.5C18 3 14 3.4 12 6.5 10 3.4 6 3 3.5 5.5S1 12 4.5 15.3L12 22 19.5 15.3Q25 10 20.5 5.5Z',
 dice:'M4 2H20Q22 2 22 4V20Q22 22 20 22H4Q2 22 2 20V4Q2 2 4 2ZM7 7h.5m9.5 0h.5M12 12h.5M7 17h.5m9.5 0h.5',
 more:'M4 12h.1M12 12h.1M20 12h.1',
@@ -37,6 +37,7 @@ function editionImage(r,view=mode){
 let activeCollection='',guidedMode=false
 let family,guides,art,mode=artworkViews[0],source,pics,descriptions={},catalog=[],values={},filtered=[],saved=new Set(read('saved',[])),only=false,chosen={},limit=24,toastId
 const savedFlag=i=>saved.has(catalog[i].id)
+let transmissionView=false,transmissionNotes={},transmissionLimit=48
 let cartStart=null,planSource='weekly',trophyView=false,trophyFilter='all'
 let trophies=read('trophy-room',[])
 if(!Array.isArray(trophies))trophies=[]
@@ -146,13 +147,13 @@ function showTrophyRoom(){
 function paintTrophyRoom(){
  const stats=trophyStats(trophies),byId=new Map(catalog.map(r=>[r.id,r]))
  const entries=trophies.filter(t=>trophyFilter==='all'||t.type===trophyFilter).slice().sort((a,b)=>b.date.localeCompare(a.date))
- const numbers=[[stats.suppers,'Suppers tried'],[stats.worlds,'Worlds visited'],[stats.parties,'Parties hosted']]
+ const numbers=[[stats.suppers,'Suppers tried'],[stats.worlds,'Destinations visited'],[stats.parties,'Parties hosted']]
  $('trophyRoom').innerHTML=`<div class="trophy-marquee"><div class="trophy-emblem">${icon('trophy',35)}</div><h1>The Trophy <em>Room</em></h1><p>Good times worth remembering.</p><div class="trophy-stats">${numbers.map(([n,label])=>'<div><strong>'+n+'</strong><span>'+label+'</span></div>').join('')}</div></div>
  <div class="trophy-heading"><h2>Your memories</h2><div class="views" role="group" aria-label="Filter memories">${[['all','All'],['supper','Suppers'],['party','Parties']].map(([id,label])=>'<button data-trophy-filter="'+id+'" aria-pressed="'+(id===trophyFilter)+'">'+label+'</button>').join('')}</div></div>
  ${entries.length?'<div class="trophy-grid">'+entries.map(t=>{
  const r=byId.get(t.supper),[world,name]=t.supper.split('|'),date=new Date(t.date+'T12:00:00'),when=Number.isNaN(+date)?t.date:date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})
  return `<article class="memory-card"><div class="memory-art">${r?'<button data-open="'+r.i+'" aria-label="View '+esc(name)+'"><img src="'+esc(planImage(r))+'.webp" alt=""></button>':'<div class="memory-placeholder">'+icon('trophy',44)+'</div>'}<span class="memory-ribbon">${icon('trophy',15)} ${t.type==='party'?'Hosted party':'Supper'}</span></div><div class="memory-body"><span class="world">${esc(world)}</span><h3>${esc(name)}</h3><span class="memory-date">${esc(when)}</span>${t.rating?'<div class="memory-rating" aria-label="'+t.rating+' out of 5 stars">'+'★'.repeat(Math.min(5,Math.max(0,t.rating)))+'</div>':''}${t.notes?'<p>'+esc(t.notes)+'</p>':''}<button class="under" data-edit-log="${esc(t.id)}">Edit memory</button></div></article>`
- }).join('')+'</div>':'<div class="club-empty trophy-empty">'+icon('trophy',48)+'<h3>'+ (trophies.length?'No memories of this kind yet.':'Your story starts at the table.')+'</h3><p>'+ (trophies.length?'Log a supper or hosted party to see it here.':'Tap the trophy on a supper after you’ve made it. Keep a record of the worlds you’ve visited and good times you’ve hosted.')+'</p><button class="apply" data-explore-club>Explore suppers</button></div>'}`
+ }).join('')+'</div>':'<div class="club-empty trophy-empty">'+icon('trophy',48)+'<h3>'+ (trophies.length?'No memories of this kind yet.':'Your story starts at the table.')+'</h3><p>'+ (trophies.length?'Log a supper or hosted party to see it here.':'Tap the trophy on a supper after you’ve made it. Keep a record of the destinations you’ve visited and good times you’ve hosted.')+'</p><button class="apply" data-explore-club>Explore suppers</button></div>'}`
 }
 function soundtrack(url,title){
  if(!/^https:\/\/open\.spotify\.com\/playlist\/[A-Za-z0-9]{22}(?:[?][^\s]*)?$/.test(url||''))return ''
@@ -258,7 +259,7 @@ $('supperFinder').innerHTML=icon('dice',17)+'Help me choose'
 syncClubActions()
 $('sorticon').innerHTML=icon('sort',17)+esc($('order').selectedOptions[0].text)
 $('roll').disabled=$('random').disabled=$('mobileSurprise').disabled=!filtered.length
-$('browse').setAttribute('aria-pressed',!only&&!planning&&!trophyView&&$('about').hidden)
+$('browse').setAttribute('aria-pressed',!only&&!planning&&!trophyView&&!transmissionView&&$('about').hidden)
 document.querySelectorAll('#bar [data-f]').forEach(b=>{let k=b.dataset.f,a=chosen[k]||[];b.querySelector('small').textContent=a.length?labelTag(k,a[0])+(a.length>1?' +'+(a.length-1):''):'Any '+filterLabels[k].toLowerCase();b.classList.toggle('has-selection',!!a.length)})
 const food=[...(chosen[19]||[]),...(chosen[17]||[])]
 const foodBtn=document.querySelector('[data-filter-panel=food]')
@@ -274,7 +275,7 @@ if(currentWorld!==activeWorld){
  if(worldReturn?.i!==activeWorld)worldReturn=null
 }
 $('worldNav').hidden=activeWorld<0
-$('backWorld').textContent=worldReturn?.map?'← Back to Map':worldReturn?.escape?'← Back to Explore':'← Back to Worlds'
+$('backWorld').textContent=worldReturn?.map?'← Back to Map':worldReturn?.escape?'← Back to Explore':'← Back to Destinations'
 currentWorld=activeWorld
 $('feature').innerHTML=activeWorld<0?'':worldHeader(activeWorld)
 const curated=!showFullCatalog&&!activeCollection&&!guidedMode&&!only&&!q.value.trim()&&!Object.values(chosen).some(a=>a.length)&&sort==='mix'
@@ -670,6 +671,7 @@ $('supperFinder').onclick=openSupperFinder
 $('refineResults').onclick=()=>filterPanel('Refine your search',[18,19,14,17,...advancedKeys])
 setupPlanner()
 setupMobileNavigation()
+setupTransmissions()
 render()
 }
 init().catch(()=>{$('count').textContent='Couldn’t load suppers. Please refresh.'})
@@ -727,13 +729,13 @@ for(const r of catalog){
  counts.set(k,(counts.get(k)||0)+1)
 }
 const available=source.worlds.map(([w,desc],i)=>({w,desc,i,n:counts.get(norm(w))})).filter(item=>item.n)
-show('<h2>Explore the worlds</h2>','<input id="findWorld" type="search" placeholder="Search all '+available.length+' worlds" aria-label="Search worlds"><div id="records"></div>','','gallery')
+show('<h2>Explore destinations</h2>','<input id="findWorld" type="search" placeholder="Search all '+available.length+' destinations" aria-label="Search destinations"><div id="records"></div>','','gallery')
 function paint(){
 $('records').innerHTML=available.map(({w,desc,i,n})=>{
 if(!norm(w+' '+desc).includes(norm($('findWorld').value)))return ''
 
 return `<button data-world="${i}">${destinationPolaroid(w,i)}<b>${esc(w)}</b><span>${n+(n===1?' supper':' suppers')}</span></button>`
-}).join('')||'No matching worlds.'
+}).join('')||'No matching destinations.'
 }
 $('findWorld').oninput=paint;paint()
 }
@@ -1205,7 +1207,11 @@ function openMeal(r){
  detail(r.i,planArtwork)
  panel.querySelector('[data-menu=weeknight]').click()
 }
-function showPlan(open,about=false,trophy=false){
+function showPlan(open,about=false,trophy=false,transmission=false){
+ transmissionView=transmission
+ $('transmissions').hidden=!transmission
+ $('transmissionsTab').setAttribute('aria-pressed',transmission)
+ $('transmissionsMobile').setAttribute('aria-pressed',transmission)
  trophyView=trophy
  $('trophyRoom').hidden=!trophy
  $('supperViews').hidden=trophy
@@ -1215,11 +1221,11 @@ function showPlan(open,about=false,trophy=false){
  $('aboutDock')?.setAttribute('aria-pressed',about)
  planning=open
  $('planner').hidden=!open
- document.querySelector('.hero').hidden=$('results').hidden=open||about||trophy
- $('catalogTab').setAttribute('aria-pressed',!open&&!about&&!trophy)
+ document.querySelector('.hero').hidden=$('results').hidden=open||about||trophy||transmission
+ $('catalogTab').setAttribute('aria-pressed',!open&&!about&&!trophy&&!transmission)
  $('planTab').setAttribute('aria-pressed',open)
- $('browse').setAttribute('aria-pressed',!open&&!about&&!trophy&&!only)
- $('liked').setAttribute('aria-pressed',!open&&!about&&!trophy&&only)
+ $('browse').setAttribute('aria-pressed',!open&&!about&&!trophy&&!transmission&&!only)
+ $('liked').setAttribute('aria-pressed',!open&&!about&&!trophy&&!transmission&&only)
  if(open){if(autoWeek||!weekStart)weekStart=monday();setCartWeek(weekStart);syncClubActions();loadPlan()}
  $('roll').disabled=$('random').disabled=$('mobileSurprise').disabled=!(open?weekly:filtered).length
 }
@@ -1503,4 +1509,64 @@ function bindReel(reel,initial,plan=false){
  }
  reel.onscroll=()=>{if(reel.clientWidth)mark(Math.round(reel.scrollLeft/reel.clientWidth))}
  reel.onclick=e=>{const b=e.target.closest('button');if(b)mark([...reel.children].indexOf(b))}
+}
+
+// The record shop uses the same catalog keys and sleeve files as the supper cards.
+const transmissionFamilies={
+ 'Rock & Metal':/rock|metal|punk|grunge|shoegaze|emo|psychobilly|rockabilly|new wave|post-punk|hardcore|heavy psych/i,
+ 'Indie & Alternative':/indie|alternative|bedroom|lo-fi|shoegaze|slacker|twee|jangle|college rock|dream pop|neo-psychedelia/i,
+ 'Psychedelic':/psych|acid rock|fuzz rock|krautrock|raga rock/i,
+ 'Soul & R&B':/soul|r&b|rhythm & blues|motown|doo.wop|gospel|neo.soul/i,
+ 'Dance & Electronic':/dance|disco|house|techno|electro|edm|trance|UK garage|breakbeat|ambient|downtempo|drum & bass|synth|future bass|trip.hop|chillout|electronica|chillwave|indietronica|braindance|hi-nrg|balearic/i,
+ 'Jazz & Lounge':/jazz|swing|big band|lounge|exotica|easy listening|crooner|vocal standards|cabaret|bossa|torch songs|space.age pop|library music|bachelor pad/i,
+ 'Pop':/pop|bubblegum|girl groups|teen beat|indie pop|soft rock|brill building/i,
+ 'Country & Americana':/country|americana|folk|bluegrass|honky.tonk|western|alt.country|singer.songwriter|roots rock/i,
+ 'Hip-Hop & Rap':/hip.hop|rap|boom bap|trap|chillhop|jazzhop|g-funk/i,
+ 'Latin & Global':/latin|salsa|mambo|bolero|cumbia|samba|bossa|reggae|dub|ska|afro|tropical|merengue|worldbeat|city pop|k.pop|j.pop|flamenco|arab|bhangra|desi|highlife|afrobeat|zouk|soukous|brazil|polynesian|hawaiian|tiki|tropicália|mpb|cha-cha|boogaloo|caribbean|māori|anatolian|middle eastern/i,
+ 'Blues & Roots':/blues|oldies|rhythm & blues|gospel|rockabilly|roots/i,
+ 'Funk & Disco':/funk|disco|boogie|groove/i,
+ 'Holiday':/christmas|holiday|halloween|seasonal/i
+}
+function transmissionTags(r){return transmissionNotes[r.id]?.notes||[]}
+function transmissionGroups(r){return Object.entries(transmissionFamilies).filter(([_,re])=>transmissionTags(r).some(t=>re.test(t))).map(([name])=>name)}
+function transmissionCatalog(){return catalog.filter(r=>r.sleeve&&/^https:\/\/open\.spotify\.com\/playlist\/[A-Za-z0-9]{22}(?:\?[^\s]*)?$/.test(r.playlist||''))}
+function transmissionCard(r){
+ const [destination,title]=r.col,notes=transmissionTags(r),record=transmissionNotes[r.id]
+ return '<article class="transmission-card"><a class="record-link" href="'+esc(r.playlist)+'" target="_blank" rel="noopener noreferrer" aria-label="Listen to '+esc(title)+' on Spotify (opens in a new tab)"><img src="art/'+esc(r.sleeve)+'.webp" alt="'+esc(destination+' – '+title+' record sleeve')+'" loading="lazy" width="640" height="640"><span class="record-play" aria-hidden="true">▶</span></a>'+
+ '<div class="record-copy"><span class="world">'+esc(destination)+'</span><h2>'+esc(title)+'</h2><p class="record-notes">'+(notes.length?notes.map(esc).join(' · '):'Soundtrack notes not printed on sleeve')+'</p>'+(record?.source==='field-notes'?'<small class="record-note-source">Genre from field notes</small>':record?.source==='playlist-style'?'<small class="record-note-source">Genre inferred from playlist</small>':'')+'<div class="record-actions"><a href="'+esc(r.playlist)+'" target="_blank" rel="noopener noreferrer" aria-label="Listen to '+esc(title)+' on Spotify (opens in a new tab)">▶ Spotify</a><button type="button" data-open="'+r.i+'" aria-label="View '+esc(title)+' supper">View supper →</button></div></div></article>'
+}
+function paintTransmissions(reset=true){
+ if(reset)transmissionLimit=48
+ const query=key($('transmissionSearch').value),genre=$('transmissionGenre').value,all=transmissionCatalog()
+ const filteredRecords=all.filter(r=>(!genre||(genre.startsWith('family:')?transmissionGroups(r).includes(genre.slice(7)):transmissionTags(r).includes(genre)))&&(!query||query.split(' ').every(word=>key([...r.col.slice(0,2),...transmissionTags(r)].join(' ')).includes(word))))
+ $('transmissionCount').textContent=filteredRecords.length+' transmission'+(filteredRecords.length===1?'':'s')+(filteredRecords.length!==all.length?' of '+all.length:'')
+ $('transmissionGrid').innerHTML=filteredRecords.slice(0,transmissionLimit).map(transmissionCard).join('')||'<div class="transmission-empty"><h2>No records in this crate.</h2><p>Try another genre or a different search.</p><button type="button" id="transmissionEmptyClear" class="under">Clear filters</button></div>'
+ $('transmissionEmptyClear')?.addEventListener('click',clearTransmissionFilters)
+ $('transmissionMore').hidden=filteredRecords.length<=transmissionLimit
+ $('transmissionClear').hidden=!query&&!genre
+}
+function clearTransmissionFilters(){$('transmissionSearch').value='';$('transmissionGenre').value='';paintTransmissions()}
+function populateTransmissionGenres(){
+ const all=transmissionCatalog(),frequency=new Map()
+ for(const r of all)for(const tag of transmissionTags(r))frequency.set(tag,(frequency.get(tag)||0)+1)
+ const genres=[...frequency].filter(([_,n])=>n>=3).map(([tag])=>tag).sort((a,b)=>a.localeCompare(b))
+ const groups=Object.keys(transmissionFamilies).filter(g=>all.some(r=>transmissionGroups(r).includes(g)))
+ const prior=$('transmissionGenre').value
+ $('transmissionGenre').innerHTML='<option value="">All music</option><optgroup label="Music types">'+groups.map(g=>'<option value="family:'+esc(g)+'">'+esc(g)+'</option>').join('')+'</optgroup><optgroup label="Popular subgenres">'+genres.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('')+'</optgroup>'
+ if([...$('transmissionGenre').options].some(o=>o.value===prior))$('transmissionGenre').value=prior
+}
+function showTransmissions(){
+ if(panel.open)panel.close()
+ showPlan(false,false,false,true)
+ populateTransmissionGenres()
+ paintTransmissions()
+ window.scrollTo(0,0)
+}
+function setupTransmissions(){
+ $('transmissionsTab').onclick=$('transmissionsMobile').onclick=showTransmissions
+ $('transmissionSearch').oninput=()=>paintTransmissions()
+ $('transmissionGenre').onchange=()=>paintTransmissions()
+ $('transmissionClear').onclick=clearTransmissionFilters
+ $('transmissionMore').onclick=()=>{transmissionLimit+=48;paintTransmissions(false)}
+ fetch('transmissions.json?v=1').then(r=>{if(!r.ok)throw Error('Unable to read soundtrack notes');return r.json()}).then(data=>{transmissionNotes=data;if(transmissionView){populateTransmissionGenres();paintTransmissions()}}).catch(()=>{})
 }
