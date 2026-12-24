@@ -200,9 +200,46 @@ function monthDistance(r,start){
 function refreshClubPicks(){
  if($('order').value==='mix'&&picksMonth!==new Date().getMonth())render(false)
 }
+// The cocktail is an optional third menu item, never a separate pill.
 function cardMenuSummary(r){
- const plates=[r.col[7],r.col[6]].map(shortDish).filter(Boolean).join(' + ')
- return plates?'<span class="dish">'+esc(plates)+'</span>':''
+ const plates=[r.col[7],r.col[6]].map(v=>shortDish(v||'')).filter(Boolean)
+ const cocktail=shortDish(r.col[3]||'')
+ const spark=' <span class="menu-spark" aria-hidden="true">✦</span>&nbsp;'
+ if(!plates.length&&!cocktail)return ''
+ return '<span class="dish menu-summary">'+plates.map(esc).join(spark)+
+  (cocktail?'<span class="menu-cocktail"'+(plates.length?' hidden':'')+'>'+(plates.length?spark:'')+esc(cocktail)+'</span>':'')+'</span>'
+}
+const menuLineBudget=3
+let cardMenuResize
+function fitCardMenus(){
+ cardMenuResize?.disconnect()
+ const summaries=[...document.querySelectorAll('.menu-summary:has(.menu-cocktail)')]
+ const widths=new WeakMap()
+ function fit(items){
+  // Batch writes and reads so the optional name is never cut off mid-word.
+  const visible=items.filter(el=>el.getBoundingClientRect().width>0)
+  for(const el of visible)el.querySelector('.menu-cocktail').hidden=false
+  const measured=visible.map(el=>{
+   const rect=el.getBoundingClientRect(),lineHeight=parseFloat(getComputedStyle(el).lineHeight)
+   widths.set(el,rect.width)
+   return [el,rect.height<=lineHeight*menuLineBudget+1]
+  })
+  for(const [el,fits] of measured){
+   // If no main or side was supplied, keep the only available menu item.
+   const drink=el.querySelector('.menu-cocktail')
+   drink.hidden=!fits&&!!drink.previousSibling
+  }
+ }
+ fit(summaries)
+ if(typeof ResizeObserver!=='undefined'){
+  // Height-only changes are our own layout adjustments. Refit on width changes.
+  cardMenuResize=new ResizeObserver(entries=>{
+   const changed=entries.map(entry=>entry.target).filter(el=>Math.abs((widths.get(el)||0)-el.getBoundingClientRect().width)>.5)
+   fit(changed)
+  })
+  for(const el of summaries)cardMenuResize.observe(el)
+ }
+ document.fonts?.ready.then(()=>fit(summaries.filter(el=>el.isConnected)))
 }
 function render(reset=true){
 if(reset)limit=24
@@ -259,6 +296,7 @@ if(curated){
  $('grid').innerHTML=filtered.slice(0,visibleLimit).map(supperCard).join('')||'<div class="empty"><h3>'+(only&&!saved.size?'No saved suppers yet':'No suppers match')+'</h3><p>'+(only&&!saved.size?'Tap the heart on a supper to save it here.':'Remove a filter or try a different search.')+'</p><button class="apply" data-clear>Explore all suppers</button></div>'
  for(const reel of $('grid').querySelectorAll('.reel'))bindReel(reel)
 }
+fitCardMenus()
 }
 // Original, compact Grand Life occasion emblems. Each is a decorative mark inside the accessible filter button.
 const occasionEmblems={
@@ -326,7 +364,7 @@ function destinationPolaroid(world,i){
  const caption=art.worldDestinationCaptions?.[world]
  if(!caption||!art.worldDestinations?.[world])return '<img loading="lazy" src="'+src+'" alt="">'
  // Treat “That” as part of the first line and keep the headline balanced.
- const words=caption.split(' ')
+ const words=caption.replace(/\b[a-z]/g,ch=>ch.toUpperCase()).split(' ')
  let first=caption,second='',best=Infinity
  for(let i=1;i<words.length;i++){
   const a=words.slice(0,i).join(' '),b=words.slice(i).join(' ')

@@ -1049,8 +1049,13 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
  header #manage{grid-area:1/5}
 }
 
-/* Grand Life postcard lettering: use the masthead's warm paper, brick red,
-   deep green and existing display serif, rather than a separate sticker. */
+/* Compact supper-card menu: the Grand Life star separates each course. */
+.card .menu-summary{width:100%;min-width:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.35;font-weight:400}
+.menu-summary .menu-spark{color:var(--hot);font-family:system-ui,sans-serif;font-size:.88em;line-height:1;vertical-align:.02em}
+.menu-summary .menu-cocktail{font:inherit}
+
+/* Grand Life postcard lettering: the existing Bodoni-inspired Salon face,
+   with a composed red lead-in and title-case editorial typography. */
 .worldPolaroid{display:block;width:100%;position:relative}
 .worldPrint{display:block;position:relative;width:100%;aspect-ratio:550/676;container-type:inline-size;isolation:isolate;overflow:hidden;background:#f5e7cd;border-radius:4px;box-shadow:0 3px 6px #34230b22}
 .escapeCard .worldPolaroid{display:grid;place-items:center;aspect-ratio:1;background:#eee2c8;border-radius:7px;box-shadow:0 3px 7px #34230b21}
@@ -1061,9 +1066,9 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
 .worldPaper{position:absolute;inset:82.44% 0 0;background:#f5e7cd url(art/destination-54.webp) center bottom/106% 2940% no-repeat}
 /* Small mid-century atomic glints echo the existing Grand Life marks. They
    sit at the paper/photo seam, not behind the words or over the world logo. */
-#records .worldPostcard,.escapeCard .worldPostcard{position:absolute;inset:82.44% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:0 5% 3.5cqw;text-align:center;color:#183e38;font:700 clamp(10px,8.9cqw,28px)/.97 var(--ser);letter-spacing:-.043em;text-shadow:.15px .15px #402c1a24}
+#records .worldPostcard,.escapeCard .worldPostcard{position:absolute;inset:82.44% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:0 5% 3.5cqw;text-align:center;color:#183e38;font:700 clamp(9.8px,9cqw,28px)/.99 Salon,Georgia,serif;letter-spacing:0;text-shadow:none}
 #records .worldPostcardLine,.escapeCard .worldPostcardLine{display:block;font:inherit;color:inherit;letter-spacing:inherit;white-space:nowrap}
-#records .worldPostcardThat,.escapeCard .worldPostcardThat{font:700 1.49em/.65 Letter, cursive;color:#b23b23;letter-spacing:-.055em;display:inline-block;margin-right:.14em;transform:rotate(-7deg) translateY(.035em)}
+#records .worldPostcardThat,.escapeCard .worldPostcardThat{font:inherit;color:#a73723;letter-spacing:inherit;display:inline}
 .worldPostcard:before,.worldPostcard:after{content:"";position:absolute;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none}
 .worldPostcard:before{width:9.2cqw;height:11cqw;top:-10.2cqw;left:6.4%;background:var(--tone2,#e2ac46);filter:drop-shadow(0 1px 0 #67451950);transform:rotate(12deg)}
 .worldPostcard:after{width:4.8cqw;height:5.6cqw;top:-5cqw;left:14.5%;background:var(--tone1,#b33f24);transform:rotate(-10deg)}
