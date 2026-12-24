@@ -9,6 +9,9 @@ for(const target of ['browse','worlds','saved','cartButton','planTab','shoppingB
  assert.match(menu,new RegExp('data-nav-target="'+target+'"'))
  assert.match(html,new RegExp('id="'+target+'"'))
 }
+assert.match(header,/id="shoppingButton" data-i="shopping"/)
+assert.match(menu,/data-nav-target="shoppingButton" data-i="shopping"/)
+assert.match(app,/shopping:'M4 7h16l1 14H3L4 7Z/)
 assert.match(header,/aria-controls="mobileNav" aria-expanded="false"/)
 assert.match(css,/header #cartButton\{grid-area:1\/5\}/)
 assert.match(css,/header #mobileMenu,header #shoppingButton,header #trophyTab,header #cartButton\{\s*display:flex/)
