@@ -1048,3 +1048,8 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
  header #trophyTab span:after{content:"Trophy";font:700 9px/1 DM,sans-serif}
  header #manage{grid-area:1/5}
 }
+
+/* Compact supper-card menu: the Grand Life star separates each course. */
+.card .menu-summary{width:100%;min-width:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.35;font-weight:400}
+.menu-summary .menu-spark{color:var(--hot);font-family:system-ui,sans-serif;font-size:.88em;line-height:1;vertical-align:.02em}
+.menu-summary .menu-cocktail{font:inherit}
