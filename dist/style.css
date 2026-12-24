@@ -1061,9 +1061,18 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
 .worldPaper{position:absolute;inset:82.44% 0 0;background:#f5e7cd url(art/destination-54.webp) center bottom/106% 2940% no-repeat}
 /* Small mid-century atomic glints echo the existing Grand Life marks. They
    sit at the paper/photo seam, not behind the words or over the world logo. */
-#records .worldPostcard,.escapeCard .worldPostcard{position:absolute;inset:82.44% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:0 5% 1%;text-align:center;color:#183e38;font:700 clamp(10px,9.1cqw,28px)/1.01 var(--ser);letter-spacing:-.045em;text-shadow:.15px .15px #402c1a24}
+#records .worldPostcard,.escapeCard .worldPostcard{position:absolute;inset:82.44% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:0 5% 3.5cqw;text-align:center;color:#183e38;font:700 clamp(10px,8.9cqw,28px)/.97 var(--ser);letter-spacing:-.043em;text-shadow:.15px .15px #402c1a24}
 #records .worldPostcardLine,.escapeCard .worldPostcardLine{display:block;font:inherit;color:inherit;letter-spacing:inherit;white-space:nowrap}
-#records .worldPostcardThat,.escapeCard .worldPostcardThat{font:italic 400 1.18em/.8 var(--ser);color:#a73723;letter-spacing:-.055em;display:inline-block;transform:rotate(-5deg) translateY(.025em)}
+#records .worldPostcardThat,.escapeCard .worldPostcardThat{font:700 1.49em/.65 Letter, cursive;color:#b23b23;letter-spacing:-.055em;display:inline-block;margin-right:.035em;transform:rotate(-9deg) translateY(.035em)}
 .worldPostcard:before,.worldPostcard:after{content:"";position:absolute;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none}
-.worldPostcard:before{width:6.6cqw;height:8cqw;top:-4.3cqw;left:6.2%;background:#e2ac46;filter:drop-shadow(0 1px 0 #67451950);transform:rotate(10deg)}
-.worldPostcard:after{width:3.8cqw;height:4.6cqw;top:-.8cqw;left:12.3%;background:#b33f24;transform:rotate(-10deg)}
+.worldPostcard:before{width:9.2cqw;height:11cqw;top:-10.2cqw;left:6.4%;background:var(--tone2,#e2ac46);filter:drop-shadow(0 1px 0 #67451950);transform:rotate(12deg)}
+.worldPostcard:after{width:4.8cqw;height:5.6cqw;top:-5cqw;left:14.5%;background:var(--tone1,#b33f24);transform:rotate(-10deg)}
+
+/* A tiny, world-specific trim inspired by the club-scene cover borders:
+   pool awnings, dance-floor checkerboards, atomic lounges, and woven diamonds.
+   It is printed on the lower paper edge, not laid over the actual photograph. */
+#records .worldPostcardTrim,.escapeCard .worldPostcardTrim{position:absolute;left:4.5%;right:4.5%;bottom:.85cqw;height:2.1cqw;display:block;pointer-events:none;opacity:.95;background-color:var(--tone2,#d8a027);border-top:.25cqw solid var(--tone0,#173e34);border-bottom:.25cqw solid var(--tone0,#173e34)}
+.worldPrint[data-trim="awning"] .worldPostcardTrim{background:repeating-linear-gradient(115deg,var(--tone0) 0 1.55cqw,var(--tone2) 1.55cqw 3.1cqw,var(--tone1) 3.1cqw 4.65cqw,#f5e7cd 4.65cqw 6.2cqw)}
+.worldPrint[data-trim="checker"] .worldPostcardTrim{background:conic-gradient(var(--tone0) 25%,var(--tone2) 0 50%,var(--tone1) 0 75%,#f5e7cd 0) 0 0/3.2cqw 1.6cqw}
+.worldPrint[data-trim="atomic"] .worldPostcardTrim{background:radial-gradient(ellipse,var(--tone2) 0 30%,transparent 33%) 0 0/2.7cqw 1.6cqw repeat-x,var(--tone0);border-color:var(--tone1)}
+.worldPrint[data-trim="diamond"] .worldPostcardTrim{background:conic-gradient(from 45deg,var(--tone1) 25%,var(--tone2) 0 50%,var(--tone0) 0 75%,#f5e7cd 0) 0 50%/3.8cqw 1.8cqw}
