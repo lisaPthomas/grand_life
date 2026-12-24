@@ -1209,3 +1209,32 @@ header #transmissionsTab[aria-pressed=true]{color:var(--hot)}
  header #saved{margin-left:auto}
  header #trophyTab{margin-left:0}
 }
+
+/* The same circular Grand Life marks and pill silhouettes as the home occasion filters. */
+.transmission-crates{margin:0 0 22px}
+.transmission-crates .occasionHeading{margin-bottom:13px}
+.transmission-crates .occasionHeading h2{font-size:clamp(23px,2.7vw,32px)}
+#transmissionMoods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.transmission-mood.occasionCard{min-height:76px;grid-template-columns:46px minmax(0,1fr);gap:8px;padding:8px 10px 8px 8px}
+.transmission-mood .occasionEmblem{width:46px;height:46px}
+.transmission-mood strong{font-size:clamp(15px,1.35vw,18px);letter-spacing:-.035em}
+.transmission-mood small{font-size:11px;line-height:1.2;white-space:normal}
+.transmission-mood[aria-pressed=true]{background:#f4e1b7;border-color:var(--hot);box-shadow:inset 0 0 0 1px var(--hot);color:var(--hot)}
+.transmission-mood[aria-pressed=true] small{color:var(--ink)}
+#transmissionClear{min-height:36px;font-size:13px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px;color:var(--hot)}
+#transmissionMoodMore{display:none}
+@media(max-width:1180px){#transmissionMoods{grid-template-columns:repeat(4,minmax(0,1fr))}.transmission-mood strong{font-size:17px}}
+@media(max-width:900px){#transmissionMoods{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .transmission-crates{margin-bottom:14px}
+ .transmission-crates .occasionHeading{margin-bottom:9px;align-items:center}
+ .transmission-crates .occasionHeading h2{font-size:23px}
+ #transmissionMoods{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .transmission-mood.occasionCard{min-height:64px;grid-template-columns:39px minmax(0,1fr);gap:6px;padding:7px 7px 7px 6px}
+ .transmission-mood .occasionEmblem{width:39px;height:39px}
+ .transmission-mood strong{font-size:clamp(14px,3.8vw,18px)}
+ .transmission-mood small{font-size:10.5px;margin-top:3px}
+ #transmissionMoods:not(.expanded) .transmission-mood:nth-child(n+7):not([aria-pressed=true]){display:none}
+ #transmissionMoodMore{display:block;margin:8px auto 0;min-height:44px;border:1px solid var(--line);border-radius:24px;padding:7px 17px;font-size:13px;font-weight:700;background:#fffbf1}
+}
+@media(max-width:360px){.transmission-mood.occasionCard{grid-template-columns:32px minmax(0,1fr);gap:5px}.transmission-mood .occasionEmblem{width:32px;height:32px}.transmission-mood small{font-size:10px}}

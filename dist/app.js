@@ -1527,6 +1527,38 @@ const transmissionFamilies={
  'Funk & Disco':/funk|disco|boogie|groove/i,
  'Holiday':/christmas|holiday|halloween|seasonal/i
 }
+// Record-crate buttons: broad music styles in the club's own illustrated badge language.
+const transmissionMoods=[
+ {id:'disco',title:'Disco Fever',subtitle:'Funk & disco',families:['Funk & Disco'],paper:'#a83a2b',ink:'#fff1d6',trim:'#edb84a',art:'<path d="M32 8v7M15 32a17 17 0 0 0 34 0 17 17 0 0 0-34 0Z"/><path d="M15 32h34M18 23h28M18 41h28M32 15v34M32 15c-12 7-12 27 0 34m0-34c12 7 12 27 0 34"/><path d="M9 14v7m-3.5-3.5h7M53 11v7m-3.5-3.5h7M52 48v7m-3.5-3.5h7" stroke-width="1.5"/>'},
+ {id:'cocktails',title:'Cocktail Hour',subtitle:'Jazz & lounge',families:['Jazz & Lounge'],paper:'#efb94c',ink:'#173f35',trim:'#fff1d6',art:'<path d="M13 19h38L32 40 13 19Z M32 40v11m-10 0h20M17 24h30M40 20l9-11"/><circle cx="45" cy="13" r="4" fill="currentColor" stroke="none"/><path d="M13 10v8m-4-4h8M51 36v8m-4-4h8" stroke-width="1.5"/>'},
+ {id:'afterhours',title:'After Hours',subtitle:'Dance & electronic',families:['Dance & Electronic'],paper:'#173f35',ink:'#f8e5b9',trim:'#d69b36',art:'<path d="M11 35h5l5-14 7 26 7-34 7 28 5-13h6"/><path d="M10 18h8m28 30h8M45 15l4-4m-4 4 4 4m-4-4h8M15 51l4-4m-4 4 4 4m-4-4h-8" stroke-width="1.4"/>'},
+ {id:'blockparty',title:'Block Party',subtitle:'Hip-hop & rap',families:['Hip-Hop & Rap'],paper:'#b9643b',ink:'#fff1d6',trim:'#f4c775',art:'<rect x="11" y="23" width="42" height="28" rx="4"/><path d="M19 23v-7h26v7M17 29h30M17 31v-2m30 2v-2"/><circle cx="22" cy="41" r="7"/><circle cx="42" cy="41" r="7"/><circle cx="22" cy="41" r="2" fill="currentColor"/><circle cx="42" cy="41" r="2" fill="currentColor"/><path d="M30 36h4m-4 5h4m-4 5h4"/>'},
+ {id:'rock',title:'Rock On',subtitle:'Rock & metal',families:['Rock & Metal'],paper:'#173f35',ink:'#ffebc1',trim:'#e8ad45',art:'<path d="M35 10 15 35h15l-3 19 23-29H34l1-15Z" fill="currentColor" stroke="none"/><path d="M10 22l8-5m27 29 8-5M10 41h8M46 17h8" stroke-width="1.6"/>'},
+ {id:'soul',title:'Soul Train',subtitle:'Soul & R&B',families:['Soul & R&B'],paper:'#f6dfb0',ink:'#a83a2b',trim:'#d69b36',art:'<path d="M32 49 13 31c-9-10 5-22 19-6 14-16 28-4 19 6L32 49Z" fill="currentColor" stroke="none"/><path d="M11 12v8m-4-4h8M53 11v8m-4-4h8M11 47v8m-4-4h8M53 47v8m-4-4h8" stroke-width="1.4"/><path d="M21 30c-2-3 0-6 3-6" stroke="#f6dfb0"/>'},
+ {id:'indie',title:'Indie Nights',subtitle:'Indie & alternative',families:['Indie & Alternative'],paper:'#d9dfbf',ink:'#173f35',trim:'#8b9c65',art:'<rect x="10" y="18" width="44" height="30" rx="4"/><rect x="17" y="25" width="30" height="12" rx="4"/><circle cx="23" cy="31" r="3"/><circle cx="41" cy="31" r="3"/><path d="M26 31h12M19 48l4-8h18l4 8M11 14h42"/>'},
+ {id:'psych',title:'Far Out',subtitle:'Psychedelic',families:['Psychedelic'],paper:'#b9643b',ink:'#ffefd3',trim:'#f4c775',art:'<path d="M32 32c-4-10-15-3-11 5 6 13 27 8 28-6 1-17-22-22-34-11-13 12-5 31 9 36"/><path d="M26 31c-1-4 4-7 8-5 6 3 3 10-1 11"/><path d="M48 9v8m-4-4h8M53 45v7m-3.5-3.5h7" stroke-width="1.6"/>'},
+ {id:'roadhouse',title:'Roadhouse',subtitle:'Country & blues',families:['Country & Americana','Blues & Roots'],paper:'#efb94c',ink:'#173f35',trim:'#ffefc9',art:'<path d="M12 37c8 2 13-7 15-19l5 4 5-4c2 12 7 21 15 19v5c-11 6-29 6-40 0Z"/><path d="M25 27c4 3 10 3 14 0M12 37c11 5 29 5 40 0"/><path d="M16 10l5 4-5 4m32-8-5 4 5 4" stroke-width="1.5"/>'},
+ {id:'jetset',title:'Jet Set',subtitle:'Latin & global',families:['Latin & Global'],paper:'#d9dfbf',ink:'#173f35',trim:'#8b9c65',art:'<circle cx="32" cy="32" r="19"/><path d="M13 32h38M17 22h30M17 42h30M32 13v38M32 13c-14 9-14 29 0 38m0-38c14 9 14 29 0 38"/><path d="M10 14l4-4m36 44 4-4" stroke-width="1.5"/>'},
+ {id:'pop',title:'Radio Days',subtitle:'Pop & soft rock',families:['Pop'],paper:'#a83a2b',ink:'#fff1d6',trim:'#edb84a',art:'<rect x="12" y="19" width="40" height="31" rx="5"/><path d="M15 19 44 9m-25 17h26v8H19Zm3 16h17m-17 4h17"/><circle cx="45" cy="42" r="2.5" fill="currentColor" stroke="none"/><path d="M22 30h3m4 0h3m4 0h3" stroke-width="1.5"/>'},
+ {id:'holiday',title:'Holiday Party',subtitle:'Festive favorites',families:['Holiday'],paper:'#173f35',ink:'#ffebc1',trim:'#e8ad45',art:'<path d="M32 11v5m-5 0h10l3 5c12 5 12 22 0 28-13 6-27-3-24-15 1-6 4-11 11-13Z"/><path d="M18 31h28M18 40h28m-21-8 7 7 7-7M9 13v8m-4-4h8M52 14v8m-4-4h8" stroke-width="1.5"/>'}
+]
+function transmissionMoodMatch(r,mood){return transmissionGroups(r).some(g=>mood.families.includes(g))}
+function transmissionMoodBadge(m){return `<svg class="occasionEmblem" viewBox="0 0 64 64" aria-hidden="true" focusable="false" style="color:${m.ink}"><circle cx="32" cy="32" r="30.5" fill="${m.paper}" stroke="${m.ink}" stroke-width="1.1"/><circle cx="32" cy="32" r="27.1" fill="none" stroke="${m.trim}" stroke-width="1.3"/><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">${m.art}</g></svg>`}
+function renderTransmissionMoods(all){
+ $('transmissionMoods').innerHTML=transmissionMoods.map(m=>{
+ const count=all.filter(r=>transmissionMoodMatch(r,m)).length
+ return `<button class="occasionCard transmission-mood" type="button" data-transmission-mood="${m.id}" aria-pressed="false" title="${esc(m.subtitle)} · ${count} transmissions" ${count?'':'disabled'}>${transmissionMoodBadge(m)}<span class="occasionLabel"><strong>${esc(m.title)}</strong><small>${esc(m.subtitle)}</small></span></button>`
+ }).join('')
+}
+function expandTransmissionMoods(expanded){
+ $('transmissionMoods').classList.toggle('expanded',expanded)
+ $('transmissionMoodMore').setAttribute('aria-expanded',String(expanded))
+ $('transmissionMoodMore').textContent=expanded?'Fewer vibes −':'More vibes +'
+}
+function updateTransmissionMoods(genre){
+ for(const b of $('transmissionMoods').querySelectorAll('[data-transmission-mood]'))b.setAttribute('aria-pressed',String(genre==='mood:'+b.dataset.transmissionMood))
+ if(transmissionMoods.findIndex(m=>genre==='mood:'+m.id)>=6)expandTransmissionMoods(true)
+}
 function transmissionTags(r){return transmissionNotes[r.id]?.notes||[]}
 function transmissionGroups(r){return Object.entries(transmissionFamilies).filter(([_,re])=>transmissionTags(r).some(t=>re.test(t))).map(([name])=>name)}
 function transmissionCatalog(){return catalog.filter(r=>r.sleeve&&/^https:\/\/open\.spotify\.com\/playlist\/[A-Za-z0-9]{22}(?:\?[^\s]*)?$/.test(r.playlist||''))}
@@ -1538,12 +1570,14 @@ function transmissionCard(r){
 function paintTransmissions(reset=true){
  if(reset)transmissionLimit=48
  const query=key($('transmissionSearch').value),genre=$('transmissionGenre').value,all=transmissionCatalog()
- const filteredRecords=all.filter(r=>(!genre||(genre.startsWith('family:')?transmissionGroups(r).includes(genre.slice(7)):transmissionTags(r).includes(genre)))&&(!query||query.split(' ').every(word=>key([...r.col.slice(0,2),...transmissionTags(r)].join(' ')).includes(word))))
+ const mood=transmissionMoods.find(m=>genre==='mood:'+m.id)
+ const filteredRecords=all.filter(r=>(!genre||(mood?transmissionMoodMatch(r,mood):genre.startsWith('family:')?transmissionGroups(r).includes(genre.slice(7)):transmissionTags(r).includes(genre)))&&(!query||query.split(' ').every(word=>key([...r.col.slice(0,2),...transmissionTags(r)].join(' ')).includes(word))))
  $('transmissionCount').textContent=filteredRecords.length+' transmission'+(filteredRecords.length===1?'':'s')+(filteredRecords.length!==all.length?' of '+all.length:'')
  $('transmissionGrid').innerHTML=filteredRecords.slice(0,transmissionLimit).map(transmissionCard).join('')||'<div class="transmission-empty"><h2>No records in this crate.</h2><p>Try another genre or a different search.</p><button type="button" id="transmissionEmptyClear" class="under">Clear filters</button></div>'
  $('transmissionEmptyClear')?.addEventListener('click',clearTransmissionFilters)
  $('transmissionMore').hidden=filteredRecords.length<=transmissionLimit
  $('transmissionClear').hidden=!query&&!genre
+ updateTransmissionMoods(genre)
 }
 function clearTransmissionFilters(){$('transmissionSearch').value='';$('transmissionGenre').value='';paintTransmissions()}
 function populateTransmissionGenres(){
@@ -1552,8 +1586,9 @@ function populateTransmissionGenres(){
  const genres=[...frequency].filter(([_,n])=>n>=3).map(([tag])=>tag).sort((a,b)=>a.localeCompare(b))
  const groups=Object.keys(transmissionFamilies).filter(g=>all.some(r=>transmissionGroups(r).includes(g)))
  const prior=$('transmissionGenre').value
- $('transmissionGenre').innerHTML='<option value="">All music</option><optgroup label="Music types">'+groups.map(g=>'<option value="family:'+esc(g)+'">'+esc(g)+'</option>').join('')+'</optgroup><optgroup label="Popular subgenres">'+genres.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('')+'</optgroup>'
+ $('transmissionGenre').innerHTML='<option value="">All music</option><optgroup label="Featured vibes">'+transmissionMoods.filter(m=>all.some(r=>transmissionMoodMatch(r,m))).map(m=>'<option value="mood:'+m.id+'">'+esc(m.title)+'</option>').join('')+'</optgroup><optgroup label="Music types">'+groups.map(g=>'<option value="family:'+esc(g)+'">'+esc(g)+'</option>').join('')+'</optgroup><optgroup label="Popular subgenres">'+genres.map(g=>'<option value="'+esc(g)+'">'+esc(g)+'</option>').join('')+'</optgroup>'
  if([...$('transmissionGenre').options].some(o=>o.value===prior))$('transmissionGenre').value=prior
+ renderTransmissionMoods(all)
 }
 function showTransmissions(){
  if(panel.open)panel.close()
@@ -1567,6 +1602,8 @@ function setupTransmissions(){
  $('transmissionSearch').oninput=()=>paintTransmissions()
  $('transmissionGenre').onchange=()=>paintTransmissions()
  $('transmissionClear').onclick=clearTransmissionFilters
+ $('transmissionMoods').onclick=e=>{const b=e.target.closest('[data-transmission-mood]');if(!b||b.disabled)return;const value='mood:'+b.dataset.transmissionMood;$('transmissionGenre').value=$('transmissionGenre').value===value?'':value;paintTransmissions()}
+ $('transmissionMoodMore').onclick=()=>expandTransmissionMoods($('transmissionMoodMore').getAttribute('aria-expanded')!=='true')
  $('transmissionMore').onclick=()=>{transmissionLimit+=48;paintTransmissions(false)}
  fetch('transmissions.json?v=1').then(r=>{if(!r.ok)throw Error('Unable to read soundtrack notes');return r.json()}).then(data=>{transmissionNotes=data;if(transmissionView){populateTransmissionGenres();paintTransmissions()}}).catch(()=>{})
 }
