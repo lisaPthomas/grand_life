@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id),panel=$('panel'),q=$('q')
-const shapes={calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C5 8 5 16 12 22C19 16 19 8 12 2Z',tune:'M3 7h4m6 0h8M3 17h8m6 0h4M13 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M17 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+const shapes={menu:'M3 6h18M3 12h18M3 18h18',shopping:'M4 7h16l1 14H3L4 7ZM8 9V6a4 4 0 0 1 8 0v3',info:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 11v6m0-9v.1',calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4',globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2C5 8 5 16 12 22C19 16 19 8 12 2Z',tune:'M3 7h4m6 0h8M3 17h8m6 0h4M13 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M17 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
 cart:'M2 3h3l3 12h12l2-8H6M9 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3M19 21a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3',trophy:'M7 3h10v7a5 5 0 0 1-10 0V3M7 5H3v2a5 5 0 0 0 5 5m9-7h4v2a5 5 0 0 1-5 5M12 15v5m-5 1h10',heart:'M20.5 5.5C18 3 14 3.4 12 6.5 10 3.4 6 3 3.5 5.5S1 12 4.5 15.3L12 22 19.5 15.3Q25 10 20.5 5.5Z',
 dice:'M4 2H20Q22 2 22 4V20Q22 22 20 22H4Q2 22 2 20V4Q2 2 4 2ZM7 7h.5m9.5 0h.5M12 12h.5M7 17h.5m9.5 0h.5',
 more:'M4 12h.1M12 12h.1M20 12h.1',
@@ -257,7 +257,7 @@ $('advancedFilters').innerHTML=icon('tune',17)+'More filters'+(extraCount?' · '
 $('supperFinder').innerHTML=icon('dice',17)+'Help me choose'
 syncClubActions()
 $('sorticon').innerHTML=icon('sort',17)+esc($('order').selectedOptions[0].text)
-$('roll').disabled=$('random').disabled=!filtered.length
+$('roll').disabled=$('random').disabled=$('mobileSurprise').disabled=!filtered.length
 $('browse').setAttribute('aria-pressed',!only&&!planning&&!trophyView&&$('about').hidden)
 document.querySelectorAll('#bar [data-f]').forEach(b=>{let k=b.dataset.f,a=chosen[k]||[];b.querySelector('small').textContent=a.length?labelTag(k,a[0])+(a.length>1?' +'+(a.length-1):''):'Any '+filterLabels[k].toLowerCase();b.classList.toggle('has-selection',!!a.length)})
 const food=[...(chosen[19]||[]),...(chosen[17]||[])]
@@ -358,23 +358,23 @@ function collectionTrack(id,html){
  if(!track.resizeWatcher){track.resizeWatcher=new ResizeObserver(()=>track.onscroll?.());track.resizeWatcher.observe(track)}
  sync()
 }
-/* A die-cut luggage decal applied to the two world-discovery surfaces only. */
+/* Keep destination captions in the original cream Polaroid footer. */
 function destinationPolaroid(world,i){
  const src='art/'+esc(art.worldDestinations?.[world]||art.worldArt[world])+'.webp'
  const caption=art.worldDestinationCaptions?.[world]
  if(!caption||!art.worldDestinations?.[world])return '<img loading="lazy" src="'+src+'" alt="">'
- const words=caption.replace(/(^|[\s-])\p{Ll}/gu,ch=>ch.toUpperCase()).split(' ')
- let first=words.join(' '),second='',best=Infinity
- // The small lead-in occupies its own line, so the setting reads as a title.
- for(let j=1;j<words.length;j++){
+ const words=('That '+caption.replace(/(^|[\s-])\p{Ll}/gu,ch=>ch.toUpperCase())).split(' ')
+ let first=words[0],second=words.slice(1).join(' '),best=Infinity
+ // Balance the two lines, keeping "That" with the destination when possible.
+ for(let j=2;j<words.length;j++){
+  if(/^(palm springs|greek island|roller rink|san diego|friday night|old havana|french riviera|high desert|south african|italian riviera)$/i.test(words[j-1]+' '+words[j]))continue
   const a=words.slice(0,j).join(' '),b=words.slice(j).join(' ')
-  const score=Math.max(a.length,b.length)+Math.abs(a.length-b.length)*.12
+  const score=Math.max(a.length*1.08,b.length)+Math.abs(a.length*1.08-b.length)*.12
   if(score<best){best=score;first=a;second=b}
  }
- const tilt=[-3.5,2.8,-2.1,3.1][i%4]
- const decal=['decal-scallop','decal-wave','decal-oval'][i%3]
- const scale=Math.min(11.1,119/Math.max(first.length,second.length,1)).toFixed(2)
- return '<span class="worldPolaroid"><span class="worldPrint" style="'+worldColors(i)+';--label-tilt:'+tilt+'deg;--caption-scale:'+scale+'cqw"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldLuggageLabel '+decal+'"><span class="worldLuggagePlate" aria-hidden="true"></span><span class="worldLuggageText"><span class="worldLuggageLead">That</span><span class="worldLuggageCaption">'+esc(first)+(second?'<br>'+esc(second):'')+'</span></span><span class="worldLuggageMark" aria-hidden="true"></span></span></span></span>'
+ const top=Math.min(8.6,117/first.length).toFixed(2)
+ const bottom=Math.min(8.2,126/Math.max(second.length,1)).toFixed(2)
+ return '<span class="worldPolaroid"><span class="worldPrint" style="--caption-top:'+top+'cqw;--caption-bottom:'+bottom+'cqw"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldStrip"><span class="worldStripRail" aria-hidden="true"></span><span class="worldStripText"><span class="worldStripTitle">'+esc(first)+'</span><span class="worldStripSub">'+esc(second)+'</span></span><span class="worldStripRail" aria-hidden="true"></span></span></span></span>'
 }
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()
@@ -574,8 +574,8 @@ function course(c,n,j){
 function detail(i,planView){
 let r=catalog[i],c=r.col,about=descriptions[norm(c[0])]
 show('<span aria-hidden="true"></span><img class="supper-brand" src="grand-life-logo.png" alt="Grand Life Supper Club">',
- '<div class="supper-heading"><span class="world">'+esc(c[0])+' · '+esc(c[11])+'</span><h2>'+esc(c[1])+'</h2>'+'<div class="tags">'+[...r.f[18],...r.f[19]].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div></div>'+
- supperActions(r,true)+menuToggle(r)+'<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+supperPlanning(r)+
+ '<div class="supper-heading"><span class="world">'+esc(c[0])+' · '+esc(c[11])+'</span><h2>'+esc(c[1])+'</h2>'+'<div class="tags">'+[...r.f[18],...r.f[19]].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+supperActions(r,true)+'</div>'+
+ menuToggle(r)+'<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+supperPlanning(r)+
  '<section class="supper-atmosphere">'+soundtrack(r.playlist,c[1])+'<p class="notes">'+esc(c[2].replace(/\s*→\s*$/,'').replace(/^Field Notes:\s*/,''))+'</p></section>'+
  (about?'<details><summary>About '+esc(c[0])+'</summary>'+esc(about)+'</details>':'')+'<details><summary>All supper tags</summary>'+Object.keys(names).map(k=>course(c,names[k],k)).join('')+'</details><button id="siblings" class="under">Explore '+esc(c[0])+'</button><small>Grand Life Supper Club · AI-generated food imagery</small>','','detail')
 const missingWeekend=noAdultPages.has(guides[r.id]?.[0])
@@ -664,7 +664,6 @@ $('random').setAttribute('aria-label','Surprise me');$('chev').innerHTML=icon('d
 $('home').onclick=()=>{$('order').value='mix';clearAll();window.scrollTo(0,0)}
 $('order').onchange=()=>{guidedMode=false;render()};q.oninput=()=>{guidedMode=false;render()}
 $('bar').onsubmit=e=>{e.preventDefault();q.blur();showFullCatalog=true;render();showResultTop()}
-$('source').onclick=$('manage').onclick=settings
 $('saved').onclick=$('liked').onclick=()=>{showPlan(false);only=true;showFullCatalog=true;activeCollection='';guidedMode=false;chosen={};q.value='';$('order').value='mix';render();showResultTop()}
 $('cartButton').onclick=$('cartDock').onclick=openCart
 $('trophyTab').onclick=showTrophyRoom
@@ -679,6 +678,7 @@ $('advancedFilters').onclick=()=>filterPanel('More filters',advancedKeys)
 $('supperFinder').onclick=openSupperFinder
 $('refineResults').onclick=()=>filterPanel('Refine your search',[18,19,14,17,...advancedKeys])
 setupPlanner()
+setupMobileNavigation()
 render()
 }
 init().catch(()=>{$('count').textContent='Couldn’t load suppers. Please refresh.'})
@@ -1197,7 +1197,7 @@ function rankWeek(start,pool,keep,recent){
 }
 function planKey(){return 'meals-'+stamp(weekStart)}
 function loadPlan(){
- if(planSource==='cart'){setCartWeek(weekStart);weekly=cartMeals(weekStart);weekPool=[];syncClubActions();paintPlan();$('roll').disabled=$('random').disabled=!weekly.length;return}
+ if(planSource==='cart'){setCartWeek(weekStart);weekly=cartMeals(weekStart);weekPool=[];syncClubActions();paintPlan();$('roll').disabled=$('random').disabled=$('mobileSurprise').disabled=!weekly.length;return}
  weekPool=weekOptions(weekStart,catalog)
  const ids=read(planKey(),[])
  const kept=Array.isArray(ids)?[...new Set(ids)].map(id=>weekPool.find(r=>r.id===id)).filter(Boolean).slice(0,4):[]
@@ -1230,7 +1230,7 @@ function showPlan(open,about=false,trophy=false){
  $('browse').setAttribute('aria-pressed',!open&&!about&&!trophy&&!only)
  $('liked').setAttribute('aria-pressed',!open&&!about&&!trophy&&only)
  if(open){if(autoWeek||!weekStart)weekStart=monday();setCartWeek(weekStart);syncClubActions();loadPlan()}
- $('roll').disabled=$('random').disabled=!(open?weekly:filtered).length
+ $('roll').disabled=$('random').disabled=$('mobileSurprise').disabled=!(open?weekly:filtered).length
 }
 function shortDish(s){return s.split(/\n|\s+\(/)[0].trim()}
 function paintPlan(){
@@ -1253,6 +1253,47 @@ function paintPlan(){
  <span class="dish">${esc(shortDish(r.col[7]))}${r.col[6]?' · '+esc(shortDish(r.col[6])):''}</span>${fromCart?'<span class="prep-party">'+adults(r)+' adults'+(familyPlan(r)?' · 2 kids':'')+'</span>':''}</button>
  <div class="mealfoot"><button data-meal="${j}">View supper ↗</button>${!fromCart&&weekPool.length>weekly.length?`<button data-swap="${j}" aria-label="Swap ${esc(r.col[1])}">Swap ⇄</button>`:''}</div>${supperActions(r)}</article>`).join('')}</div>
  ${fromCart?'':'<div class="weeklybar"><button class="apply" id="weekShop">Weekly shopping list</button></div>'}`:fromCart?'<div class="club-empty"><h3>Build your own weekly menu.</h3><p>Add some suppers to this week’s cart to get started.</p><button class="apply" data-explore-club>Explore suppers</button></div>':''}`
+}
+// The list shortcut follows the selected planner/week, or the current cart
+// when opened from another section. Do not silently substitute unrelated meals.
+function openShoppingShortcut(){
+ if(!planning){
+  weekStart=activeCartWeek()
+  autoWeek=stamp(weekStart)===stamp(monday())
+  planSource=cartSuppers(weekStart).length?'cart':'weekly'
+  showPlan(true)
+ }
+ if(weekly.length)weeklyShop()
+ else if(planSource==='cart')openCart()
+ else clubToast('No suppers available for this week.')
+}
+function setupMobileNavigation(){
+ const menu=$('mobileNav'),trigger=$('mobileMenu')
+ const close=()=>{if(menu.open)menu.close();trigger.setAttribute('aria-expanded','false')}
+ trigger.onclick=()=>{
+  if(menu.open){close();return}
+  menu.showModal();trigger.setAttribute('aria-expanded','true')
+ }
+ $('closeMobileNav').onclick=close
+ menu.addEventListener('close',()=>{if(!menu.open)trigger.setAttribute('aria-expanded','false')})
+ menu.onclick=e=>{
+  const button=e.target.closest('[data-nav-target]')
+  if(button){
+   close()
+   if(button.dataset.navTarget==='planTab'&&!planning){
+    weekStart=activeCartWeek();autoWeek=stamp(weekStart)===stamp(monday())
+    planSource=cartSuppers(weekStart).length?'cart':'weekly'
+   }
+   $(button.dataset.navTarget).click()
+   return
+  }
+  if(e.target===menu){
+   const r=menu.getBoundingClientRect()
+   if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()
+  }
+ }
+ $('shoppingButton').onclick=openShoppingShortcut
+ matchMedia('(min-width: 761px)').addEventListener('change',e=>{if(e.matches)close()})
 }
 function setupPlanner(){
  $('aboutTab').onclick=()=>{showPlan(false,true);window.scrollTo(0,0)}

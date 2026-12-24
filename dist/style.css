@@ -1060,8 +1060,50 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
  width:min(calc(100% - 20px),calc(100dvh - 92px));height:auto;aspect-ratio:1
 }
 
-/* Collected 1970s travel decals.
-   Applied only to the Worlds gallery and Escape for the Evening. */
+/* Mobile club navigation: direct access to this week's cart and shopping list. */
+header #mobileMenu,header #shoppingButton{display:none}
+#panel.detail .supper-heading .detail-actions{margin:8px 0 0;gap:0}
+#panel.detail>.inner{padding-top:12px}
+#mobileNav{
+ width:min(320px,88vw);max-height:calc(100dvh - env(safe-area-inset-top) - 20px);
+ position:fixed;inset:0 auto auto 0;margin:env(safe-area-inset-top) 0 0;
+ border-radius:0 20px 20px 0;padding:18px 20px calc(18px + env(safe-area-inset-bottom));
+ box-shadow:8px 12px 30px #173f3533
+}
+.mobile-nav-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:16px;border-bottom:3px double var(--gold)}
+.mobile-nav-head img{width:160px;max-width:calc(100% - 54px);height:auto}
+#mobileNav .round{width:44px;height:44px;flex-shrink:0;border:1px solid var(--line);border-radius:50%}
+#mobileNav h2{font-size:23px;margin:19px 0 8px}
+.mobile-nav-links{display:grid}
+.mobile-nav-links button{justify-content:flex-start;text-align:left;min-height:49px;padding:11px 5px;border-bottom:1px solid var(--line);gap:13px;font-size:15px}
+.mobile-nav-links button:last-child{border-bottom:0}
+.mobile-nav-links button svg{width:21px;height:21px}
+.mobile-nav-links button:focus-visible,#mobileNav .round:focus-visible,header #mobileMenu:focus-visible,header #shoppingButton:focus-visible,header #cartButton:focus-visible{outline:2px solid var(--hot);outline-offset:-2px;border-radius:8px}
+@media(min-width:761px){
+ header #trophyTab{margin-left:auto}
+ header #cartButton{margin-left:0}
+ header #random{margin-left:0}
+}
+@media(max-width:760px){
+ header nav.wrap{width:calc(100% - 12px);grid-template-columns:44px 44px minmax(0,1fr) 44px 44px;gap:0}
+ header #worlds,header #aboutTab,header #saved,header #random{display:none}
+ header #home{position:static;transform:none;inset:auto;grid-area:1/3;width:min(100%,172px);padding-inline:4px}
+ header #mobileMenu{grid-area:1/1}
+ header #shoppingButton{grid-area:1/2}
+ header #trophyTab{grid-area:1/4}
+ header #cartButton{grid-area:1/5}
+ header #mobileMenu,header #shoppingButton,header #trophyTab,header #cartButton{
+  display:flex;position:relative;justify-self:center;width:44px;height:48px;min-height:44px;flex-direction:column;gap:3px;line-height:1;font-size:10px;padding:0;margin:0
+ }
+ header #mobileMenu svg,header #shoppingButton svg,header #trophyTab svg,header #cartButton svg{width:22px;height:22px}
+ header #trophyTab span:after{font-size:10px}
+ header #cartButton .club-count{position:absolute;top:0;left:calc(50% + 5px);min-width:16px;height:16px;padding:0 3px;border:1px solid var(--bg);font-size:10px}
+ #panel.detail .supper-heading .detail-actions{margin-top:7px}
+ #panel.detail>.inner{padding-top:14px}
+}
+
+/* Original Polaroid footer treatment, with the destination in place of the
+   Grand Life wordmark. Applies only to the gallery and home discovery row. */
 .worldPolaroid{display:block;width:100%;position:relative}
 .worldPrint{display:block;position:relative;width:100%;aspect-ratio:550/676;container-type:inline-size;isolation:isolate;overflow:hidden;background:#f4e7ce;border-radius:4px;box-shadow:0 3px 6px #34230b22}
 .escapeCard .worldPolaroid{display:grid;place-items:center;aspect-ratio:1;background:#eee2c8;border-radius:7px;box-shadow:0 3px 7px #34230b21}
@@ -1070,54 +1112,23 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
 #records button:hover .worldPrint{transform:translateY(-4px)}
 #records button:hover .worldPrint img{transform:none}
 .worldPaper{position:absolute;inset:82.44% 0 0;background:#f5e7cd url(art/destination-54.webp) center bottom/106% 2940% no-repeat}
-/* Funky 1970s souvenir stickers: soft die-cut shapes, warm screen-print inks,
-   drop-shadow lettering and a little striped sunrise motif. No photo filters. */
-@font-face{font-family:TravelFunk;src:url(Shrikhand-Latin.woff) format("woff");font-weight:400;font-display:swap}
-#records .worldLuggageLabel,.escapeCard .worldLuggageLabel{
- --decal-bg:color-mix(in srgb,var(--tone2,#ffb92a) 64%,#f5d69b 36%);
- --decal-ink:var(--tone0,#173e34);--decal-edge:var(--tone0,#173e34);--decal-pop:var(--tone1,#d6532f);--decal-sun:#e85a2d;--decal-shadow:#cf6f365c;
- position:absolute;left:3.7%;right:3.7%;bottom:1.05%;height:40cqw;
- display:flex;align-items:center;justify-content:center;isolation:isolate;box-sizing:border-box;padding:3.4cqw 5.5cqw 4.4cqw;
- filter:drop-shadow(0 .8cqw .65cqw #2e241b58);transform:rotate(var(--label-tilt));pointer-events:none;text-align:center;color:var(--decal-ink)
+#records .worldStrip,.escapeCard .worldStrip{
+ position:absolute;top:82.44%;bottom:0;left:4.55%;right:4.55%;
+ display:grid;grid-template-columns:7cqw minmax(0,1fr) 7cqw;gap:1.25cqw;align-items:center;
+ padding-bottom:1.3cqw;text-align:center;pointer-events:none
 }
-.worldLuggageLabel:before,.worldLuggageLabel:after,.worldLuggagePlate{
- content:"";position:absolute;pointer-events:none;clip-path:var(--decal-shape);z-index:-1
+#records .worldStripRail,.escapeCard .worldStripRail{
+ display:block;width:100%;height:5.7cqw;
+ background:linear-gradient(to bottom,#a52218 0 20%,transparent 20% 39%,#c49226 39% 59%,transparent 59% 80%,#16543d 80% 100%)
 }
-.worldLuggageLabel:before{inset:0;background:#fbebce}
-.worldLuggageLabel:after{inset:1.45cqw;background:var(--decal-edge);z-index:-1}
-#records .worldLuggagePlate,.escapeCard .worldLuggagePlate{
- inset:2.42cqw;background:repeating-linear-gradient(109deg,#0000 0 2px,#fff1 2px 2.5px,#0000 2.5px 4px),var(--decal-bg);z-index:0
+#records .worldStripText,.escapeCard .worldStripText{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25cqw;min-width:0
 }
-#records .worldLuggageLabel.decal-wave,.escapeCard .worldLuggageLabel.decal-wave{
- --decal-bg:color-mix(in srgb,var(--tone0,#173e34) 78%,var(--tone1,#ce432c) 22%);--decal-ink:#fff0cf;--decal-edge:var(--tone2,#ffbb54);--decal-pop:var(--tone1,#f66f45);--decal-shadow:#2f191c
+#records .worldStripTitle,.escapeCard .worldStripTitle{
+ display:block;white-space:nowrap;color:#a52218;font:700 clamp(6.5px,var(--caption-top),27px)/1.02 Fra,Georgia,serif;
+ letter-spacing:-.035em
 }
-#records .worldLuggageLabel.decal-oval,.escapeCard .worldLuggageLabel.decal-oval{
- --decal-bg:#f6dfa7;--decal-ink:var(--tone0,#173e34);--decal-edge:color-mix(in srgb,var(--tone1,#d6532f) 75%,#703621 25%);--decal-pop:var(--tone1,#e05231);--decal-shadow:#c66a3070
+#records .worldStripSub,.escapeCard .worldStripSub{
+ display:block;white-space:nowrap;color:#16543d;font:italic 400 clamp(6.5px,var(--caption-bottom),26px)/1.05 Fra,Georgia,serif;
+ letter-spacing:-.025em
 }
-#records .worldLuggageText,.escapeCard .worldLuggageText{
- z-index:1;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;width:100%;gap:0;line-height:1
-}
-#records .worldLuggageLead,.escapeCard .worldLuggageLead{
- display:flex;align-items:center;justify-content:center;gap:2cqw;
- color:var(--decal-ink);font:400 clamp(8px,6.7cqw,20px)/1 TravelFunk,Fra,Georgia,serif;
- letter-spacing:0;line-height:.9;transform:rotate(-4deg)
-}
-.worldLuggageLead:before,.worldLuggageLead:after{
- content:"";display:block;width:8.8cqw;height:2.9cqw;flex:none;
- background:linear-gradient(to bottom,var(--decal-pop) 0 26%,#eb993c 26% 55%,#e5ba63 55% 78%,#4f897b 78% 100%);
- border-radius:100% 10% 10% 100%;transform:rotate(-7deg)
-}
-.worldLuggageLead:after{transform:scaleX(-1) rotate(-7deg)}
-#records .worldLuggageCaption,.escapeCard .worldLuggageCaption{
- display:block;white-space:nowrap;font:400 clamp(8.2px,var(--caption-scale,9cqw),33px)/.92 TravelFunk,Fra,Georgia,serif;
- letter-spacing:-.026em;color:var(--decal-ink);text-shadow:.25cqw .36cqw 0 var(--decal-shadow)
-}
-#records .worldLuggageMark,.escapeCard .worldLuggageMark{
- z-index:1;position:absolute;bottom:3.1cqw;left:50%;transform:translateX(-50%);
- width:4cqw;height:4cqw;background:var(--decal-pop);
- clip-path:polygon(50% 0%,57% 35%,82% 9%,75% 42%,100% 50%,75% 58%,82% 91%,57% 65%,50% 100%,43% 65%,18% 91%,25% 58%,0% 50%,25% 42%,18% 9%,43% 35%)
-}
-
-.worldLuggageLabel.decal-scallop{--decal-shape:polygon(99.60% 50.00%,99.10% 59.24%,97.81% 63.48%,96.23% 66.54%,94.97% 69.09%,94.45% 71.60%,94.70% 74.31%,95.38% 77.22%,95.95% 80.08%,95.86% 82.52%,94.85% 84.25%,93.02% 85.26%,90.79% 85.78%,88.71% 86.26%,87.16% 87.16%,86.26% 88.71%,85.78% 90.79%,85.26% 93.02%,84.25% 94.85%,82.52% 95.86%,80.08% 95.95%,77.22% 95.38%,74.31% 94.70%,71.60% 94.45%,69.09% 94.97%,66.54% 96.23%,63.48% 97.81%,59.24% 99.10%,50.00% 99.60%,40.76% 99.10%,36.52% 97.81%,33.46% 96.23%,30.91% 94.97%,28.40% 94.45%,25.69% 94.70%,22.78% 95.38%,19.92% 95.95%,17.48% 95.86%,15.75% 94.85%,14.74% 93.02%,14.22% 90.79%,13.74% 88.71%,12.84% 87.16%,11.29% 86.26%,9.21% 85.78%,6.98% 85.26%,5.15% 84.25%,4.14% 82.52%,4.05% 80.08%,4.62% 77.22%,5.30% 74.31%,5.55% 71.60%,5.03% 69.09%,3.77% 66.54%,2.19% 63.48%,0.90% 59.24%,0.40% 50.00%,0.90% 40.76%,2.19% 36.52%,3.77% 33.46%,5.03% 30.91%,5.55% 28.40%,5.30% 25.69%,4.62% 22.78%,4.05% 19.92%,4.14% 17.48%,5.15% 15.75%,6.98% 14.74%,9.21% 14.22%,11.29% 13.74%,12.84% 12.84%,13.74% 11.29%,14.22% 9.21%,14.74% 6.98%,15.75% 5.15%,17.48% 4.14%,19.92% 4.05%,22.78% 4.62%,25.69% 5.30%,28.40% 5.55%,30.91% 5.03%,33.46% 3.77%,36.52% 2.19%,40.76% 0.90%,50.00% 0.40%,59.24% 0.90%,63.48% 2.19%,66.54% 3.77%,69.09% 5.03%,71.60% 5.55%,74.31% 5.30%,77.22% 4.62%,80.08% 4.05%,82.52% 4.14%,84.25% 5.15%,85.26% 6.98%,85.78% 9.21%,86.26% 11.29%,87.16% 12.84%,88.71% 13.74%,90.79% 14.22%,93.02% 14.74%,94.85% 15.75%,95.86% 17.48%,95.95% 19.92%,95.38% 22.78%,94.70% 25.69%,94.45% 28.40%,94.97% 30.91%,96.23% 33.46%,97.81% 36.52%,99.10% 40.76%)}
-.worldLuggageLabel.decal-wave{--decal-shape:polygon(99.18% 50.00%,98.63% 64.78%,97.91% 69.61%,97.20% 73.01%,96.63% 75.78%,96.31% 78.27%,96.23% 80.66%,96.31% 83.03%,96.42% 85.33%,96.37% 87.48%,96.03% 89.35%,95.29% 90.87%,94.14% 91.97%,92.64% 92.69%,90.90% 93.12%,89.06% 93.42%,87.25% 93.75%,85.52% 94.24%,83.88% 94.97%,82.22% 95.92%,80.40% 96.99%,78.22% 98.04%,75.45% 98.89%,71.78% 99.40%,66.56% 99.50%,51.50% 99.18%,36.72% 98.54%,31.88% 97.73%,28.46% 96.92%,25.67% 96.26%,23.16% 95.84%,20.73% 95.67%,18.33% 95.67%,15.99% 95.69%,13.79% 95.57%,11.86% 95.15%,10.29% 94.34%,9.13% 93.12%,8.34% 91.55%,7.84% 89.74%,7.46% 87.85%,7.05% 85.98%,6.48% 84.21%,5.67% 82.52%,4.64% 80.83%,3.47% 78.98%,2.34% 76.77%,1.39% 73.98%,0.79% 70.30%,0.60% 65.07%,0.82% 50.00%,1.37% 35.22%,2.09% 30.39%,2.80% 26.99%,3.37% 24.22%,3.69% 21.73%,3.77% 19.34%,3.69% 16.97%,3.58% 14.67%,3.63% 12.52%,3.97% 10.65%,4.71% 9.13%,5.86% 8.03%,7.36% 7.31%,9.10% 6.88%,10.94% 6.58%,12.75% 6.25%,14.48% 5.76%,16.12% 5.03%,17.78% 4.08%,19.60% 3.01%,21.78% 1.96%,24.55% 1.11%,28.22% 0.60%,33.44% 0.50%,48.50% 0.82%,63.28% 1.46%,68.12% 2.27%,71.54% 3.08%,74.33% 3.74%,76.84% 4.16%,79.27% 4.33%,81.67% 4.33%,84.01% 4.31%,86.21% 4.43%,88.14% 4.85%,89.71% 5.66%,90.87% 6.88%,91.66% 8.45%,92.16% 10.26%,92.54% 12.15%,92.95% 14.02%,93.52% 15.79%,94.33% 17.48%,95.36% 19.17%,96.53% 21.02%,97.66% 23.23%,98.61% 26.02%,99.21% 29.70%,99.40% 34.93%)}
-.worldLuggageLabel.decal-oval{--decal-shape:polygon(99.60% 50.00%,99.45% 57.08%,99.02% 61.86%,98.32% 65.96%,97.41% 69.62%,96.32% 72.97%,95.08% 76.06%,93.73% 78.96%,92.25% 81.70%,90.64% 84.29%,88.86% 86.74%,86.89% 89.02%,84.68% 91.10%,82.22% 92.95%,79.49% 94.53%,76.49% 95.83%,73.23% 96.85%,69.70% 97.60%,65.89% 98.13%,61.72% 98.47%,56.97% 98.65%,50.00% 98.71%,43.03% 98.65%,38.28% 98.47%,34.11% 98.13%,30.30% 97.60%,26.77% 96.85%,23.51% 95.83%,20.51% 94.53%,17.78% 92.95%,15.32% 91.10%,13.11% 89.02%,11.14% 86.74%,9.36% 84.29%,7.75% 81.70%,6.27% 78.96%,4.92% 76.06%,3.68% 72.97%,2.59% 69.62%,1.68% 65.96%,0.98% 61.86%,0.55% 57.08%,0.40% 50.00%,0.55% 42.92%,0.98% 38.14%,1.68% 34.04%,2.59% 30.38%,3.68% 27.03%,4.92% 23.94%,6.27% 21.04%,7.75% 18.30%,9.36% 15.71%,11.14% 13.26%,13.11% 10.98%,15.32% 8.90%,17.78% 7.05%,20.51% 5.47%,23.51% 4.17%,26.77% 3.15%,30.30% 2.40%,34.11% 1.87%,38.28% 1.53%,43.03% 1.35%,50.00% 1.29%,56.97% 1.35%,61.72% 1.53%,65.89% 1.87%,69.70% 2.40%,73.23% 3.15%,76.49% 4.17%,79.49% 5.47%,82.22% 7.05%,84.68% 8.90%,86.89% 10.98%,88.86% 13.26%,90.64% 15.71%,92.25% 18.30%,93.73% 21.04%,95.08% 23.94%,96.32% 27.03%,97.41% 30.38%,98.32% 34.04%,99.02% 38.14%,99.45% 42.92%)}
