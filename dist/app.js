@@ -371,9 +371,10 @@ function destinationPolaroid(world,i){
   const score=Math.max(a.length,b.length)+Math.abs(a.length-b.length)*.12
   if(score<best){best=score;first=a;second=b}
  }
- const tilt=[-3.1,2.7,-1.5,1.9][i%4]
- const decal=['decal-oval','decal-arch','decal-ticket'][i%3]
- return '<span class="worldPolaroid"><span class="worldPrint" style="'+worldColors(i)+';--label-tilt:'+tilt+'deg"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldLuggageLabel '+decal+'"><span class="worldLuggageText"><span class="worldLuggageLead">That</span><span class="worldLuggageCaption">'+esc(first)+(second?'<br>'+esc(second):'')+'</span></span><span class="worldLuggageMark" aria-hidden="true"></span></span></span></span>'
+ const tilt=[-3.5,2.8,-2.1,3.1][i%4]
+ const decal=['decal-scallop','decal-wave','decal-oval'][i%3]
+ const scale=Math.min(11.1,119/Math.max(first.length,second.length,1)).toFixed(2)
+ return '<span class="worldPolaroid"><span class="worldPrint" style="'+worldColors(i)+';--label-tilt:'+tilt+'deg;--caption-scale:'+scale+'cqw"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldLuggageLabel '+decal+'"><span class="worldLuggagePlate" aria-hidden="true"></span><span class="worldLuggageText"><span class="worldLuggageLead">That</span><span class="worldLuggageCaption">'+esc(first)+(second?'<br>'+esc(second):'')+'</span></span><span class="worldLuggageMark" aria-hidden="true"></span></span></span></span>'
 }
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()
