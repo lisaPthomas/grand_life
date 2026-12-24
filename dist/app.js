@@ -363,18 +363,9 @@ function destinationPolaroid(world,i){
  const src='art/'+esc(art.worldDestinations?.[world]||art.worldArt[world])+'.webp'
  const caption=art.worldDestinationCaptions?.[world]
  if(!caption||!art.worldDestinations?.[world])return '<img loading="lazy" src="'+src+'" alt="">'
- const words=('That '+caption.replace(/(^|[\s-])\p{Ll}/gu,ch=>ch.toUpperCase())).split(' ')
- let first=words[0],second=words.slice(1).join(' '),best=Infinity
- // Balance the two lines, keeping "That" with the destination when possible.
- for(let j=2;j<words.length;j++){
-  if(/^(palm springs|greek island|roller rink|san diego|friday night|old havana|french riviera|high desert|south african|italian riviera)$/i.test(words[j-1]+' '+words[j]))continue
-  const a=words.slice(0,j).join(' '),b=words.slice(j).join(' ')
-  const score=Math.max(a.length*1.08,b.length)+Math.abs(a.length*1.08-b.length)*.12
-  if(score<best){best=score;first=a;second=b}
- }
- const top=Math.min(8.6,117/first.length).toFixed(2)
- const bottom=Math.min(8.2,126/Math.max(second.length,1)).toFixed(2)
- return '<span class="worldPolaroid"><span class="worldPrint" style="--caption-top:'+top+'cqw;--caption-bottom:'+bottom+'cqw"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldStrip"><span class="worldStripRail" aria-hidden="true"></span><span class="worldStripText"><span class="worldStripTitle">'+esc(first)+'</span><span class="worldStripSub">'+esc(second)+'</span></span><span class="worldStripRail" aria-hidden="true"></span></span></span></span>'
+ const destination=caption.replace(/(^|[\s-])\p{Ll}/gu,ch=>ch.toUpperCase())
+ const bottom=Math.min(8.2,160/Math.max(destination.length,1)).toFixed(2)
+ return '<span class="worldPolaroid"><span class="worldPrint" style="--caption-bottom:'+bottom+'cqw"><img loading="lazy" src="'+src+'" alt=""><span class="worldPaper" aria-hidden="true"></span><span class="worldStrip"><span class="worldStripRail" aria-hidden="true"></span><span class="worldStripTitle">That</span><span class="worldStripRail" aria-hidden="true"></span><span class="worldStripSub">'+esc(destination)+'</span></span></span></span>'
 }
 function renderCollections(){
  const {holiday,cozy,featured}=homeCollections()
