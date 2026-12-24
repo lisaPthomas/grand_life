@@ -363,7 +363,7 @@ function destinationPolaroid(world,i){
  const src='art/'+esc(art.worldDestinations?.[world]||art.worldArt[world])+'.webp'
  const caption=art.worldDestinationCaptions?.[world]
  if(!caption||!art.worldDestinations?.[world])return '<img loading="lazy" src="'+src+'" alt="">'
- const words=caption.replace(/\b[a-z]/g,ch=>ch.toUpperCase()).split(' ')
+ const words=caption.replace(/(^|[\s-])\p{Ll}/gu,ch=>ch.toUpperCase()).split(' ')
  let first=words.join(' '),second='',best=Infinity
  // The small lead-in occupies its own line, so the setting reads as a title.
  for(let j=1;j<words.length;j++){
