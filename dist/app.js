@@ -1211,10 +1211,9 @@ function showPlan(open,about=false,trophy=false,transmission=false){
  transmissionView=transmission
  $('transmissions').hidden=!transmission
  $('transmissionsTab').setAttribute('aria-pressed',transmission)
- $('transmissionsMobile').setAttribute('aria-pressed',transmission)
  trophyView=trophy
  $('trophyRoom').hidden=!trophy
- $('supperViews').hidden=trophy
+ $('supperViews').hidden=trophy||transmission
  $('trophyTab').setAttribute('aria-pressed',trophy)
  $('about').hidden=!about
  $('aboutTab').setAttribute('aria-pressed',about)
@@ -1565,7 +1564,7 @@ function transmissionCatalog(){return catalog.filter(r=>r.sleeve&&/^https:\/\/op
 function transmissionCard(r){
  const [destination,title]=r.col,notes=transmissionTags(r),record=transmissionNotes[r.id]
  return '<article class="transmission-card"><a class="record-link" href="'+esc(r.playlist)+'" target="_blank" rel="noopener noreferrer" aria-label="Listen to '+esc(title)+' on Spotify (opens in a new tab)"><img src="art/'+esc(r.sleeve)+'.webp" alt="'+esc(destination+' – '+title+' record sleeve')+'" loading="lazy" width="640" height="640"><span class="record-play" aria-hidden="true">▶</span></a>'+
- '<div class="record-copy"><span class="world">'+esc(destination)+'</span><h2>'+esc(title)+'</h2><p class="record-notes">'+(notes.length?notes.map(esc).join(' · '):'Soundtrack notes not printed on sleeve')+'</p>'+(record?.source==='field-notes'?'<small class="record-note-source">Genre from field notes</small>':record?.source==='playlist-style'?'<small class="record-note-source">Genre inferred from playlist</small>':'')+'<div class="record-actions"><a href="'+esc(r.playlist)+'" target="_blank" rel="noopener noreferrer" aria-label="Listen to '+esc(title)+' on Spotify (opens in a new tab)">▶ Spotify</a><button type="button" data-open="'+r.i+'" aria-label="View '+esc(title)+' supper">View supper →</button></div></div></article>'
+ '<div class="record-copy"><span class="world">'+esc(destination)+'</span><h2>'+esc(title)+'</h2><p class="record-notes">'+(notes.length?notes.map(esc).join(' <span class="menu-spark" aria-hidden="true">✦</span> '):'Soundtrack notes not printed on sleeve')+'</p>'+(record?.source==='field-notes'?'<small class="record-note-source">Genre from field notes</small>':record?.source==='playlist-style'?'<small class="record-note-source">Genre inferred from playlist</small>':'')+'<div class="record-actions"><a href="'+esc(r.playlist)+'" target="_blank" rel="noopener noreferrer" aria-label="Listen to '+esc(title)+' on Spotify (opens in a new tab)">▶ Spotify</a><button type="button" data-open="'+r.i+'" aria-label="View '+esc(title)+' supper">View supper →</button></div></div></article>'
 }
 function paintTransmissions(reset=true){
  if(reset)transmissionLimit=48
@@ -1598,7 +1597,7 @@ function showTransmissions(){
  window.scrollTo(0,0)
 }
 function setupTransmissions(){
- $('transmissionsTab').onclick=$('transmissionsMobile').onclick=showTransmissions
+ $('transmissionsTab').onclick=showTransmissions
  $('transmissionSearch').oninput=()=>paintTransmissions()
  $('transmissionGenre').onchange=()=>paintTransmissions()
  $('transmissionClear').onclick=clearTransmissionFilters
