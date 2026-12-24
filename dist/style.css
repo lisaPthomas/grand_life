@@ -1063,7 +1063,7 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
    sit at the paper/photo seam, not behind the words or over the world logo. */
 #records .worldPostcard,.escapeCard .worldPostcard{position:absolute;inset:82.44% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:0;padding:0 5% 3.5cqw;text-align:center;color:#183e38;font:700 clamp(10px,8.9cqw,28px)/.97 var(--ser);letter-spacing:-.043em;text-shadow:.15px .15px #402c1a24}
 #records .worldPostcardLine,.escapeCard .worldPostcardLine{display:block;font:inherit;color:inherit;letter-spacing:inherit;white-space:nowrap}
-#records .worldPostcardThat,.escapeCard .worldPostcardThat{font:700 1.49em/.65 Letter, cursive;color:#b23b23;letter-spacing:-.055em;display:inline-block;margin-right:.035em;transform:rotate(-9deg) translateY(.035em)}
+#records .worldPostcardThat,.escapeCard .worldPostcardThat{font:700 1.49em/.65 Letter, cursive;color:#b23b23;letter-spacing:-.055em;display:inline-block;margin-right:.14em;transform:rotate(-7deg) translateY(.035em)}
 .worldPostcard:before,.worldPostcard:after{content:"";position:absolute;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);pointer-events:none}
 .worldPostcard:before{width:9.2cqw;height:11cqw;top:-10.2cqw;left:6.4%;background:var(--tone2,#e2ac46);filter:drop-shadow(0 1px 0 #67451950);transform:rotate(12deg)}
 .worldPostcard:after{width:4.8cqw;height:5.6cqw;top:-5cqw;left:14.5%;background:var(--tone1,#b33f24);transform:rotate(-10deg)}
