@@ -1054,16 +1054,15 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
 .menu-summary .menu-spark{color:var(--hot);font-family:system-ui,sans-serif;font-size:.88em;line-height:1;vertical-align:.02em}
 .menu-summary .menu-cocktail{font:inherit}
 
-/* Collected mid-century travel decals and faded instant-film prints.
+/* Collected mid-century travel decals.
    Applied only to the Worlds gallery and Escape for the Evening. */
 .worldPolaroid{display:block;width:100%;position:relative}
 .worldPrint{display:block;position:relative;width:100%;aspect-ratio:550/676;container-type:inline-size;isolation:isolate;overflow:hidden;background:#f4e7ce;border-radius:4px;box-shadow:0 3px 6px #34230b22}
 .escapeCard .worldPolaroid{display:grid;place-items:center;aspect-ratio:1;background:#eee2c8;border-radius:7px;box-shadow:0 3px 7px #34230b21}
 .escapeCard .worldPrint{width:81.3609467%;height:100%;box-shadow:none}
-#records .worldPrint img,.escapeCard .worldPrint img{display:block;width:100%;height:100%;aspect-ratio:550/676;object-fit:contain;background:transparent;box-shadow:none;border-radius:0;clip-path:inset(0 0 17.56% 0);transform:none;filter:contrast(.91) saturate(.87) sepia(.09) brightness(1.035)}
+#records .worldPrint img,.escapeCard .worldPrint img{display:block;width:100%;height:100%;aspect-ratio:550/676;object-fit:contain;background:transparent;box-shadow:none;border-radius:0;clip-path:inset(0 0 17.56% 0);transform:none}
 #records button:hover .worldPrint{transform:translateY(-4px)}
 #records button:hover .worldPrint img{transform:none}
-.worldFilm{position:absolute;inset:3.7% 4.55% 17.56%;pointer-events:none;background:linear-gradient(142deg,#e9c7a814,transparent 46%,#2174790a 100%),radial-gradient(ellipse at 52% 44%,transparent 62%,#68462912 100%);mix-blend-mode:screen}
 .worldPaper{position:absolute;inset:82.44% 0 0;background:#f5e7cd url(art/destination-54.webp) center bottom/106% 2940% no-repeat}
 /* A mix of old suitcase-label silhouettes, with a genuine paper edge and
    printed ink, using existing world colors. The destination stays readable. */
