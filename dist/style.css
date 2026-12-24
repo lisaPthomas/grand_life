@@ -294,7 +294,7 @@ header #aboutTab[aria-pressed=true]{color:#ac3319}
 #grid .card .dish{display:block;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.35;margin-bottom:9px}
 
 /* Club Scenes only, including the carousel, Meal Prep and enlarged artwork. */
-img[src*="world-frames/"]{filter:saturate(1.08) brightness(1.03)}
+img[src*="world-frames/"]{filter:var(--masthead,) saturate(1.08) brightness(1.03)}
 
 /* Supper detail */
 #panel.detail[open]{
@@ -1053,6 +1053,12 @@ header #trophyTab:focus-visible{outline:2px solid var(--hot);outline-offset:2px;
 .card .menu-summary{width:100%;min-width:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.35;font-weight:400}
 .menu-summary .menu-spark{color:var(--hot);font-family:system-ui,sans-serif;font-size:.88em;line-height:1;vertical-align:.02em}
 .menu-summary .menu-cocktail{font:inherit}
+
+/* Keep the film frame and vector mark on the same square in the lightbox. */
+#zoom img[src*="world-frames/"]{
+ position:absolute;inset:0;margin:auto;padding:0;
+ width:min(calc(100% - 20px),calc(100dvh - 92px));height:auto;aspect-ratio:1
+}
 
 /* Collected mid-century travel decals.
    Applied only to the Worlds gallery and Escape for the Evening. */

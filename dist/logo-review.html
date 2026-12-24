@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grand Life · Supper logo proofs</title>
+<style>
+@font-face{font-family:DM;src:url(DMSans_400Regular.woff)}
+@font-face{font-family:Fra;src:url(Fraunces_700Bold.woff)}
+body{background:#fcf6e9;color:#173b33;margin:0 auto;width:min(1120px,94%);font:16px/1.4 DM,sans-serif}
+header{text-align:center;padding:28px 0 12px}
+h1,h2{font:clamp(28px,4vw,42px)/1.05 Fra,serif;letter-spacing:-.04em;margin:8px 0}
+h2{font-size:clamp(24px,3vw,34px);margin:20px 0 6px}
+small,figcaption{color:#983c21;font:bold 12px DM,sans-serif;text-transform:uppercase;letter-spacing:.08em}
+nav{position:sticky;top:0;background:#fcf6e9;padding:10px 0;border-bottom:3px double #b9a277;z-index:2;display:flex;gap:12px;justify-content:center}
+select,button,a{background:#164038;color:#fff9ed;padding:10px 14px;border:0;border-radius:24px;min-height:44px;font:16px DM,sans-serif;cursor:pointer}
+select{max-width:62%}a{display:inline-grid;place-items:center;min-height:24px;text-decoration:none}
+section{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-bottom:26px;border-bottom:1px solid #ccbfa9}
+figure{margin:0}figcaption{padding:8px 0}
+img{display:block;width:100%;filter:var(--masthead,) saturate(1.08) brightness(1.03)}
+.before{filter:saturate(1.08) brightness(1.03)}
+figure button{display:block;background:none;padding:0;border-radius:0;width:100%}
+dialog{padding:12px;border:0;background:#fcf6e9;border-radius:15px;width:min(86vw,75dvh,740px)}
+dialog::backdrop{background:#121c1df0}dialog div{display:flex;justify-content:space-between;margin-top:10px}
+@media(max-width:480px){section{gap:6px}figcaption{font-size:11px}header{padding-top:16px}}
+</style>
+<script src="mastheads.js" defer></script>
+<header><small>Grand Life Supper Club</small><h1>Supper logo proofs</h1>Tap a cover to compare the lettering up close.</header>
+<nav><select aria-label="Choose a world"></select><a href="/">View site ↗</a></nav>
+<main></main>
+<dialog aria-label="Compare logo"><img alt=""><div><button id="flip"></button><button id="dismiss">Close</button></div></dialog>
+<script>
+const menu=document.querySelector('select'),main=document.querySelector('main'),dialog=document.querySelector('dialog'),photo=dialog.querySelector('img')
+const worlds=['Powder Room','The Hideaway','Copa Sol','Cockles Jacal','dimmers','Double Double Gibbon','Good Evening','Rolando Heights','The Observatory']
+for(const w of worlds)menu.add(new Option(w,w))
+fetch('guides.json').then(r=>r.json()).then(data=>{
+ function render(){
+  main.replaceChildren()
+  for(const [key,[id]] of Object.entries(data)){
+   const [w,title]=key.split('|')
+   if(w!==menu.value)continue
+   const h=document.createElement('h2')
+   h.textContent=title
+   const pair=document.createElement('section')
+   for(const label of ['Before','After']){
+    const fig=document.createElement('figure')
+    fig.innerHTML='<figcaption>'+label+'</figcaption><button><img src="world-frames/'+id+'.webp" class="'+label.toLowerCase()+'" alt=""></button>'
+    const button=fig.querySelector('button')
+    button.setAttribute('aria-label',title+' '+label)
+    button.onclick=()=>{
+     photo.src=fig.querySelector('img').getAttribute('src')
+     photo.alt=title
+     show(label==='Before')
+     dialog.showModal()
+    }
+    pair.append(fig)
+   }
+   main.append(h,pair)
+  }
+  window.scrollTo(0,0)
+ }
+ menu.onchange=render
+ render()
+})
+function show(before){
+ photo.classList.toggle('before',before)
+ document.querySelector('#flip').textContent=before?'Show after':'Show before'
+}
+document.querySelector('#flip').onclick=()=>show(!photo.classList.contains('before'))
+document.querySelector('#dismiss').onclick=()=>dialog.close()
+</script>
+</html>
