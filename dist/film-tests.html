@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Film tests · Grand Life Supper Club</title>
+<style>
+@font-face{font-family:DM;src:url(DMSans_400Regular.woff)}
+@font-face{font-family:DM;src:url(DMSans_700Bold.woff);font-weight:bold}
+@font-face{font-family:Fra;src:url(Fraunces_700Bold.woff);font-weight:bold}
+*{box-sizing:border-box}
+body{margin:0;background:#faf3e5;color:#29281e;font:16px/1.4 DM,sans-serif}
+main,header,.bar{width:min(100% - 32px,1040px);margin:auto}
+header{padding:32px 0 18px;text-align:center}
+h1,h2{font:bold clamp(36px,6vw,62px)/1.08 Fra,Georgia,serif;letter-spacing:-.045em;margin:6px 0}
+h1{color:#123e37}
+b,figcaption,.eyebrow{font-weight:bold;letter-spacing:.13em;text-transform:uppercase;font-size:12px;color:#a3361c}
+p{margin:8px 0}
+nav{position:sticky;top:0;background:#faf3e5;z-index:2;border-block:1px solid #cabda5}
+.bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 0}
+button{cursor:pointer;font:700 15px DM,sans-serif;color:#183e35;border:1px solid #b4ac94;border-radius:32px;min-height:44px;background:none;padding:8px 20px}
+button[aria-pressed=true]{background:#123e37;color:#fff9ed;border-color:#123e37}
+button:focus-visible{outline:3px solid #d64b23;outline-offset:2px}
+#note{margin:18px auto;text-align:center;max-width:680px}
+article{padding:18px 0 26px;border-bottom:3px double #cabda5}
+h2{font-size:clamp(24px,4vw,36px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;min-width:0}
+figcaption{margin:10px 0 8px;letter-spacing:.08em}
+figure:first-child figcaption{color:#625d50}
+.frame{display:block;padding:0;border:none;border-radius:0;width:100%;background:#ecdfc6}
+img{display:block;width:100%;height:auto}
+dialog{border:none;padding:0;color:white;background:#182420;max-width:96vw;max-height:98dvh;border-radius:12px}
+dialog::backdrop{background:#0c1616e8}
+dialog img{width:min(94vw,74dvh,820px);margin:auto}
+dialog div{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px}
+dialog button{color:white;font-size:14px;padding:8px 14px}
+dialog button[aria-pressed=true]{background:#ffedcc;color:#183e35}
+footer{text-align:center;padding:30px}
+@media(max-width:600px){
+ header{padding:21px 0 12px}header p,#note{font-size:14px}
+ .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:8px 0}
+ .bar button{font-size:13px;padding:4px 1px}
+ .pair{gap:7px}figcaption{font-size:10px}
+ article{padding:12px 0 18px}
+}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs id="curves"></defs>
+</svg>
+<header><div class="eyebrow">✦ Grand Life Supper Club ✦</div>
+<h1>Film tests</h1><p>Choose a look. Tap any photo to compare it at full size.</p></header>
+<nav aria-label="Color treatment"><div class="bar"></div></nav>
+<main><p id="note" aria-live="polite"></p><div id="photos"></div></main>
+<footer><button onclick="window.scrollTo(0,0)">Back to top ↑</button></footer>
+<dialog aria-label="Full size comparison"><img alt=""><div><button id="before">Original</button><button id="after"></button><button id="close">Close</button></div></dialog>
+<script>
+const looks=[
+ ['Pool Blue','Cooler shadows and clean whites bring out the blues in the water and the gold in the pasta.',1.04,
+ '0 .085 .218 .36 .508 .65 .783 .905 1',
+ '.026 .146 .286 .419 .552 .69 .818 .927 1',
+ '.056 .198 .348 .475 .601 .735 .856 .952 1'],
+ ['Supper Hour','Cool shadows, brighter midtones and warm highlights. Watch the crust on the roast and the glow of the lamps.',1.085,
+ '.006 .101 .239 .402 .57 .719 .84 .936 1',
+ '.023 .136 .281 .425 .566 .702 .83 .928 1',
+ '.04 .168 .315 .455 .585 .708 .823 .925 .996'],
+ ['Blue Hour','Deeper contrast and a steel-blue cast, closest to the ad. Try it on the neon and late-night diner shots.',.97,
+ '0 .063 .176 .315 .48 .645 .8 .924 1',
+ '.015 .126 .266 .409 .546 .687 .82 .936 1',
+ '.044 .187 .348 .493 .622 .753 .875 .968 1']
+]
+const scenes=[
+ ["Zissou’s","Seaside Weekend",213,54],
+ ["Bongo Jacks","Jingle Jangle",8,2],
+ ["Moon Room","Lost Ones",91,26],
+ ["Midnight Motor Club","Tiny Little Spark",84,23],
+ ["Glow Motion","Follow Me",51,16],
+ ["Lost Lagoon","Night Walker",78,20]
+]
+const q=s=>document.querySelector(s)
+q('#curves').innerHTML=looks.map(([name,info,sat,...channels],i)=>
+ '<filter id="film'+i+'" color-interpolation-filters="sRGB"><feComponentTransfer>'+
+ channels.map((v,j)=>'<feFunc'+'RGB'[j]+' type="table" tableValues="'+v+'"/>').join('')+
+ '</feComponentTransfer><feColorMatrix type="saturate" values="'+sat+'"/></filter>').join('')
+const photos=scenes.flatMap(([world,supper,n,w])=>[
+ ['Supper · '+world,supper,'world-frames/'+n+'.webp'],['World',world,'art/destination-'+w+'.webp']])
+q('#photos').innerHTML=photos.map(([kind,name,src],i)=>
+ '<article><b>'+kind+'</b><h2>'+name+'</h2><div class="pair">'+[0,1].map(side=>
+ '<figure><figcaption>'+(side?'After':'Before · Original')+'</figcaption><button class="frame" data-i="'+i+'" data-side="'+side+'"><img width="640" height="640" src="'+src+'" alt="'+name+'"></button></figure>').join('')+'</div></article>').join('')
+const modal=q('dialog')
+let look=1
+function select(i){
+ look=i
+ document.querySelectorAll('.bar button').forEach((btn,j)=>btn.setAttribute('aria-pressed',i===j))
+ q('#note').textContent=looks[i][1]
+ document.querySelectorAll('[data-side="1"]').forEach(btn=>{
+  btn.querySelector('img').style.filter='url(#film'+i+')'
+  btn.previousElementSibling.textContent='After · '+looks[i][0]
+  btn.setAttribute('aria-label',photos[btn.dataset.i][1]+' · '+looks[i][0])
+ })
+ q('#after').textContent=looks[i][0]
+}
+looks.forEach(([name],i)=>{
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>select(i)
+ q('.bar').append(b)
+})
+function compare(after){
+ q('dialog img').style.filter=after?'url(#film'+look+')':'none'
+ q('#after').setAttribute('aria-pressed',after)
+ q('#before').setAttribute('aria-pressed',!after)
+}
+q('#photos').onclick=e=>{
+ const btn=e.target.closest('button')
+ if(!btn)return
+ const [,name,src]=photos[btn.dataset.i]
+ q('dialog img').src=src
+ q('dialog img').alt=name
+ compare(btn.dataset.side==='1')
+ modal.showModal()
+}
+q('#before').onclick=()=>compare(false)
+q('#after').onclick=()=>compare(true)
+q('#close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+select(1)
+</script>
+</html>
