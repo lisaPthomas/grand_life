@@ -1150,12 +1150,20 @@
   },
   "Raisin Rebel|The Sun": {
     "notes": [
+      "Euro Dance Pop",
+      "French House",
+      "Italo House",
       "Nu Disco",
-      "French Touch",
+      "Summer House",
+      "Disco House",
       "Balearic",
-      "House"
+      "Sunny Vibes",
+      "Poolside",
+      "Coastal Grooves",
+      "Euro Pop",
+      "Feel-Good Anthems"
     ],
-    "source": "playlist-style"
+    "source": "cover"
   },
   "Raisin Rebel|Catching Eyes": {
     "notes": [
@@ -1280,9 +1288,17 @@
   },
   "Rolando Heights|Take It Easy": {
     "notes": [
-      "Disco"
+      "Smooth Rock",
+      "Soft Rock",
+      "Yacht Rock",
+      "West Coast Grooves",
+      "Disco Touch",
+      "Laid-Back Vibes",
+      "Easy Listening",
+      "Sunset Drives",
+      "Feel-Good Classics"
     ],
-    "source": "field-notes"
+    "source": "cover"
   },
   "Rolando Heights|Nice, Nice, Very Nice": {
     "notes": [
@@ -1454,11 +1470,14 @@
   },
   "Sisters & Brothers|Mourning Dove": {
     "notes": [
-      "Indie Folk",
-      "Psychedelic Pop",
-      "Indie Rock"
+      "Desert Americana",
+      "Laid Back Rock",
+      "Soft Psychedelic",
+      "70s Country Soul",
+      "Border Radio",
+      "Sun Bleached Grooves"
     ],
-    "source": "playlist-style"
+    "source": "cover"
   },
   "Sisters & Brothers|Apollo's Mood": {
     "notes": [
@@ -1471,11 +1490,16 @@
   },
   "Sisters & Brothers|Dogbite": {
     "notes": [
-      "Garage Rock",
+      "Psychedelic Rock",
       "Garage Punk",
-      "Psychedelic Rock"
+      "Stoner Country",
+      "Fuzzed Out",
+      "Desert Grooves",
+      "Road Trip",
+      "Badlands Blues",
+      "Heavy Psych"
     ],
-    "source": "playlist-style"
+    "source": "cover"
   },
   "Sisters & Brothers|Tired": {
     "notes": [
@@ -1692,11 +1716,13 @@
   "The Hideaway|This Land": {
     "notes": [
       "Blues Rock",
+      "Contemporary Blues",
       "Roots Rock",
       "Southern Rock",
+      "Soul Blues",
       "Americana"
     ],
-    "source": "playlist-style"
+    "source": "cover"
   },
   "The Hideaway|Deep River": {
     "notes": [
@@ -2129,18 +2155,29 @@
     "notes": [
       "Yacht Rock",
       "Soft Rock",
-      "Blue-Eyed Soul"
+      "City Pop",
+      "AOR",
+      "Balearic",
+      "Sunset Soul",
+      "Smooth Grooves",
+      "Coastal Vibes",
+      "Chilled Out"
     ],
-    "source": "playlist-style"
+    "source": "cover"
   },
   "Twice the Vice|Dream Of A Lifetime": {
     "notes": [
       "Yacht Rock",
+      "80s Ballad",
       "Soft Rock",
-      "Soul",
-      "Jazz-Funk"
+      "AOR",
+      "City Pop",
+      "Boogie",
+      "Smooth Grooves",
+      "Love Songs",
+      "Laid Back Vibes"
     ],
-    "source": "playlist-style"
+    "source": "cover"
   },
   "Twice the Vice|Fantastic Voyage": {
     "notes": [
@@ -2228,9 +2265,19 @@
   },
   "Zissou's|Seaside Weekend": {
     "notes": [
-      "House"
+      "Balearic",
+      "90s Ibiza",
+      "Mediterranean",
+      "French House",
+      "Chillwave",
+      "Downtempo",
+      "Nu Jazz",
+      "Sunset Sounds",
+      "Dream Pop",
+      "Yacht Rock",
+      "Coastal Grooves"
     ],
-    "source": "field-notes"
+    "source": "cover"
   },
   "Zissou's|Red Hot": {
     "notes": [
