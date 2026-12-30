@@ -487,7 +487,7 @@ function setAdults(r,count){
  partySizes.set(r.id,count)
  save('party-'+r.id,count)
  if($('partySize'))$('partySize').value=String(count)
- if($('planningSummary'))$('planningSummary').textContent=planningSummary(r,!!panel.querySelector('[data-menu=weeknight][aria-pressed=true]'))
+ if($('planningSummary')&&activeSupper?.id===r.id)$('planningSummary').textContent=planningSummary(r,supperWeeknight(r))
 }
 function partyNote(r,k,page,weeknight){
  const n=adults(r)
@@ -509,7 +509,7 @@ function menuCourses(r,weeknight){
  const present=rows=>rows.filter(([,j])=>r.col[j])
  return {plates:present(plates),drinks:present(drinks)}
 }
-function menuToggle(r){
+function menuToggle(r,weeknightSelected=false){
  const card=weeknight=>{
   const {plates,drinks}=menuCourses(r,weeknight)
   const food=[...plates].sort((a,b)=>a[1]===5?-1:b[1]===5?1:0).map(([label])=>label).join(' + ')
@@ -517,7 +517,7 @@ function menuToggle(r){
   const hasBeer=drinks.some(([,j])=>j===9),hasWine=drinks.some(([,j])=>j===10)
   if(hasBeer||hasWine)drinkLabels.push(hasBeer&&hasWine?'Beer or wine pairing':hasBeer?'Beer pairing':'Wine pairing')
   const unavailable=guides[r.id]&&!weeknight&&noAdultPages.has(guides[r.id][0])
-  return '<button type="button" class="menu-choice" data-menu="'+(weeknight?'weeknight':'weekend')+'" aria-controls="supperMenu" aria-pressed="'+!weeknight+'">'+
+  return '<button type="button" class="menu-choice" data-menu="'+(weeknight?'weeknight':'weekend')+'" aria-controls="supperMenu" aria-pressed="'+(weeknight===weeknightSelected)+'">'+
    '<span class="menu-choice-heading"><strong>'+(weeknight?'Weeknight':'Weekend')+'</strong><span class="menu-choice-check" aria-hidden="true"></span></span>'+
    '<span class="menu-choice-food">'+esc(food||'Menu not available')+'</span>'+
    (drinkLabels.length?'<span class="menu-choice-drinks">'+esc(drinkLabels.join(' · '))+'</span>':'')+
@@ -528,20 +528,21 @@ function menuToggle(r){
   '<p class="menu-choice-note">'+(guides[r.id]?'Your choice updates the menu, recipes, shopping list and game plan.':'Your choice updates the menu below.')+'</p></section>'
 }
 // Give the dish name visual priority without losing any of the sheet's details.
-function menuItem(c,label,j){
- const value=c[j]
+function menuItem(r,label,j){
+ const value=r.col[j]
  if(!value)return ''
  const boundary=value.search(/\n|\s+\(/)
  const title=boundary<0?value:value.slice(0,boundary).trim()
  const description=boundary<0?'':value.slice(boundary).trim()
- return '<div class="menu-item'+(j===7?' menu-main':'')+'"><span class="menu-course">'+label+'</span><strong class="menu-dish">'+esc(title)+'</strong>'+
-  (description?'<span class="menu-description">'+esc(description)+'</span>':'')+'</div>'
+ const action=j>=9?'View pairing':'View recipe'
+ return '<button type="button" data-recipe-course="'+j+'" data-supper="'+r.i+'" aria-label="'+esc(action+': '+title)+'" class="menu-item'+(j===7?' menu-main':'')+'"><span class="menu-item-copy"><span class="menu-course">'+label+'</span><strong class="menu-dish">'+esc(title)+'</strong>'+
+  (description?'<span class="menu-description">'+esc(description)+'</span>':'')+'</span><span class="menu-item-action" aria-hidden="true">'+action+' <span class="recipe-arrow">›</span></span></button>'
 }
 function supperMenu(r,weeknight){
  const c=r.col
  const {plates,drinks}=menuCourses(r,weeknight)
  const group=(title,rows,kind)=>{
-  const html=rows.map(([label,j])=>menuItem(c,label,j)).join('')
+  const html=rows.map(([label,j])=>menuItem(r,label,j)).join('')
   return html?'<section class="menu-group '+kind+'"><h3>'+title+'</h3><div class="menu-grid">'+html+'</div></section>':''
  }
  return group(weeknight?'Weeknight menu':'Weekend menu',plates,'menu-plates')+group(weeknight?'Pairings':'Drinks & pairings',drinks,'menu-drinks')
@@ -554,52 +555,112 @@ function planningSummary(r,weeknight){
  if(includeBaby&&r.baby)parts.push(familyPlan(r)?'2 kids':'kids’ menu only')
  return parts.join(' · ')
 }
-function supperPlanning(r){
+function supperPlanning(r,weeknight=false){
  return '<section class="supper-planning" aria-labelledby="planningTitle"><h3 id="planningTitle">Plan your supper</h3>'+
   '<div class="party-options">'+partyPicker(r,'partySize')+babyGrand(r)+'</div>'+
-  '<div class="planning-selection"><p class="planning-summary" id="planningSummary" aria-live="polite">'+esc(planningSummary(r,false))+'</p><button type="button" class="change-menu" id="changeMenu">Change menu</button></div>'+
+  '<div class="planning-selection"><p class="planning-summary" id="planningSummary" aria-live="polite">'+esc(planningSummary(r,weeknight))+'</p><button type="button" class="change-menu" id="changeMenu">Change menu</button></div>'+
   (guides[r.id]?guideButtons(r):'<p>Cooking guides are not available for this supper yet.</p>')+'</section>'
 }
 function course(c,n,j){
  return c[j]?'<div class="course"><b>'+n+'</b><div>'+esc(c[j])+'</div></div>':''
 }
-function detail(i,planView){
-let r=catalog[i],c=r.col,about=descriptions[norm(c[0])]
-show('<span aria-hidden="true"></span><img class="supper-brand" src="grand-life-logo.png" alt="Grand Life Supper Club">',
- '<div class="supper-heading"><span class="world">'+esc(c[0])+' · '+esc(c[11])+'</span><h2>'+esc(c[1])+'</h2>'+'<div class="tags">'+[...r.f[18],...r.f[19]].map(t=>'<span>'+esc(t)+'</span>').join('')+'</div>'+supperActions(r,true)+'</div>'+
- menuToggle(r)+'<div id="supperMenu" aria-live="polite">'+supperMenu(r,false)+'</div>'+supperPlanning(r)+
- '<section class="supper-atmosphere">'+soundtrack(r.playlist,c[1])+'<p class="notes">'+esc(c[2].replace(/\s*→\s*$/,'').replace(/^Field Notes:\s*/,''))+'</p></section>'+
- (about?'<details><summary>About '+esc(c[0])+'</summary>'+esc(about)+'</details>':'')+'<details><summary>All supper tags</summary>'+Object.keys(names).map(k=>course(c,names[k],k)).join('')+'</details><button id="siblings" class="under">Explore '+esc(c[0])+'</button><small>Grand Life Supper Club · AI-generated food imagery</small>','','detail')
-const missingWeekend=noAdultPages.has(guides[r.id]?.[0])
-const isWeeknight=()=>!!panel.querySelector('[data-menu=weeknight][aria-pressed=true]')
-const updateSummary=()=>{$('planningSummary').textContent=planningSummary(r,isWeeknight())}
-if($('partySize')){
- $('partySize').onchange=e=>setAdults(r,Number(e.target.value))
- if(missingWeekend)$('partySize').closest('label').style.display='none'
+// Each supper has a stable address, independent of the catalog sort or artwork.
+const supperSlug=r=>r.col.slice(0,2).map(v=>key(v).replaceAll(' ','-')).join('--')
+let activeSupper=null,activeSupperMode=false,supperReturnScroll=0,supperReturnFocus=null
+function supperWeeknight(r){return activeSupper?.id===r.id&&activeSupperMode}
+function supperURL(r){
+ const url=new URL(location.href)
+ url.searchParams.set('supper',supperSlug(r))
+ return url
 }
-connectBabyControl(updateSummary)
-const toggle=panel.querySelector('.menu-toggle')
-toggle.onclick=e=>{
- const button=e.target.closest('[data-menu]')
- if(!button||button.getAttribute('aria-pressed')==='true')return
- for(const option of toggle.children)option.setAttribute('aria-pressed',option===button)
- if(missingWeekend&&$('partySize'))$('partySize').closest('label').style.display=button.dataset.menu==='weeknight'?'':'none'
- $('supperMenu').innerHTML=supperMenu(r,button.dataset.menu==='weeknight')
- updateSummary()
+function supperRoute(){return new URL(location.href).searchParams.get('supper')}
+function leaveSupperPage(updateURL=false){
+ if(!activeSupper)return
+ if(kitchen.open)kitchen.close()
+ activeSupper=null;activeSupperMode=false
+ const page=$('supperPage')
+ page.hidden=true;page.innerHTML=''
+ document.body.classList.remove('supper-page-open')
+ document.title='Grand Life • Supper Club'
+ if(updateURL){
+  const url=new URL(location.href);url.searchParams.delete('supper')
+  history.replaceState(null,'',url)
+ }else{
+  window.scrollTo(0,supperReturnScroll)
+  supperReturnFocus?.focus({preventScroll:true})
+ }
 }
-$('changeMenu').onclick=()=>{
- const active=toggle.querySelector('[aria-pressed=true]')
- active?.focus({preventScroll:true})
- toggle.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+function backFromSupper(){
+ if(history.state?.glSupperEntry)history.back()
+ else {leaveSupperPage(true);allSuppers()}
 }
-const selected=planView||individual.get(r.id)||mode
-const inner=panel.querySelector('.inner')
-inner.before(inner.querySelector('.supper-heading'))
-if(r.sleeve&&editionImage(r,'food')){
- inner.insertAdjacentHTML('beforebegin','<div class="supper-art">'+artCarousel(r,true)+'</div>')
- bindReel(panel.querySelector('.reel'),selected,!!planView)
-}else inner.insertAdjacentHTML('beforebegin','<div class="spread"><img src="'+mealPhoto(r)+'.webp" alt=""></div>')
-$('siblings').onclick=()=>{panel.close();clearAll();q.value=c[0];render();showWorldTop()}
+function syncSupperRoute(){
+ const slug=supperRoute()
+ const r=slug&&catalog.find(r=>supperSlug(r)===slug)
+ if(r)detail(r.i,null,!!history.state?.glWeeknight,true)
+ else if(activeSupper)leaveSupperPage(false)
+ else if(slug){
+  const url=new URL(location.href);url.searchParams.delete('supper')
+  history.replaceState(null,'',url);clubToast('This supper is no longer in the collection.')
+ }
+}
+function detail(i,planView,weeknight=false,fromHistory=false){
+ const r=catalog[i];if(!r)return
+ const c=r.col,about=descriptions[norm(c[0])],page=$('supperPage')
+ if(!activeSupper){
+  supperReturnScroll=window.scrollY
+  supperReturnFocus=document.activeElement
+ }
+ if(panel.open)panel.close()
+ if(kitchen.open)kitchen.close()
+ if(!fromHistory){
+  const state={glSupperEntry:true,glWeeknight:weeknight}
+  if(supperRoute()===supperSlug(r))history.replaceState({...history.state,glWeeknight:weeknight},'',supperURL(r))
+  else history.pushState(state,'',supperURL(r))
+ }
+ activeSupper=r;activeSupperMode=weeknight
+ const notes=esc(c[2].replace(/\s*→\s*$/,'').replace(/^Field Notes:\s*/,''))
+ const selected=planView||individual.get(r.id)||mode
+ const art=r.sleeve&&editionImage(r,'food')?artCarousel(r,true):'<img class="supper-photo" src="'+esc(mealPhoto(r))+'.webp" alt="">'
+ page.innerHTML='<div class="supper-page-toolbar"><button id="backToExplore" class="supper-page-back">← Back to suppers</button><button id="copySupperLink" class="under">Copy link</button></div>'+
+ '<div class="supper-page-grid"><div class="supper-page-art">'+art+'</div>'+
+ '<div class="supper-heading"><span class="world">'+esc(c[0])+'</span><h1 id="supperTitle" tabindex="-1">'+esc(c[1])+'</h1>'+supperActions(r,true)+soundtrack(r.playlist,c[1])+'</div>'+
+ '<section class="supper-page-menu" aria-labelledby="onMenu"><h2 id="onMenu">On the <em>menu.</em></h2><p class="recipe-hint">Select any dish to open its recipe.</p><div id="supperMenu" aria-live="polite">'+supperMenu(r,weeknight)+'</div></section>'+
+ '<div class="supper-page-plan">'+menuToggle(r,weeknight)+supperPlanning(r,weeknight)+'</div>'+
+ '<section class="supper-page-notes"><h2>Field notes</h2><p class="notes">'+notes+'</p>'+
+ (about?'<details><summary>About '+esc(c[0])+'</summary>'+esc(about)+'</details>':'')+
+ '<details><summary>All supper tags</summary>'+Object.keys(names).map(k=>course(c,names[k],k)).join('')+'</details>'+
+ '<button id="siblings" class="under">Explore '+esc(c[0])+' →</button><small>Grand Life Supper Club · AI-generated food imagery</small></section></div>'
+ page.hidden=false
+ document.body.classList.add('supper-page-open')
+ document.title=c[1]+' · '+c[0]+' | Grand Life Supper Club'
+ const missingWeekend=noAdultPages.has(guides[r.id]?.[0])
+ const updateSummary=()=>{$('planningSummary').textContent=planningSummary(r,activeSupperMode)}
+ if($('partySize')){
+  $('partySize').onchange=e=>setAdults(r,Number(e.target.value))
+  if(missingWeekend&&!weeknight)$('partySize').closest('label').style.display='none'
+ }
+ connectBabyControl(updateSummary)
+ const toggle=page.querySelector('.menu-toggle')
+ toggle.onclick=e=>{
+  const button=e.target.closest('[data-menu]')
+  if(!button||button.getAttribute('aria-pressed')==='true')return
+  activeSupperMode=button.dataset.menu==='weeknight'
+  history.replaceState({...history.state,glWeeknight:activeSupperMode},'',supperURL(r))
+  for(const option of toggle.children)option.setAttribute('aria-pressed',option===button)
+  if(missingWeekend&&$('partySize'))$('partySize').closest('label').style.display=activeSupperMode?'':'none'
+  $('supperMenu').innerHTML=supperMenu(r,activeSupperMode)
+  updateSummary()
+ }
+ $('changeMenu').onclick=()=>{
+  toggle.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+  toggle.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+ }
+ if(page.querySelector('.reel'))bindReel(page.querySelector('.reel'),selected,!!planView)
+ $('siblings').onclick=()=>{clearAll();q.value=c[0];render();showWorldTop()}
+ $('backToExplore').onclick=backFromSupper
+ $('copySupperLink').onclick=async()=>{try{await navigator.clipboard.writeText(supperURL(r).href);clubToast('Supper link copied')}catch{clubToast('Copy this supper’s address from your browser.')}}
+ window.scrollTo(0,0);$('supperTitle').focus({preventScroll:true})
 }
 function clearAll(){showPlan(false);showFullCatalog=false;only=false;activeCollection='';guidedMode=false;chosen={};q.value='';$('order').value='mix';render()}
 function settings(){
@@ -627,7 +688,7 @@ if(d.occasionCollection)chooseCollection(d.occasionCollection)
 if('dropCollection'in d){activeCollection='';guidedMode=false;render()}
 if(d.drop){let [k,i]=d.drop.split('-');chosen[k].splice(+i,1);guidedMode=false;render()}
 if('clear'in d)clearAll()
-if(d.open)detail(+d.open)
+if(d.open!=null)detail(+d.open)
 if(d.like!=null){
  const r=catalog[+d.like]
  saved.has(r.id)?saved.delete(r.id):saved.add(r.id);save('saved',[...saved])
@@ -673,6 +734,8 @@ setupPlanner()
 setupMobileNavigation()
 setupTransmissions()
 render()
+window.addEventListener('popstate',syncSupperRoute)
+syncSupperRoute()
 }
 init().catch(()=>{$('count').textContent='Couldn’t load suppers. Please refresh.'})
 
@@ -813,8 +876,54 @@ function weeknightPage(dishes,k,r){
  return result
 }
 
-function renderRecipes(area,page,key){
+// Match a menu name to a real recipe heading. The source documents vary in
+// wording, numbering and emoji; do not invent a recipe for an unmatched course.
+function recipeWords(value){
+ return key(value).replace(/^\d+\s+|^(?:main|side|starter|cocktail|dessert|zero proof)\s+/,'')
+  .split(' ').filter(w=>w&&!['a','an','the','and','with','of','for'].includes(w)&&!/^\d+$/.test(w))
+}
+function recipeDistance(a,b){
+ let row=Array.from({length:b.length+1},(_,i)=>i)
+ for(let x=1;x<=a.length;x++){
+  const next=[x]
+  for(let y=1;y<=b.length;y++)next[y]=Math.min(row[y]+1,next[y-1]+1,row[y-1]+Number(a[x-1]!==b[y-1]))
+  row=next
+ }
+ return row[b.length]
+}
+function recipeHeadingScore(name,heading){
+ const a=recipeWords(name),b=recipeWords(heading)
+ if(!a.length||!b.length)return 0
+ if(a.join(' ')===b.join(' '))return 10
+ const common=a.filter(w=>b.includes(w)).length
+ const fuzzy=a.filter(w=>!b.includes(w)&&w.length>=6&&b.some(v=>v.length>=6&&recipeDistance(w,v)<=1)).length
+ const matches=common+fuzzy*.86
+ if(a.length===1)return b.length===1&&fuzzy?8:common&&b.length<=4&&a[0].length>=5?6:0
+ if(common===0||matches/a.length<.74)return 0
+ return 4+4*matches/a.length+1.3*matches/b.length
+}
+function recipeSelection(page,r,course,weeknight){
+ if(!page?.lines.length)return null
+ const lines=page.lines
+ const heads=lines.flatMap(([level,line],i)=>level===1?[{i,line}]:[])
+ const match=j=>{
+  const title=shortDish(r.col[j]||'')
+  if(!title)return null
+  if(weeknight&&(j===6||j===7))return heads.find(h=>h.line.startsWith(j===6?'Side · ':'Main · '))
+  const ranked=heads.map(h=>({...h,score:recipeHeadingScore(title,h.line)})).filter(h=>h.score>=6)
+   .sort((a,b)=>b.score-a.score)
+  return ranked.length&&(!ranked[1]||ranked[0].score-ranked[1].score>=.35)?ranked[0]:null
+ }
+ const target=match(course)
+ if(!target)return null
+ const otherCourses=new Set([3,4,5,6,7,8].filter(j=>j!==course).map(j=>match(j)?.i).filter(i=>i!=null))
+ const sectionBoundary=h=>/^(?:the )?(?:drinks|supper|menu|pairings?|wine pairings?|beer pairings?|kitchen notes|hosting notes|serving notes|field notes|shopping list|game plan)(?:\s|$)/i.test(h.line.replace(/^[^\p{L}]+/u,''))
+ const end=heads.find(h=>h.i>target.i&&(otherCourses.has(h.i)||sectionBoundary(h)))?.i??lines.length
+ return {page:{...page,lines:lines.slice(target.i,end),start:0},offset:target.i}
+}
+function renderRecipes(area,page,key,{offset=0,steps=false}={}){
  const checked=new Set(read(key,[]))
+ const visibleChecks=new Set()
  const groups=[]
  let mode='',list='',html=''
  function closeList(){
@@ -842,13 +951,14 @@ function renderRecipes(area,page,key){
   }
   if(!mode){html+='<p>'+value+'</p>';continue}
   if(!list){list=mode;html+='<'+list+'>'}
-  html+=mode==='ul'?'<li><label><input type="checkbox" data-prep="'+i+'" '+(checked.has(i)?'checked':'')+'><span>'+value+'</span></label></li>':'<li>'+value+'</li>'
+  if(mode==='ul'||steps){const idx=i+offset;visibleChecks.add(idx);html+='<li><label><input type="checkbox" data-prep="'+idx+'" '+(checked.has(idx)?'checked':'')+'><span>'+value+'</span></label></li>'}
+  else html+='<li>'+value+'</li>'
  }
  closeList()
  area.insertAdjacentHTML('beforeend','<div class="recipe-book">'+html+'</div>')
  const book=area.querySelector('.recipe-book')
  if(book.querySelector('[data-prep]')){
-  book.insertAdjacentHTML('afterbegin','<button type="button" class="under">Clear ingredient checks</button>')
+  book.insertAdjacentHTML('afterbegin','<button type="button" class="under">'+(steps?'Clear recipe checks':'Clear ingredient checks')+'</button>')
   book.onchange=e=>{
    const i=Number(e.target.dataset.prep)
    if(e.target.checked)checked.add(i)
@@ -856,8 +966,8 @@ function renderRecipes(area,page,key){
    save(key,[...checked])
   }
   book.querySelector('button').onclick=()=>{
-   checked.clear()
-   save(key,[])
+   for(const idx of visibleChecks)checked.delete(idx)
+   save(key,[...checked])
    book.querySelectorAll('input').forEach(input=>input.checked=false)
   }
  }
@@ -968,27 +1078,31 @@ function renderChecklist(area,page,shopping,weeknight,key){
 }
 
 let kitchenRequest=0
-async function openKitchen(r,k,refocus=false){
- const request=++kitchenRequest, [file,doc]=guides[r.id]
- kitchen.innerHTML='<div class="row"><div><h2>'+esc(r.col[1])+'</h2><button class="round" aria-label="Back to supper" id="backSupper">'+icon('x')+'</button></div>'+guideButtons(r,k)+'</div><div class="inner" id="instructions" aria-live="polite">Loading…</div>'
+async function openKitchen(r,k,refocus=false,courseIndex=null){
+ const request=++kitchenRequest, [file,doc]=guides[r.id]||[]
+ const single=courseIndex!=null&&k===0,courseName=single?shortDish(r.col[courseIndex]||''):''
+ kitchen.classList.toggle('single-recipe',single)
+ kitchen.innerHTML='<div class="row"><div><div>'+(single?'<span class="recipe-supper-name">'+esc(r.col[1])+'</span>':'')+'<h2>'+esc(single?courseName:r.col[1])+'</h2></div><button class="round" aria-label="Back to supper" id="backSupper">'+icon('x')+'</button></div>'+guideButtons(r,single?-1:k)+'</div><div class="inner" id="instructions" aria-live="polite">Loading…</div>'
  if(!kitchen.open)kitchen.showModal()
  $('backSupper').onclick=()=>kitchen.close()
  kitchen.scrollTop=0
- kitchen.querySelector('[aria-pressed=true]').focus({preventScroll:true})
+ ;(kitchen.querySelector('[aria-pressed=true]')||$('backSupper')).focus({preventScroll:true})
  const area=$('instructions')
- const weeknight=!!panel.querySelector('[data-menu=weeknight][aria-pressed=true]')
+ const weeknight=supperWeeknight(r)
+ if(single&&courseIndex>=9){area.innerHTML='<div class="guideinfo">'+(courseIndex===9?'Beer pairing':'Wine pairing')+'</div><p>'+esc(r.col[courseIndex])+'</p><p>This is a suggested drink pairing, not a cooking recipe.</p>';return}
+ if(!guides[r.id]){area.innerHTML='<p>'+esc(r.col[courseIndex]||'')+'</p><p>The recipe guide isn’t available for this supper yet.</p>';return}
  try{
   const data=await fetch((weeknight?'weeknight/':'kitchen/')+file+'.json?v=night1').then(res=>res.json())
-  if(request!==kitchenRequest)return
+  if(request!==kitchenRequest||!kitchen.open)return
   const page=weeknight?weeknightPage(data,k,r):Portions.page(data[k],adults(r),k)
   const notice=weeknight?'<div class="guideinfo">Weeknight · '+adults(r)+' adults</div>'+
    (data.some(d=>d.adapted)?'<p class="portion-tip">Adapted from the menu for '+esc(data.filter(d=>d.adapted).map(d=>d.title).join(' and '))+'. Quantities are estimates.</p>':'')+
    (k===1?'<p>Grouped by dish. Add quantities for ingredients used in both.</p>':k===2?'<p>Cooking highlights in suggested order. See Recipes for every step.</p>':''):''
   const hasPage=!!page?.lines.length
   const modeNotice=weeknight?notice:'<div class="guideinfo">Weekend · '+(hasPage?'Full supper · '+adults(r)+' adults':'Adult guide unavailable')+'</div>'
-  area.innerHTML=(hasPage?partyPicker(r,'servings'):'')+modeNotice+partyNote(r,k,page,weeknight)+familyGuide(r,k,!hasPage)
+  area.innerHTML=(hasPage?partyPicker(r,'servings'):'')+modeNotice+partyNote(r,k,page,weeknight)+(single?'':familyGuide(r,k,!hasPage))
   if($('servings')){
-   $('servings').onchange=e=>{setAdults(r,Number(e.target.value));openKitchen(r,k,true)}
+   $('servings').onchange=e=>{setAdults(r,Number(e.target.value));openKitchen(r,k,true,courseIndex)}
    if(refocus)$('servings').focus({preventScroll:true})
   }
   connectFamilyList(area,r)
@@ -996,13 +1110,23 @@ async function openKitchen(r,k,refocus=false){
    area.insertAdjacentHTML('beforeend',familyPlan(r)?'<p>The full supper '+sections[k].toLowerCase()+' section isn’t available yet.</p>':'<p>This section isn’t available for this supper yet.</p>')
    return
   }
-  if(k===0)return renderRecipes(area,page,'prep-'+doc+'-'+page.id+'-'+adults(r))
+  if(k===0){
+   const storage='prep-'+doc+'-'+page.id+'-'+adults(r)
+   if(single){
+    const selected=recipeSelection(page,r,courseIndex,weeknight)
+    if(!selected){area.insertAdjacentHTML('beforeend','<p>'+esc(r.col[courseIndex])+'</p><p>A standalone recipe for this item could not be matched in the current guide. Open Recipes above to see the complete supper guide.</p>');return}
+    return renderRecipes(area,selected.page,storage,{offset:selected.offset,steps:true})
+   }
+   return renderRecipes(area,page,storage)
+  }
   const storage=k===1?'checked-'+doc+'-'+page.id+(page.scaled?'-'+adults(r):''):
    'plan-'+doc+'-'+page.id+'-'+adults(r)
   renderChecklist(area,page,k===1,weeknight,storage)
  }catch{area.innerHTML='<p>Couldn’t load this guide. Check your connection and reopen this section.</p>'}
 }
 document.addEventListener('click',e=>{
+ const dish=e.target.closest('[data-recipe-course]')
+ if(dish){openKitchen(catalog[+dish.dataset.supper],0,false,+dish.dataset.recipeCourse);return}
  const b=e.target.closest('[data-section]')
  if(b)openKitchen(catalog[+b.dataset.supper],+b.dataset.section)
 })
@@ -1204,10 +1328,10 @@ function planImage(r){
 }
 function openMeal(r){
  setCartWeek(weekStart);syncClubActions()
- detail(r.i,planArtwork)
- panel.querySelector('[data-menu=weeknight]').click()
+ detail(r.i,planArtwork,true)
 }
 function showPlan(open,about=false,trophy=false,transmission=false){
+ if(activeSupper)leaveSupperPage(true)
  transmissionView=transmission
  $('transmissions').hidden=!transmission
  $('transmissionsTab').setAttribute('aria-pressed',transmission)
