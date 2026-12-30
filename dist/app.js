@@ -1248,7 +1248,7 @@ function paintPlan(){
  <span class="world">${esc(r.col[0])}</span><span class="name">${esc(r.col[1])}</span>
  <span class="dish">${esc(shortDish(r.col[7]))}${r.col[6]?' · '+esc(shortDish(r.col[6])):''}</span>${fromCart?'<span class="prep-party">'+adults(r)+' adults'+(familyPlan(r)?' · 2 kids':'')+'</span>':''}</button>
  <div class="mealfoot"><button data-meal="${j}">View supper ↗</button>${!fromCart&&weekPool.length>weekly.length?`<button data-swap="${j}" aria-label="Swap ${esc(r.col[1])}">Swap ⇄</button>`:''}</div>${supperActions(r)}</article>`).join('')}</div>
- ${fromCart?'':'<div class="weeklybar"><button class="apply" id="weekShop">Weekly shopping list</button></div>'}`:fromCart?'<div class="club-empty"><h3>Build your own weekly menu.</h3><p>Add some suppers to this week’s cart to get started.</p><button class="apply" data-explore-club>Explore suppers</button></div>':''}`
+ ${fromCart?'':'<div class="weeklybar"><button class="apply" id="weekShop">Weekly shopping list</button></div>'}`:fromCart?'<div class="club-empty"><h3>Build your own weekly menu.</h3><p>Add some suppers to this week’s cart to get started, or start with our weekly picks.</p><button class="apply" data-plan-source="weekly">See weekly picks</button><button class="under" data-explore-club>Explore suppers</button></div>':''}`
 }
 // The list shortcut follows the selected planner/week, or the current cart
 // when opened from another section. Do not silently substitute unrelated meals.
@@ -1263,6 +1263,13 @@ function openShoppingShortcut(){
  else if(planSource==='cart')openCart()
  else clubToast('No suppers available for this week.')
 }
+// The Meal Prep navigation always starts with recommendations. A cart-based
+// plan is an explicit choice, not the default for later visits to Meal Prep.
+function openWeeklyPicks(){
+ if(!planning){weekStart=monday();autoWeek=true}
+ planSource='weekly'
+ showPlan(true)
+}
 function setupMobileNavigation(){
  const menu=$('mobileNav'),trigger=$('mobileMenu')
  const close=()=>{if(menu.open)menu.close();trigger.setAttribute('aria-expanded','false')}
@@ -1276,10 +1283,6 @@ function setupMobileNavigation(){
   const button=e.target.closest('[data-nav-target]')
   if(button){
    close()
-   if(button.dataset.navTarget==='planTab'&&!planning){
-    weekStart=activeCartWeek();autoWeek=stamp(weekStart)===stamp(monday())
-    planSource=cartSuppers(weekStart).length?'cart':'weekly'
-   }
    $(button.dataset.navTarget).click()
    return
   }
@@ -1294,7 +1297,7 @@ function setupMobileNavigation(){
 function setupPlanner(){
  $('aboutTab').onclick=()=>{showPlan(false,true);window.scrollTo(0,0)}
  panel.addEventListener('close',()=>{if(planning&&planSource==='cart')paintPlan()})
- $('planTab').onclick=()=>showPlan(true)
+ $('planTab').onclick=openWeeklyPicks
  $('catalogTab').onclick=allSuppers
  $('planner').onclick=e=>{
   const b=e.target.closest('button');if(!b)return
