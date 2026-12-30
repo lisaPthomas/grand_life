@@ -34,3 +34,13 @@ assert(!roast.page.lines.some(([l,t])=>t.includes('Pairing')))
 assert.equal(run('recipeSelection(weeknightPage(night,0,jingle),jingle,3,true)'),null)
 assert.equal(run('recipeSelection({lines:[[1,"Unrelated dessert"],[0,"Instructions"]]},jingle,6,false)'),null)
 console.log('Unique supper URLs for '+run('catalog.length')+' catalog records; six Jingle Jangle recipes, components, missing recipe fallback, both modes and portion scaling verified.')
+// Extended method headings still expose checkable individual steps.
+slice('function renderRecipes(','function connectGuideJump(')
+run('function connectGuideJump(){}')
+ctx.book={querySelector:()=>null}
+ctx.area={markup:'',insertAdjacentHTML(_,html){this.markup=html},querySelector(){return ctx.book}}
+run('renderRecipes(area,{start:0,lines:[[1,"Side · Potatoes"],[0,"Ingredients"],[0,"4 potatoes"],[0,"Instructions — Oven"],[0,"1. Roast until golden."],[0,"Serve warm."]]},"test",{offset:12,steps:true})')
+assert.match(ctx.area.markup,/data-prep="14"/)
+assert.match(ctx.area.markup,/data-prep="16"/)
+assert.match(ctx.area.markup,/data-prep="17"/)
+console.log('Ingredients and numbered method checkboxes retain their original recipe line IDs.')

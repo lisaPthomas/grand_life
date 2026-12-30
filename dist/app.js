@@ -468,7 +468,7 @@ function connectBabyControl(onChange){
 function babyGrand(r){
  if(!r.baby)return ''
  const [title,...lines]=r.baby.split('\n')
- return babyControl('<div id="babyMenu"'+(includeBaby?'':' hidden')+'><b>'+esc(title)+'</b>'+esc(lines.join('\n'))+'</div>')
+ return babyControl('<div id="babyMenu"'+(includeBaby?'':' hidden')+'><b>'+esc(title)+'</b>'+esc(lines.join('\n'))+'<button class="under baby-recipe" type="button" data-recipe-course="23" data-supper="'+r.i+'">View kids’ recipe →</button></div>')
 }
 const noAdultPages=new Set([3,4,151,185,188,193])
 const partySizes=new Map()
@@ -804,9 +804,9 @@ $('findWorld').oninput=paint;paint()
 }
 
 const kitchen=$('kitchen'),sections=['Recipes','Shopping List','Game Plan']
-function guideButtons(r,active=-1){
+function guideButtons(r,active=-1,allRecipes=false){
  if(!guides[r.id])return ''
- return '<div class="cooknav">'+sections.map((s,k)=>'<button data-supper="'+r.i+'" data-section="'+k+'" '+(active<0?'':'aria-pressed="'+(k===active)+'"')+'>'+s+'</button>').join('')+'</div>'
+ return '<div class="cooknav">'+sections.map((s,k)=>'<button data-supper="'+r.i+'" data-section="'+k+'" '+(active<0?'':'aria-pressed="'+(k===active)+'"')+'>'+(allRecipes&&k===0?'All recipes':s)+'</button>').join('')+'</div>'
 }
 function familyPlan(r){
  const plan=family[r.id]
@@ -932,8 +932,8 @@ function renderRecipes(area,page,key,{offset=0,steps=false}={}){
  }
  for(const [i,[level,line]] of page.lines.entries()){
   const value=esc(line),title=line.trim().replace(/:$/,'')
-  const ingredients=/^(ingredients|you['’]ll need|what you['’]ll need)$/i.test(title)
-  const method=/^(method|instructions|directions|make it|preparation|steps|make|how to make it)$/i.test(title)
+  const ingredients=/^(ingredients|you['’]ll need|what you['’]ll need)(?:\s*[-–—:]\s*.*)?$/i.test(title)
+  const method=/^(method|instructions|directions|make it|preparation|steps|make|how to make it)(?:\s*[-–—:]\s*.*)?$/i.test(title)
   const subheading=ingredients||method||/^(to serve|assembly|garnish|equipment|to finish|to make|to assemble)$/i.test(title)
   if(subheading||level){
    closeList()
@@ -945,7 +945,7 @@ function renderRecipes(area,page,key,{offset=0,steps=false}={}){
    }else html+=level===3?'<p>'+value+'</p>':'<div class="timing">'+value+'</div>'
    continue
   }
-  if(/^(note|tip|gl note|optional|serves|pairing)\s*[:—]|^\d+[.)]\s/i.test(title)){
+  if(/^(note|tip|gl note|optional|serves|pairing)\s*[:—]/i.test(title)||(!steps||mode!=='ol')&&/^\d+[.)]\s/.test(title)){
    closeList()
    mode=''
   }
@@ -1080,15 +1080,16 @@ function renderChecklist(area,page,shopping,weeknight,key){
 let kitchenRequest=0
 async function openKitchen(r,k,refocus=false,courseIndex=null){
  const request=++kitchenRequest, [file,doc]=guides[r.id]||[]
- const single=courseIndex!=null&&k===0,courseName=single?shortDish(r.col[courseIndex]||''):''
+ const single=courseIndex!=null&&k===0,courseName=single?shortDish(courseIndex===23?r.baby||'':r.col[courseIndex]||''):''
  kitchen.classList.toggle('single-recipe',single)
- kitchen.innerHTML='<div class="row"><div><div>'+(single?'<span class="recipe-supper-name">'+esc(r.col[1])+'</span>':'')+'<h2>'+esc(single?courseName:r.col[1])+'</h2></div><button class="round" aria-label="Back to supper" id="backSupper">'+icon('x')+'</button></div>'+guideButtons(r,single?-1:k)+'</div><div class="inner" id="instructions" aria-live="polite">Loading…</div>'
+ kitchen.innerHTML='<div class="row"><div><div>'+(single?'<span class="recipe-supper-name">'+esc(r.col[1])+'</span>':'')+'<h2>'+esc(single?courseName:r.col[1])+'</h2></div><button class="round" aria-label="Back to supper" id="backSupper">'+icon('x')+'</button></div>'+guideButtons(r,single?-1:k,single)+'</div><div class="inner" id="instructions" aria-live="polite">Loading…</div>'
  if(!kitchen.open)kitchen.showModal()
  $('backSupper').onclick=()=>kitchen.close()
  kitchen.scrollTop=0
  ;(kitchen.querySelector('[aria-pressed=true]')||$('backSupper')).focus({preventScroll:true})
  const area=$('instructions')
  const weeknight=supperWeeknight(r)
+ if(single&&courseIndex===23){area.innerHTML=familyGuide(r,0,true)||'<div class="guideinfo">Baby Grand · 2 kids</div><p>'+esc(r.baby||'')+'</p><p>A separate kids’ recipe is not available for this supper yet.</p>';return}
  if(single&&courseIndex>=9){area.innerHTML='<div class="guideinfo">'+(courseIndex===9?'Beer pairing':'Wine pairing')+'</div><p>'+esc(r.col[courseIndex])+'</p><p>This is a suggested drink pairing, not a cooking recipe.</p>';return}
  if(!guides[r.id]){area.innerHTML='<p>'+esc(r.col[courseIndex]||'')+'</p><p>The recipe guide isn’t available for this supper yet.</p>';return}
  try{
@@ -1114,7 +1115,7 @@ async function openKitchen(r,k,refocus=false,courseIndex=null){
    const storage='prep-'+doc+'-'+page.id+'-'+adults(r)
    if(single){
     const selected=recipeSelection(page,r,courseIndex,weeknight)
-    if(!selected){area.insertAdjacentHTML('beforeend','<p>'+esc(r.col[courseIndex])+'</p><p>A standalone recipe for this item could not be matched in the current guide. Open Recipes above to see the complete supper guide.</p>');return}
+    if(!selected){area.insertAdjacentHTML('beforeend','<p>'+esc(r.col[courseIndex])+'</p><p>A standalone recipe for this item could not be matched in the current guide. Open All recipes above to see the complete supper guide.</p>');return}
     return renderRecipes(area,selected.page,storage,{offset:selected.offset,steps:true})
    }
    return renderRecipes(area,page,storage)
