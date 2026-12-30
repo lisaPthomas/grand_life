@@ -113,7 +113,7 @@ ctx.document.querySelector=()=>$('hero')
 for(const id of ['trophyTab','catalogTab','planTab']){
  const el=$(id);el.setAttribute=(k,v)=>{el[k]=String(v)}
 }
-vm.runInContext('let filtered=catalog',ctx)
+vm.runInContext('let filtered=catalog,activeSupper=null',ctx)
 vm.runInContext(app.slice(app.indexOf('function showPlan('),app.indexOf('function shortDish(')),ctx)
 run('showPlan(false,false,true)')
 assert.equal(els.trophyTab['aria-pressed'],'true')

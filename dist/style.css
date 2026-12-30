@@ -1255,3 +1255,96 @@ header .club-sections{display:contents}
  header #worlds svg,header #aboutTab svg,header #transmissionsTab svg{width:15px;height:15px}
  .club-band{gap:1.45vw;letter-spacing:.06em}
 }
+
+/* Dedicated supper pages — the menu comes first, with a recipe for each dish. */
+body.supper-page-open main > :not(#supperPage){display:none!important}
+#supperPage{padding:22px 0 46px}
+.supper-page-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px}
+.supper-page-toolbar button{min-height:44px}
+.supper-page-back{color:var(--ink);font-size:14px}
+#copySupperLink{font-size:13px;text-underline-offset:4px}
+.supper-page-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.6fr);grid-template-areas:"art heading" "art menu" "notes plan";gap:22px 48px;align-items:start}
+.supper-page-art{grid-area:art;min-width:0;max-width:510px}
+.supper-page-art .reel,.supper-page-art .supper-photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;box-shadow:0 6px 18px #41230420}
+.supper-page-art .reel button{cursor:zoom-in}
+.supper-page-art .pips{margin-top:7px}
+.supper-page-art .pips button{min-height:44px;min-width:34px}
+.supper-page-grid>.supper-heading{grid-area:heading;min-width:0;align-self:start}
+.supper-page-grid .supper-heading .world{color:var(--hot);font-weight:700;font-size:13px;letter-spacing:1.8px}
+#supperTitle{font-size:clamp(42px,5.1vw,76px);line-height:.99;margin:9px 0 8px;overflow-wrap:anywhere}
+#supperTitle:focus{outline:none}
+#supperPage .detail-actions{margin:0 0 7px;gap:2px}
+#supperPage a.soundtrack{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:8px 17px;border-radius:28px;background:var(--ink);color:var(--bg);font:700 14px DM,sans-serif;text-decoration:none}
+#supperPage a.soundtrack:hover{background:var(--hot)}
+#supperPage a.soundtrack:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.supper-page-menu{grid-area:menu;min-width:0}
+.supper-page-menu>h2{font-size:clamp(30px,3.5vw,43px);margin:0 0 3px}
+.supper-page-menu>h2 em{color:var(--coral)}
+.recipe-hint{font-size:14px;color:var(--mute);margin:0 0 18px}
+#supperPage .menu-group h3{font:700 12px DM,sans-serif;letter-spacing:1.15px;text-transform:uppercase;margin:0 0 9px;color:var(--mute)}
+#supperPage .menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#supperPage .menu-item{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;text-align:left;gap:8px;min-width:0;min-height:102px;font:400 14px/1.4 DM,sans-serif;transition:background .15s}
+#supperPage .menu-item:hover{background:#f5e8c9;color:var(--ink)}
+#supperPage .menu-item:focus-visible{outline:2px solid var(--hot);outline-offset:-3px}
+.menu-item-copy{display:block;min-width:0}
+.menu-item-action{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--hot);font-weight:700;margin-top:3px}
+.recipe-arrow{font:400 25px/1 DM,sans-serif}
+#supperPage .menu-description{white-space:pre-line;overflow-wrap:anywhere}
+.supper-page-plan{grid-area:plan;min-width:0;margin-top:3px}
+#supperPage .menu-choice-section{margin:0 0 16px}
+#supperPage .menu-choice-section h3{font-size:26px;margin:0 0 10px}
+#supperPage .menu-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;margin:0;padding:0}
+#supperPage .menu-toggle .menu-choice{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;gap:7px;padding:15px;border:1px solid var(--line);border-radius:14px;background:#fffaf0;color:var(--ink);min-width:0}
+#supperPage .menu-choice[aria-pressed=true]{border-color:var(--ink);background:#e3e7cd;box-shadow:inset 0 0 0 1px var(--ink)}
+#supperPage .menu-choice:hover{border-color:var(--ink)}
+#supperPage .menu-choice-note{font-size:13px;color:var(--mute);margin:9px 0 0}
+#supperPage .supper-planning{margin:0}
+#supperPage .supper-planning h3{font-size:25px;margin:0 0 14px}
+#supperPage .party-options .party,#supperPage .party-options .baby-grand{margin:0;min-width:0}
+#supperPage .party-options .party{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;padding:6px 10px 6px 12px;border:1px solid var(--line);border-radius:16px;color:var(--ink);font:700 17px var(--ser);background:#fffaef}
+#supperPage .party-options .baby-grand:only-child,#supperPage .party-options .party:only-child{grid-column:1/-1}
+#supperPage .party-options #babySwitch{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;padding:9px 12px;text-align:left;color:var(--mute);font:400 14px DM,sans-serif;background:none}
+#supperPage .baby-recipe{display:flex;min-height:44px;margin-top:5px;color:var(--hot);font-size:13px}
+#supperPage .planning-summary{font-size:13px;font-weight:700;color:var(--mute);margin:0}
+#supperPage .change-menu{min-height:36px;font-size:13px;text-decoration:underline;color:var(--hot)}
+#supperPage .cooknav{margin:0;gap:6px}
+#supperPage .cooknav button{min-height:46px;padding:8px 4px}
+.supper-page-notes{grid-area:notes;grid-row:3;min-width:0;border-top:1px solid var(--line);padding-top:17px}
+.supper-page-notes h2{font-size:27px;margin:0 0 9px}
+.supper-page-notes .notes{font-size:15px;line-height:1.6;white-space:pre-line}
+.supper-page-notes details{margin-top:15px}
+.supper-page-notes summary{color:var(--ink);font-weight:700;cursor:pointer}
+.supper-page-notes .under{display:flex;margin-top:13px;min-height:44px}
+.supper-page-notes small{display:block;font-size:11px;color:var(--mute);margin-top:10px}
+#kitchen.single-recipe .recipe-supper-name{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--hot)}
+#kitchen.single-recipe .row h2{font-size:clamp(24px,4vw,32px);line-height:1.1;margin:4px 0}
+#kitchen.single-recipe .recipe-book ol li{padding-left:0}
+#kitchen.single-recipe .recipe-book ol label{border:0;padding:4px 0 8px}
+@media(max-width:1100px){.supper-page-grid{gap:20px 28px}}
+@media(max-width:760px){
+ #supperPage{padding:12px 0 26px}
+ .supper-page-toolbar{margin-bottom:12px}
+ .supper-page-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);grid-template-areas:"art heading" "menu menu" "plan plan" "notes notes";gap:17px 14px}
+ .supper-page-grid>.supper-heading{align-self:center}
+ #supperTitle{font-size:clamp(29px,7.25vw,45px);line-height:1.02;margin:5px 0 4px}
+ .supper-page-grid .supper-heading .world{font-size:10px;letter-spacing:1px}
+ #supperPage .detail-actions{margin:0 0 3px}
+ #supperPage a.soundtrack{padding:6px 10px;gap:6px;font-size:11px}
+ #supperPage .soundtrack span{width:19px;height:19px;font-size:10px}
+ .supper-page-art .pips{margin:0;gap:0}
+ .supper-page-art .pips button{flex:1;min-width:0;width:0;min-height:36px}
+ .supper-page-art .pips button[aria-pressed=true]:before{width:14px}
+ .supper-page-art .art-label{font-size:9px;letter-spacing:.75px}
+ .supper-page-notes{grid-row:auto}
+ #supperPage .menu-dish{font-size:19px}
+ #supperPage .menu-drinks .menu-dish{font-size:17px}
+ #supperPage .menu-item{padding:11px 12px;min-height:92px}
+ #supperPage .menu-toggle .menu-choice{padding:12px 10px;gap:5px}
+ #supperPage .party-options{grid-template-columns:1fr}
+ #kitchen.single-recipe[open]{width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+}
+@media(max-width:420px){
+ #supperPage .menu-plates .menu-grid{grid-template-columns:1fr}
+ #supperPage .menu-plates .menu-item{min-height:76px}
+ #supperPage .menu-description{font-size:12px}
+}
