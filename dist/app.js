@@ -497,7 +497,7 @@ function partyNote(r,k,page,weeknight){
  const tips=[
  weeknight?'Season to taste and keep per-piece instructions as written.':'Quantities scaled from 4. Keep per-drink pours and per-piece instructions as written. Season to taste.',
  'Check what you have before shopping. Round up whole packs and produce as needed.',
- 'Set '+n+' places. For pan-sized steps, plan '+groups.length+' batches ('+groups.join(' + ')+ ' portions). Allow extra time for each round or use additional pans. Keep the original temperatures and check each batch separately.'
+ n===2?'Set 2 places. Cook in a single batch where practical. Keep the original temperatures and check doneness early.':'Set '+n+' places. For pan-sized steps, plan '+groups.length+' batches ('+groups.join(' + ')+ ' portions). Allow extra time for each round or use additional pans. Keep the original temperatures and check each batch separately.'
  ]
  return '<div class="portion-tip"><b>'+Portions.format(n/4)+'× the four-person menu</b> '+tips[k]+'</div>'
 }
