@@ -1,6 +1,6 @@
 // Quantities are always derived from an original page, never from the last display.
 const Portions=(()=>{
- const counts=[4,6,8,10,12,14,16]
+ const counts=[2,4,6,8,10,12,14,16]
  const glyphs={'⅛':1/8,'¼':1/4,'⅜':3/8,'½':1/2,'⅝':5/8,'¾':3/4,'⅞':7/8,'⅓':1/3,'⅔':2/3,'⅙':1/6,'⅚':5/6,'⅕':.2,'⅖':.4,'⅗':.6,'⅘':.8}
  const unit='['+Object.keys(glyphs).join('')+']'
  const amount=String.raw`(?:\d+\s+\d+\/\d+|\d+\/\d+|\d+\s*${unit}|${unit}|\d*\.\d+|\d+)`
@@ -53,7 +53,10 @@ const Portions=(()=>{
    const mul=x=>{const value=number(x)*factor;return Number.isFinite(value)?format(round?Math.ceil(value):value):x}
    return mul(lo)+(hi?sep+mul(hi):'')
   })
-  return text.replace(/^(\d+(?:[¼½¾⅓⅔⅛⅜⅝⅞])?|[¼½¾⅓⅔⅛⅜⅝⅞]) (cup|pint|quart|gallon|ounce|tablespoon|teaspoon|stick|slice|can|jar|bag|bottle|package|carton|lemon|lime|egg|avocado|orange|onion|shallot|clove|head|bunch|box)\b(?! juice| zest| peel| wedge| wheel| slice| white| yolk| powder| extract| syrup| liqueur| butter| of each)/i,
+  // Halving a recipe can turn plural quantities into a single unit.
+  const singular=n===2?text.replace(/^(\s*(?:[•·–—*-]\s*)?1\s+(?:(?:small|medium|large|fresh|ripe|whole|dry|big)\s+)?)(lbs|cups|pints|quarts|gallons|ounces|pounds|tablespoons|teaspoons|cloves|sprigs|slices|sticks|heads|lemons|limes|onions|eggs|avocados|oranges|shallots|cans|bags|jars|bottles|packages|cartons|bunches|boxes|potatoes|tomatoes)\b/i,
+   (_,prefix,word)=>prefix+word.slice(0,/^(?:bunches|boxes|potatoes|tomatoes)$/i.test(word)?-2:-1)):text
+  return singular.replace(/^(\d+(?:[¼½¾⅓⅔⅛⅜⅝⅞])?|[¼½¾⅓⅔⅛⅜⅝⅞]) (cup|pint|quart|gallon|ounce|tablespoon|teaspoon|stick|slice|can|jar|bag|bottle|package|carton|lemon|lime|egg|avocado|orange|onion|shallot|clove|head|bunch|box)\b(?! juice| zest| peel| wedge| wheel| slice| white| yolk| powder| extract| syrup| liqueur| butter| of each)/i,
    (all,num,word)=>number(num)>1?num+' '+word+(/^(box|bunch)$/i.test(word)?'es':'s'):all).replace(/\bfour\b(?=\s+(?:[^.;:!?]{0,44}\b)?(?:portions|plates|glasses|mugs|guests|adults|ramekins|bowls|people|servings|cocktails|steaks|fillets|filets|patties|coupes|drinks|tumblers|cutlets|nests|schnitzels|egg whites|eggs|discs|wedges|floats|skewers|sandwiches|burgers|sliders|pieces of toast|out together|sundaes|rolls|chops|breasts|individual ones)\b)(?!\s+(?:hours|minutes|days|courses|recipes|food recipes|sides|times|dishes)\b)/gi,String(n)).replace(/\b(for|serves|feeds|serving|among|between) four(?=[,.:;]|$)/gi,'$1 '+n)
  }
  function page(options,n,k){
