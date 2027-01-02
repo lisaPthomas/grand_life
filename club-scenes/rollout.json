@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "sourceCommit": "f42f524fa0973231e988e50f8f3024ee7855025d",
-  "source": "dist/data.json + guides.json + guides-holiday.json (normalized whitespace/case)",
+  "source": "Verified main dist/data.json and dist/art.json; menu details per catalog; period notes from Destinations and explicit user direction",
   "total": 223,
-  "rendered": 8,
-  "pending": 215,
-  "artDirection": "Food-first 2027 matte analog editorial: foreground food 55–65%, slightly pulled-back close crop, realistic shared untouched portions, period-specific but restrained props and serving locations, subtle film fade with slightly lifted blacks and natural color, visible world-brand border/title, no visible faces, no clutter, use a suitably licensed real food photo as visual foundation and match the actual supper ingredients; do not replace a scene without recipe and visual QA. Vary environments and props; do not default to dinner table. Track source and credit.",
+  "rendered": 15,
+  "pending": 208,
+  "artDirection": "Approved Rolando Heights / Mirror Service direction, January 1 2027: food-first composition (approximately 70% foreground shared, realistically cooked food and drink, 30% soft-focus scene); muted matte vintage Polaroid instant-film treatment, no oil-paint/cartoon texture or artificial gloss; accurate world year/era, distinctive and playful period props, varied points of service and environments, natural simple candid gestures, no prominent faces, no anatomy errors. Use actual food and location photo references whenever possible with source credits. Supper titles are catalog labels only: design from menu and world, then overlay matching Spotify artwork world wordmark and supper-title typography in discreet corner. No borders, stickers, or sleeve backgrounds. Preserve existing art for pending suppers. Each independently rendered asset must be reviewed and mapped to catalog ID before staging.",
   "records": [
     {
       "assetId": 0,
@@ -25,7 +25,36 @@
         "blackened pewter tankard",
         "embroidered black napkin"
       ],
-      "status": "pending"
+      "status": "rendered-for-preview",
+      "albumCoverId": "1-2",
+      "albumCoverPath": "dist/art/1-2.webp",
+      "referencePhoto": {
+        "creator": "Brücke-Osteuropa",
+        "source": "https://commons.wikimedia.org/wiki/File:Figlm%C3%BCller-Schnitzel_in_Wien.jpg",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Brücke-Osteuropa",
+          "source": "https://commons.wikimedia.org/wiki/File:Figlm%C3%BCller-Schnitzel_in_Wien.jpg",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "creator": "Sinitta Leunen",
+          "source": "https://www.pexels.com/photo/musical-equipment-on-backstage-15021654/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "gothic Central European heavy-metal tavern, late-1980s styling (era inferred)",
+      "renderedSetting": "backstage road case",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "001d12d38589fd60bfc425c3162339a587b411e4c19c66f223487f688a52437e",
+      "sourceImage": "exec-907a7a4d-02f0-4e6d-91ca-59864a2fa371.png"
     },
     {
       "assetId": 1,
@@ -45,7 +74,9 @@
         "iron candlestick",
         "worn leather jacket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "1-0",
+      "albumCoverPath": "dist/art/1-0.webp"
     },
     {
       "assetId": 2,
@@ -65,7 +96,9 @@
         "painted tin flower pot",
         "floral scarf"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "2-5",
+      "albumCoverPath": "dist/art/2-5.webp"
     },
     {
       "assetId": 3,
@@ -85,7 +118,9 @@
         "pastel pressed glass",
         "vintage sun hat"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-0",
+      "albumCoverPath": "dist/art/drive-0.webp"
     },
     {
       "assetId": 4,
@@ -105,7 +140,9 @@
         "floral scarf",
         "painted tin flower pot"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "2-7",
+      "albumCoverPath": "dist/art/2-7.webp"
     },
     {
       "assetId": 5,
@@ -125,7 +162,9 @@
         "atomic star china",
         "shell butter mold"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "3-5",
+      "albumCoverPath": "dist/art/3-5.webp"
     },
     {
       "assetId": 6,
@@ -145,7 +184,9 @@
         "gold-rimmed martini glasses",
         "cat-eye sunglasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "3-9",
+      "albumCoverPath": "dist/art/3-9.webp"
     },
     {
       "assetId": 7,
@@ -165,7 +206,30 @@
         "shell butter mold",
         "mid-century matchbook"
       ],
-      "status": "pending"
+      "status": "rendered-for-preview",
+      "albumCoverId": "3-4",
+      "albumCoverPath": "dist/art/3-4.webp",
+      "referencePhoto": {
+        "creator": "Emre Vonal",
+        "source": "https://www.pexels.com/photo/sliced-steak-on-a-wooden-chopping-board-7712535/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Emre Vonal",
+          "source": "https://www.pexels.com/photo/sliced-steak-on-a-wooden-chopping-board-7712535/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "late-1960s Palm Springs supper club",
+      "renderedSetting": "piano lounge carving trolley",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "f062432f5ed9efe49cbd50b486543df95b2acf95e3cb7be3cc50b1fa145c84d8",
+      "sourceImage": "exec-2a218a88-f624-4d76-a214-10603e2cc900.png"
     },
     {
       "assetId": 8,
@@ -185,7 +249,9 @@
         "cat-eye sunglasses",
         "atomic star china"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "3-0",
+      "albumCoverPath": "dist/art/3-0.webp"
     },
     {
       "assetId": 9,
@@ -205,7 +271,9 @@
         "vintage meat slicer in soft focus",
         "striped paper"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "4-18",
+      "albumCoverPath": "dist/art/4-18.webp"
     },
     {
       "assetId": 10,
@@ -225,7 +293,9 @@
         "amaro glasses",
         "record sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "4-35",
+      "albumCoverPath": "dist/art/4-35.webp"
     },
     {
       "assetId": 11,
@@ -245,7 +315,9 @@
         "striped paper",
         "vintage meat slicer in soft focus"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "4-33",
+      "albumCoverPath": "dist/art/4-33.webp"
     },
     {
       "assetId": 12,
@@ -265,7 +337,9 @@
         "record sleeve",
         "amaro glasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "4-0",
+      "albumCoverPath": "dist/art/4-0.webp"
     },
     {
       "assetId": 13,
@@ -285,7 +359,9 @@
         "colorful enamel tray",
         "amber sunglasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "5-0",
+      "albumCoverPath": "dist/art/5-0.webp"
     },
     {
       "assetId": 14,
@@ -305,7 +381,9 @@
         "striped woven towel",
         "old turquoise cooler"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-1",
+      "albumCoverPath": "dist/art/drive-1.webp"
     },
     {
       "assetId": 15,
@@ -325,7 +403,9 @@
         "amber sunglasses",
         "shell-shaped dish"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-2",
+      "albumCoverPath": "dist/art/drive-2.webp"
     },
     {
       "assetId": 16,
@@ -346,14 +426,36 @@
         "colorful enamel tray"
       ],
       "status": "rendered-for-preview",
+      "sceneDirection": "Refine the approved beach cooler composition only for exact menu: retain cooler and enamel tray, sunglasses, stripes and beach. Replace guacamole mounds and microgreens on all tacos with garlic butter shrimp with melted Monterey Jack, thin cabbage slaw, visible serrano, red onion and chopped cilantro on flour tortillas. Watermelon salad add roasted peanuts and mint. Small tuna tostada only if room. The orange cocktail is mezcal/pineapple/Aperol/cinnamon/lemon.",
+      "albumCoverId": "5-6",
+      "albumCoverPath": "dist/art/5-6.webp",
       "referencePhoto": {
         "creator": "Don Marcus Café",
         "source": "https://www.pexels.com/photo/shrimp-tacos-on-a-tray-25539512/",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/"
       },
-      "sceneDirection": "Refine the approved beach cooler composition only for exact menu: retain cooler and enamel tray, sunglasses, stripes and beach. Replace guacamole mounds and microgreens on all tacos with garlic butter shrimp with melted Monterey Jack, thin cabbage slaw, visible serrano, red onion and chopped cilantro on flour tortillas. Watermelon salad add roasted peanuts and mint. Small tuna tostada only if room. The orange cocktail is mezcal/pineapple/Aperol/cinnamon/lemon.",
-      "qa": "Visual check: branded title, main, side, cocktail and world details match catalog at representative level; AI-assisted reformulation, not photography of exact recipe."
+      "referencePhotos": [
+        {
+          "creator": "Don Marcus Café",
+          "source": "https://www.pexels.com/photo/shrimp-tacos-on-a-tray-25539512/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Joe Chiaro",
+          "source": "https://www.pexels.com/photo/sun-loungers-on-the-shore-13862532/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1970s Baja seafood stand",
+      "renderedSetting": "pickup tailgate beside palapa",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "db89fb8e8b4a23f0677999eca50a3f745f13a862671fda4e013996e6b7914098",
+      "sourceImage": "exec-006320dc-3192-4c7a-8918-a8198dad3888.png"
     },
     {
       "assetId": 17,
@@ -373,7 +475,9 @@
         "shell-shaped dish",
         "striped woven towel"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "5-8",
+      "albumCoverPath": "dist/art/5-8.webp"
     },
     {
       "assetId": 18,
@@ -393,7 +497,9 @@
         "colorful enamel tray",
         "amber sunglasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "5-39",
+      "albumCoverPath": "dist/art/5-39.webp"
     },
     {
       "assetId": 19,
@@ -413,7 +519,9 @@
         "pink melamine",
         "striped swim towel"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "6-8",
+      "albumCoverPath": "dist/art/6-8.webp"
     },
     {
       "assetId": 20,
@@ -433,7 +541,9 @@
         "bamboo cocktail pick",
         "tropical plastic drink stirrer"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "6-6",
+      "albumCoverPath": "dist/art/6-6.webp"
     },
     {
       "assetId": 21,
@@ -453,7 +563,9 @@
         "feather boa edge",
         "lipstick tube"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "7-8",
+      "albumCoverPath": "dist/art/7-8.webp"
     },
     {
       "assetId": 22,
@@ -473,7 +585,9 @@
         "champagne coupe",
         "fringed evening purse"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-3",
+      "albumCoverPath": "dist/art/drive-3.webp"
     },
     {
       "assetId": 23,
@@ -493,7 +607,9 @@
         "lipstick tube",
         "silver show tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "7-0",
+      "albumCoverPath": "dist/art/7-0.webp"
     },
     {
       "assetId": 24,
@@ -513,7 +629,9 @@
         "butcher paper",
         "worn cooler"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "9-1",
+      "albumCoverPath": "dist/art/9-1.webp"
     },
     {
       "assetId": 25,
@@ -533,7 +651,9 @@
         "vintage metal tray",
         "bandana"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "9-3",
+      "albumCoverPath": "dist/art/9-3.webp"
     },
     {
       "assetId": 26,
@@ -553,7 +673,9 @@
         "speckled ceramic",
         "zine"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-4",
+      "albumCoverPath": "dist/art/drive-4.webp"
     },
     {
       "assetId": 27,
@@ -573,7 +695,9 @@
         "coffee cup",
         "canvas tote"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "10-34",
+      "albumCoverPath": "dist/art/10-34.webp"
     },
     {
       "assetId": 28,
@@ -593,7 +717,9 @@
         "zine",
         "sun-faded café napkin"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "10-29",
+      "albumCoverPath": "dist/art/10-29.webp"
     },
     {
       "assetId": 29,
@@ -613,7 +739,9 @@
         "canvas tote",
         "small record sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "10-26",
+      "albumCoverPath": "dist/art/10-26.webp"
     },
     {
       "assetId": 30,
@@ -633,7 +761,9 @@
         "sun-faded café napkin",
         "speckled ceramic"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-5",
+      "albumCoverPath": "dist/art/drive-5.webp"
     },
     {
       "assetId": 31,
@@ -653,7 +783,9 @@
         "small record sleeve",
         "coffee cup"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "10-0",
+      "albumCoverPath": "dist/art/10-0.webp"
     },
     {
       "assetId": 32,
@@ -673,7 +805,9 @@
         "speckled ceramic",
         "zine"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "10-18",
+      "albumCoverPath": "dist/art/10-18.webp"
     },
     {
       "assetId": 33,
@@ -693,7 +827,9 @@
         "coffee cup",
         "canvas tote"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-6",
+      "albumCoverPath": "dist/art/drive-6.webp"
     },
     {
       "assetId": 34,
@@ -713,7 +849,9 @@
         "zine",
         "sun-faded café napkin"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "10-11",
+      "albumCoverPath": "dist/art/10-11.webp"
     },
     {
       "assetId": 35,
@@ -733,7 +871,9 @@
         "melamine plates",
         "colorful condiment caddy"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-7",
+      "albumCoverPath": "dist/art/drive-7.webp"
     },
     {
       "assetId": 36,
@@ -753,7 +893,9 @@
         "metal chopstick cups",
         "old cassette player"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "11-31",
+      "albumCoverPath": "dist/art/11-31.webp"
     },
     {
       "assetId": 37,
@@ -773,7 +915,9 @@
         "colorful condiment caddy",
         "woven food basket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "11-27",
+      "albumCoverPath": "dist/art/11-27.webp"
     },
     {
       "assetId": 38,
@@ -793,7 +937,9 @@
         "old cassette player",
         "bright plastic tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "11-20",
+      "albumCoverPath": "dist/art/11-20.webp"
     },
     {
       "assetId": 39,
@@ -813,7 +959,9 @@
         "woven food basket",
         "melamine plates"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "11-8",
+      "albumCoverPath": "dist/art/11-8.webp"
     },
     {
       "assetId": 40,
@@ -833,7 +981,9 @@
         "bright plastic tray",
         "metal chopstick cups"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "11-5",
+      "albumCoverPath": "dist/art/11-5.webp"
     },
     {
       "assetId": 41,
@@ -853,7 +1003,9 @@
         "melamine plates",
         "colorful condiment caddy"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "11-0",
+      "albumCoverPath": "dist/art/11-0.webp"
     },
     {
       "assetId": 42,
@@ -873,7 +1025,9 @@
         "blue glazed ceramics",
         "olive-wood board"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "12-20",
+      "albumCoverPath": "dist/art/12-20.webp"
     },
     {
       "assetId": 43,
@@ -893,7 +1047,9 @@
         "striped beach linen",
         "old radio"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-8",
+      "albumCoverPath": "dist/art/drive-8.webp"
     },
     {
       "assetId": 44,
@@ -913,7 +1069,9 @@
         "olive-wood board",
         "blue glazed ceramics"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "12-0",
+      "albumCoverPath": "dist/art/12-0.webp"
     },
     {
       "assetId": 45,
@@ -933,7 +1091,9 @@
         "etched brass tray",
         "mint tea glass"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "15-4",
+      "albumCoverPath": "dist/art/15-4.webp"
     },
     {
       "assetId": 46,
@@ -953,7 +1113,9 @@
         "terracotta tagine",
         "woven textile"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-9",
+      "albumCoverPath": "dist/art/drive-9.webp"
     },
     {
       "assetId": 47,
@@ -973,7 +1135,9 @@
         "mint tea glass",
         "etched brass tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "15-0",
+      "albumCoverPath": "dist/art/15-0.webp"
     },
     {
       "assetId": 48,
@@ -993,7 +1157,30 @@
         "neon plastic basket",
         "arcade tokens"
       ],
-      "status": "pending"
+      "status": "rendered-for-preview",
+      "albumCoverId": "17-11",
+      "albumCoverPath": "dist/art/17-11.webp",
+      "referencePhoto": {
+        "creator": "César O’neill",
+        "source": "https://www.pexels.com/photo/delicious-gourmet-hot-dog-with-crispy-fries-36863566/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "César O’neill",
+          "source": "https://www.pexels.com/photo/delicious-gourmet-hot-dog-with-crispy-fries-36863566/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "blacklight roller rink, 1990s-inspired (era inferred)",
+      "renderedSetting": "arcade snack counter",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "81baa172a59dd05742a5f79b2991e8bbd467db5c202b6775503cec8923af77c5",
+      "sourceImage": "exec-52eaad8f-0f74-48e4-a087-c2680bf1fe57.png"
     },
     {
       "assetId": 49,
@@ -1013,7 +1200,9 @@
         "roller skate cropped at edge",
         "striped soda cup"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-10",
+      "albumCoverPath": "dist/art/drive-10.webp"
     },
     {
       "assetId": 50,
@@ -1033,7 +1222,9 @@
         "arcade tokens",
         "sweatband"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "17-7",
+      "albumCoverPath": "dist/art/17-7.webp"
     },
     {
       "assetId": 51,
@@ -1053,7 +1244,9 @@
         "striped soda cup",
         "neon plastic basket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-11",
+      "albumCoverPath": "dist/art/drive-11.webp"
     },
     {
       "assetId": 52,
@@ -1073,7 +1266,9 @@
         "sweatband",
         "roller skate cropped at edge"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "17-0",
+      "albumCoverPath": "dist/art/17-0.webp"
     },
     {
       "assetId": 53,
@@ -1093,7 +1288,9 @@
         "steel bowls",
         "small soju glasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "18-17",
+      "albumCoverPath": "dist/art/18-17.webp"
     },
     {
       "assetId": 54,
@@ -1113,7 +1310,9 @@
         "portable tabletop burner",
         "scuffed cassette radio"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "18-0",
+      "albumCoverPath": "dist/art/18-0.webp"
     },
     {
       "assetId": 55,
@@ -1133,7 +1332,9 @@
         "small soju glasses",
         "denim sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "18-42",
+      "albumCoverPath": "dist/art/18-42.webp"
     },
     {
       "assetId": 56,
@@ -1153,7 +1354,9 @@
         "scuffed cassette radio",
         "red plastic stool"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "18-30",
+      "albumCoverPath": "dist/art/18-30.webp"
     },
     {
       "assetId": 57,
@@ -1173,7 +1376,9 @@
         "denim sleeve",
         "colorful tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "18-23",
+      "albumCoverPath": "dist/art/18-23.webp"
     },
     {
       "assetId": 58,
@@ -1193,7 +1398,9 @@
         "red plastic stool",
         "steel bowls"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "18-19",
+      "albumCoverPath": "dist/art/18-19.webp"
     },
     {
       "assetId": 59,
@@ -1214,14 +1421,36 @@
         "portable tabletop burner"
       ],
       "status": "rendered-for-preview",
+      "sceneDirection": "Refine approved Seoul street stall composition only for menu accuracy: the pot is budae jjigae with kimchi, spam, sliced sausage, squares of tofu, ramen and a small patch of melting cheese. Keep pork belly scallion skewers, replace the generic salad and pickled radish with a small bowl of shrimp in kimchi butter and soft steamed egg with scallions, drink amber whisky/plum/amaro. Preserve radio, burner, stool, orange tent and weathered steel counter.",
+      "albumCoverId": "18-4",
+      "albumCoverPath": "dist/art/18-4.webp",
       "referencePhoto": {
         "creator": "Suohros",
         "source": "https://commons.wikimedia.org/wiki/File:Budae_Jjigae.jpg",
         "license": "CC0",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sceneDirection": "Refine approved Seoul street stall composition only for menu accuracy: the pot is budae jjigae with kimchi, spam, sliced sausage, squares of tofu, ramen and a small patch of melting cheese. Keep pork belly scallion skewers, replace the generic salad and pickled radish with a small bowl of shrimp in kimchi butter and soft steamed egg with scallions, drink amber whisky/plum/amaro. Preserve radio, burner, stool, orange tent and weathered steel counter.",
-      "qa": "Visual check: branded title, main, side, cocktail and world details match catalog at representative level; AI-assisted reformulation, not photography of exact recipe."
+      "referencePhotos": [
+        {
+          "creator": "Suohros",
+          "source": "https://commons.wikimedia.org/wiki/File:Budae_Jjigae.jpg",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "creator": "Elina Volkova",
+          "source": "https://www.pexels.com/photo/photo-of-street-food-stalls-at-a-market-in-seoul-24498492/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "Seoul hangout, early-2000s styling (era inferred)",
+      "renderedSetting": "market cart with portable burner",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "c33ff2972175a061314903e4f792ed2d82949b283762b7bb77f170c173df4886",
+      "sourceImage": "exec-ca316a1c-bb51-4fbc-a59b-e105fb1a7413.png"
     },
     {
       "assetId": 60,
@@ -1241,7 +1470,9 @@
         "steel bowls",
         "small soju glasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-12",
+      "albumCoverPath": "dist/art/drive-12.webp"
     },
     {
       "assetId": 61,
@@ -1261,7 +1492,9 @@
         "portable tabletop burner",
         "scuffed cassette radio"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-13",
+      "albumCoverPath": "dist/art/drive-13.webp"
     },
     {
       "assetId": 62,
@@ -1282,14 +1515,30 @@
         "checked placemat"
       ],
       "status": "rendered-for-preview",
+      "sceneDirection": "Old-school Italian American red sauce joint; food on a small red vinyl counter booth or bartender's service pass, red-and-white patterned paper placemat, small old-fashioned red sauce tin, unfussy metal-rimmed crockery, no face. Family style large breaded chicken parmigiana with melted mozzarella, marinara and spaghetti (not penne); escarole with white beans and grated Parmesan; shrimp DeJonghe butter breadcrumbs if room, reddish Blood & Sand cocktail in coupe. Rustic actual breading and imperfect melted cheese, not studio perfect.",
+      "albumCoverId": "19-13",
+      "albumCoverPath": "dist/art/19-13.webp",
       "referencePhoto": {
         "creator": "Tristan Kenney",
         "source": "https://commons.wikimedia.org/wiki/File:Chicken_parmigiana.jpg",
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
       },
-      "sceneDirection": "Old-school Italian American red sauce joint; food on a small red vinyl counter booth or bartender's service pass, red-and-white patterned paper placemat, small old-fashioned red sauce tin, unfussy metal-rimmed crockery, no face. Family style large breaded chicken parmigiana with melted mozzarella, marinara and spaghetti (not penne); escarole with white beans and grated Parmesan; shrimp DeJonghe butter breadcrumbs if room, reddish Blood & Sand cocktail in coupe. Rustic actual breading and imperfect melted cheese, not studio perfect.",
-      "qa": "Visual check: branded title, main, side, cocktail and world details match catalog at representative level; AI-assisted reformulation, not photography of exact recipe."
+      "referencePhotos": [
+        {
+          "creator": "Tristan Kenney",
+          "source": "https://commons.wikimedia.org/wiki/File:Chicken_parmigiana.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        }
+      ],
+      "sceneEra": "Italian-American red sauce restaurant, 1960s/70s-inspired (era inferred)",
+      "renderedSetting": "red vinyl booth service trolley",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "5e6ddb2cd58e85df3550bd1b2b1f3653cd0b335901b6c68a75c7a899b5028818",
+      "sourceImage": "exec-9addcf09-b73e-41e8-8183-eb67dc8ffd39.png"
     },
     {
       "assetId": 63,
@@ -1309,7 +1558,9 @@
         "vintage tomato tin",
         "old napkin dispenser"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "19-3",
+      "albumCoverPath": "dist/art/19-3.webp"
     },
     {
       "assetId": 64,
@@ -1329,7 +1580,9 @@
         "handpainted ceramics",
         "old sunglasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "20-18",
+      "albumCoverPath": "dist/art/20-18.webp"
     },
     {
       "assetId": 65,
@@ -1349,7 +1602,9 @@
         "woven hammock edge",
         "mezcal copita"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-14",
+      "albumCoverPath": "dist/art/drive-14.webp"
     },
     {
       "assetId": 66,
@@ -1369,7 +1624,9 @@
         "old sunglasses",
         "woven palm tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "20-20",
+      "albumCoverPath": "dist/art/20-20.webp"
     },
     {
       "assetId": 67,
@@ -1389,7 +1646,9 @@
         "mezcal copita",
         "tropical patterned cloth"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-15",
+      "albumCoverPath": "dist/art/drive-15.webp"
     },
     {
       "assetId": 68,
@@ -1409,7 +1668,9 @@
         "woven palm tray",
         "handpainted ceramics"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "20-17",
+      "albumCoverPath": "dist/art/20-17.webp"
     },
     {
       "assetId": 69,
@@ -1429,7 +1690,9 @@
         "tropical patterned cloth",
         "woven hammock edge"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-16",
+      "albumCoverPath": "dist/art/drive-16.webp"
     },
     {
       "assetId": 70,
@@ -1449,7 +1712,9 @@
         "handpainted ceramics",
         "old sunglasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "20-4",
+      "albumCoverPath": "dist/art/20-4.webp"
     },
     {
       "assetId": 71,
@@ -1469,7 +1734,9 @@
         "woven hammock edge",
         "mezcal copita"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "20-1",
+      "albumCoverPath": "dist/art/20-1.webp"
     },
     {
       "assetId": 72,
@@ -1489,7 +1756,9 @@
         "tiki mug",
         "vintage floral napkin"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "21-30",
+      "albumCoverPath": "dist/art/21-30.webp"
     },
     {
       "assetId": 73,
@@ -1509,7 +1778,9 @@
         "rattan tray",
         "paper umbrella"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "21-27",
+      "albumCoverPath": "dist/art/21-27.webp"
     },
     {
       "assetId": 74,
@@ -1529,7 +1800,9 @@
         "vintage floral napkin",
         "carved wood bowl"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "21-19",
+      "albumCoverPath": "dist/art/21-19.webp"
     },
     {
       "assetId": 75,
@@ -1549,7 +1822,9 @@
         "paper umbrella",
         "bamboo skewer"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "21-22",
+      "albumCoverPath": "dist/art/21-22.webp"
     },
     {
       "assetId": 76,
@@ -1569,7 +1844,9 @@
         "carved wood bowl",
         "old postcard"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "21-17",
+      "albumCoverPath": "dist/art/21-17.webp"
     },
     {
       "assetId": 77,
@@ -1589,7 +1866,9 @@
         "bamboo skewer",
         "tiki mug"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "21-15",
+      "albumCoverPath": "dist/art/21-15.webp"
     },
     {
       "assetId": 78,
@@ -1609,7 +1888,9 @@
         "old postcard",
         "rattan tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "21-8",
+      "albumCoverPath": "dist/art/21-8.webp"
     },
     {
       "assetId": 79,
@@ -1629,7 +1910,9 @@
         "tiki mug",
         "vintage floral napkin"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "21-0",
+      "albumCoverPath": "dist/art/21-0.webp"
     },
     {
       "assetId": 80,
@@ -1649,7 +1932,9 @@
         "battered bar coaster",
         "old skate sticker"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "23-12",
+      "albumCoverPath": "dist/art/23-12.webp"
     },
     {
       "assetId": 81,
@@ -1669,7 +1954,9 @@
         "checkerboard paper",
         "sunbleached cap"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "23-1",
+      "albumCoverPath": "dist/art/23-1.webp"
     },
     {
       "assetId": 82,
@@ -1689,7 +1976,9 @@
         "cassette mixtape",
         "old car key"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "24-22",
+      "albumCoverPath": "dist/art/24-22.webp"
     },
     {
       "assetId": 83,
@@ -1709,7 +1998,9 @@
         "chrome diner basket",
         "checkered paper"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "24-0",
+      "albumCoverPath": "dist/art/24-0.webp"
     },
     {
       "assetId": 84,
@@ -1729,7 +2020,9 @@
         "old car key",
         "cassette mixtape"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "24-2",
+      "albumCoverPath": "dist/art/24-2.webp"
     },
     {
       "assetId": 85,
@@ -1749,7 +2042,9 @@
         "scalloped silver tray",
         "sequined dress torso"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "25-4",
+      "albumCoverPath": "dist/art/25-4.webp"
     },
     {
       "assetId": 86,
@@ -1769,7 +2064,9 @@
         "frilled cocktail picks",
         "disco clutch"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "25-22",
+      "albumCoverPath": "dist/art/25-22.webp"
     },
     {
       "assetId": 87,
@@ -1790,14 +2087,42 @@
         "gold bangles"
       ],
       "status": "rendered-for-preview",
+      "sceneDirection": "Refine approved disco-party tray composition only for exact menu: cherry cola sticky glazed meatballs on scalloped silver pedestal party tray with colorful cocktail picks, NO green curly scallion pile or garnish; make meatballs legitimately rustic and uneven. Small side of golden broccoli cheddar bombs in glass dish, small cheddar cream cheese party ball bites with toasted pecan/Ritz crumbs and pretzel sticks only if room; pineapple rum Campari lime cocktail. Keep the woman cropped in disco dress, clutch, napkin, silver platter, no face.",
+      "albumCoverId": "25-19",
+      "albumCoverPath": "dist/art/25-19.webp",
       "referencePhoto": {
-        "creator": "Kunal Lakhotia",
-        "source": "https://www.pexels.com/photo/delicious-dark-glazed-meatballs-on-white-plate-37485651/",
+        "creator": "Robert Moutongoh",
+        "source": "https://www.pexels.com/photo/pile-of-air-fried-meatballs-8923095/",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/"
       },
-      "sceneDirection": "Refine approved disco-party tray composition only for exact menu: cherry cola sticky glazed meatballs on scalloped silver pedestal party tray with colorful cocktail picks, NO green curly scallion pile or garnish; make meatballs legitimately rustic and uneven. Small side of golden broccoli cheddar bombs in glass dish, small cheddar cream cheese party ball bites with toasted pecan/Ritz crumbs and pretzel sticks only if room; pineapple rum Campari lime cocktail. Keep the woman cropped in disco dress, clutch, napkin, silver platter, no face.",
-      "qa": "Visual check: branded title, main, side, cocktail and world details match catalog at representative level; AI-assisted reformulation, not photography of exact recipe."
+      "referencePhotos": [
+        {
+          "creator": "Robert Moutongoh",
+          "source": "https://www.pexels.com/photo/pile-of-air-fried-meatballs-8923095/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "LIANG QIU",
+          "source": "https://www.pexels.com/photo/disco-balls-inside-a-nightclub-13825633/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Kunal Lakhotia",
+          "source": "https://www.pexels.com/photo/delicious-dark-glazed-meatballs-on-white-plate-37485651/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "late-1970s mirrored disco",
+      "renderedSetting": "silver party platter delivered to sequined-dress guest",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "3a8735727d7c4d14ee3ae161388a01d54c3403af4247b04b0cd47b8254ad6c0a",
+      "sourceImage": "exec-466aa1bc-225c-4304-8ea4-83246fe016ed.png"
     },
     {
       "assetId": 88,
@@ -1817,7 +2142,9 @@
         "old Chinese porcelain",
         "boombox"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "27-14",
+      "albumCoverPath": "dist/art/27-14.webp"
     },
     {
       "assetId": 89,
@@ -1837,7 +2164,9 @@
         "red-and-white takeout boxes",
         "green glass tea pot"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "27-11",
+      "albumCoverPath": "dist/art/27-11.webp"
     },
     {
       "assetId": 90,
@@ -1857,7 +2186,9 @@
         "boombox",
         "vintage TV"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "27-7",
+      "albumCoverPath": "dist/art/27-7.webp"
     },
     {
       "assetId": 91,
@@ -1877,7 +2208,9 @@
         "green glass tea pot",
         "old Chinese porcelain"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "27-4",
+      "albumCoverPath": "dist/art/27-4.webp"
     },
     {
       "assetId": 92,
@@ -1897,7 +2230,9 @@
         "vintage TV",
         "red-and-white takeout boxes"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "27-0",
+      "albumCoverPath": "dist/art/27-0.webp"
     },
     {
       "assetId": 93,
@@ -1917,7 +2252,9 @@
         "corrugated pizza box",
         "studded wristband"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "28-8",
+      "albumCoverPath": "dist/art/28-8.webp"
     },
     {
       "assetId": 94,
@@ -1937,7 +2274,9 @@
         "band-flyer scrap with no legible text",
         "battered speaker"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-17",
+      "albumCoverPath": "dist/art/drive-17.webp"
     },
     {
       "assetId": 95,
@@ -1957,7 +2296,9 @@
         "studded wristband",
         "corrugated pizza box"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "28-4",
+      "albumCoverPath": "dist/art/28-4.webp"
     },
     {
       "assetId": 96,
@@ -1977,7 +2318,9 @@
         "battered speaker",
         "band-flyer scrap with no legible text"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "28-0",
+      "albumCoverPath": "dist/art/28-0.webp"
     },
     {
       "assetId": 97,
@@ -1997,7 +2340,9 @@
         "vintage Havana tile",
         "rattan tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "29-2",
+      "albumCoverPath": "dist/art/29-2.webp"
     },
     {
       "assetId": 98,
@@ -2017,7 +2362,9 @@
         "faded floral china",
         "old radio"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "29-8",
+      "albumCoverPath": "dist/art/29-8.webp"
     },
     {
       "assetId": 99,
@@ -2037,7 +2384,9 @@
         "speckled enamel mugs",
         "flannel sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "30-2",
+      "albumCoverPath": "dist/art/30-2.webp"
     },
     {
       "assetId": 100,
@@ -2057,7 +2406,9 @@
         "old thermos",
         "paper placemat"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "30-4",
+      "albumCoverPath": "dist/art/30-4.webp"
     },
     {
       "assetId": 101,
@@ -2077,7 +2428,9 @@
         "flannel sleeve",
         "speckled enamel mugs"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "30-0",
+      "albumCoverPath": "dist/art/30-0.webp"
     },
     {
       "assetId": 102,
@@ -2097,7 +2450,9 @@
         "cropped knit sleeve",
         "retro ski gloves"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "31-20",
+      "albumCoverPath": "dist/art/31-20.webp"
     },
     {
       "assetId": 103,
@@ -2117,7 +2472,36 @@
         "ski goggles",
         "fondue forks"
       ],
-      "status": "pending"
+      "status": "rendered-for-preview",
+      "albumCoverId": "31-5",
+      "albumCoverPath": "dist/art/31-5.webp",
+      "referencePhoto": {
+        "creator": "Brücke-Osteuropa",
+        "source": "https://commons.wikimedia.org/wiki/File:Swiss_cheese_fondue.JPG",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Brücke-Osteuropa",
+          "source": "https://commons.wikimedia.org/wiki/File:Swiss_cheese_fondue.JPG",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "creator": "Matteo Milan",
+          "source": "https://www.pexels.com/photo/brown-wooden-table-and-chairs-on-the-terrace-11919862/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "Alpine après-ski lodge, 1990s Eurodance styling (era inferred)",
+      "renderedSetting": "fondue on outdoor bench beside ski racks",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "2370ddaa84e3cb3222cb7ceaa200930eb105f1d2f9fbb83fcc0d876b25ff6ea3",
+      "sourceImage": "exec-695806a3-07b8-49d7-8bdb-c436ca8d6095.png"
     },
     {
       "assetId": 104,
@@ -2137,7 +2521,9 @@
         "retro ski gloves",
         "cropped knit sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "31-10",
+      "albumCoverPath": "dist/art/31-10.webp"
     },
     {
       "assetId": 105,
@@ -2157,7 +2543,9 @@
         "leather jacket",
         "ribbed glass"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-18",
+      "albumCoverPath": "dist/art/drive-18.webp"
     },
     {
       "assetId": 106,
@@ -2177,7 +2565,9 @@
         "burgundy matchbook",
         "striped linen"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "32-41",
+      "albumCoverPath": "dist/art/32-41.webp"
     },
     {
       "assetId": 107,
@@ -2197,7 +2587,9 @@
         "ribbed glass",
         "vintage French ceramics"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-19",
+      "albumCoverPath": "dist/art/drive-19.webp"
     },
     {
       "assetId": 108,
@@ -2217,7 +2609,9 @@
         "striped linen",
         "small wine cork"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "32-24",
+      "albumCoverPath": "dist/art/32-24.webp"
     },
     {
       "assetId": 109,
@@ -2237,7 +2631,9 @@
         "vintage French ceramics",
         "leather jacket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "32-14",
+      "albumCoverPath": "dist/art/32-14.webp"
     },
     {
       "assetId": 110,
@@ -2257,7 +2653,9 @@
         "small wine cork",
         "burgundy matchbook"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "32-7",
+      "albumCoverPath": "dist/art/32-7.webp"
     },
     {
       "assetId": 111,
@@ -2277,7 +2675,9 @@
         "leather jacket",
         "ribbed glass"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "32-11",
+      "albumCoverPath": "dist/art/32-11.webp"
     },
     {
       "assetId": 112,
@@ -2298,14 +2698,30 @@
         "striped linen"
       ],
       "status": "rendered-for-preview",
+      "sceneDirection": "French wine bistro at the Riviera, slightly rebellious 2010s natural wine bar. Steak frites with sliced flat iron or bavette, green peppercorn cognac sauce, crispy thin frites, watercress; small plate whipped brie with roasted cherries and bread; chicory/radicchio salad; pale pink French Martini. Food on a tiny outdoor zinc café drinks ledge, an old leather jacket casually on a chair, burgundy matchbook and vintage cutlery. Cropped sleeve, no face. Glam but casual, not full streetscape.",
+      "albumCoverId": "32-0",
+      "albumCoverPath": "dist/art/32-0.webp",
       "referencePhoto": {
         "creator": "Ypsilon from Finland",
         "source": "https://commons.wikimedia.org/wiki/File:Cafe_de_paris_Steak_and_fries.jpg",
         "license": "CC0",
         "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "sceneDirection": "French wine bistro at the Riviera, slightly rebellious 2010s natural wine bar. Steak frites with sliced flat iron or bavette, green peppercorn cognac sauce, crispy thin frites, watercress; small plate whipped brie with roasted cherries and bread; chicory/radicchio salad; pale pink French Martini. Food on a tiny outdoor zinc café drinks ledge, an old leather jacket casually on a chair, burgundy matchbook and vintage cutlery. Cropped sleeve, no face. Glam but casual, not full streetscape.",
-      "qa": "Visual check: branded title, main, side, cocktail and world details match catalog at representative level; AI-assisted reformulation, not photography of exact recipe."
+      "referencePhotos": [
+        {
+          "creator": "Ypsilon from Finland",
+          "source": "https://commons.wikimedia.org/wiki/File:Cafe_de_paris_Steak_and_fries.jpg",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "sceneEra": "French Riviera wine bar, late-1970s disco-inspired (era inferred)",
+      "renderedSetting": "wine trolley by terrace",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "773c5f9403158b4b905a8891368d834eb26a7a09b4c6f2b84fbb27a5dedbfbc4",
+      "sourceImage": "exec-45c35c4a-5bb9-43f8-8043-f5238944861b.png"
     },
     {
       "assetId": 113,
@@ -2325,7 +2741,9 @@
         "cachaça glasses",
         "linen sunhat"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "33-2",
+      "albumCoverPath": "dist/art/33-2.webp"
     },
     {
       "assetId": 114,
@@ -2345,7 +2763,9 @@
         "tropical ceramic",
         "Brazilian stoneware"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "33-0",
+      "albumCoverPath": "dist/art/33-0.webp"
     },
     {
       "assetId": 115,
@@ -2365,7 +2785,9 @@
         "linen sunhat",
         "cachaça glasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "33-4",
+      "albumCoverPath": "dist/art/33-4.webp"
     },
     {
       "assetId": 116,
@@ -2385,7 +2807,9 @@
         "Brazilian stoneware",
         "tropical ceramic"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "33-7",
+      "albumCoverPath": "dist/art/33-7.webp"
     },
     {
       "assetId": 117,
@@ -2405,7 +2829,9 @@
         "striped polo sleeve",
         "mint melamine"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "34-44",
+      "albumCoverPath": "dist/art/34-44.webp"
     },
     {
       "assetId": 118,
@@ -2425,7 +2851,36 @@
         "vintage tennis racket",
         "gimlet glass"
       ],
-      "status": "pending"
+      "status": "rendered-for-preview",
+      "albumCoverId": "drive-20",
+      "albumCoverPath": "dist/art/drive-20.webp",
+      "referencePhoto": {
+        "creator": "Alex Ravvas",
+        "source": "https://www.pexels.com/photo/delicious-club-sandwich-on-wooden-board-28681955/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Alex Ravvas",
+          "source": "https://www.pexels.com/photo/delicious-club-sandwich-on-wooden-board-28681955/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Leandro Rossi",
+          "source": "https://www.pexels.com/photo/close-up-shot-of-tennis-court-net-in-evening-light-32390766/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1978 suburban San Diego country club",
+      "renderedSetting": "courtside tennis lunch tray",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "1520681a8cb136ed7bfc99cae1aa11acf55a612b374a20fa7ebc78d43daa388a",
+      "sourceImage": "exec-3413703a-053b-4da1-b94a-ee8e0f249829.png"
     },
     {
       "assetId": 119,
@@ -2445,7 +2900,9 @@
         "mint melamine",
         "woven placemat"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-21",
+      "albumCoverPath": "dist/art/drive-21.webp"
     },
     {
       "assetId": 120,
@@ -2465,7 +2922,9 @@
         "gimlet glass",
         "wood scorecard"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-22",
+      "albumCoverPath": "dist/art/drive-22.webp"
     },
     {
       "assetId": 121,
@@ -2485,7 +2944,9 @@
         "woven placemat",
         "striped polo sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "34-7",
+      "albumCoverPath": "dist/art/34-7.webp"
     },
     {
       "assetId": 122,
@@ -2505,7 +2966,9 @@
         "wood scorecard",
         "vintage tennis racket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-23",
+      "albumCoverPath": "dist/art/drive-23.webp"
     },
     {
       "assetId": 123,
@@ -2525,7 +2988,9 @@
         "rubber raincoat sleeve",
         "weathered rope"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-24",
+      "albumCoverPath": "dist/art/drive-24.webp"
     },
     {
       "assetId": 124,
@@ -2545,7 +3010,9 @@
         "oyster knife",
         "old thermos"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-25",
+      "albumCoverPath": "dist/art/drive-25.webp"
     },
     {
       "assetId": 125,
@@ -2565,7 +3032,9 @@
         "weathered rope",
         "rubber raincoat sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "35-0",
+      "albumCoverPath": "dist/art/35-0.webp"
     },
     {
       "assetId": 126,
@@ -2585,7 +3054,9 @@
         "wristband",
         "disposable film camera"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "36-8",
+      "albumCoverPath": "dist/art/36-8.webp"
     },
     {
       "assetId": 127,
@@ -2605,7 +3076,9 @@
         "old band pin",
         "worn leather jacket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "36-6",
+      "albumCoverPath": "dist/art/36-6.webp"
     },
     {
       "assetId": 128,
@@ -2625,7 +3098,9 @@
         "disposable film camera",
         "cassette case"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-26",
+      "albumCoverPath": "dist/art/drive-26.webp"
     },
     {
       "assetId": 129,
@@ -2645,7 +3120,9 @@
         "worn leather jacket",
         "wristband"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "36-2",
+      "albumCoverPath": "dist/art/36-2.webp"
     },
     {
       "assetId": 130,
@@ -2665,7 +3142,9 @@
         "cassette case",
         "old band pin"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "36-0",
+      "albumCoverPath": "dist/art/36-0.webp"
     },
     {
       "assetId": 131,
@@ -2685,7 +3164,9 @@
         "enameled bowl",
         "radio"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-27",
+      "albumCoverPath": "dist/art/drive-27.webp"
     },
     {
       "assetId": 132,
@@ -2705,7 +3186,9 @@
         "palm-frond placemat",
         "patterned beach towel"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "38-0",
+      "albumCoverPath": "dist/art/38-0.webp"
     },
     {
       "assetId": 133,
@@ -2725,7 +3208,9 @@
         "radio",
         "enameled bowl"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-28",
+      "albumCoverPath": "dist/art/drive-28.webp"
     },
     {
       "assetId": 134,
@@ -2745,7 +3230,9 @@
         "patterned beach towel",
         "palm-frond placemat"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "38-2",
+      "albumCoverPath": "dist/art/38-2.webp"
     },
     {
       "assetId": 135,
@@ -2765,7 +3252,9 @@
         "vintage motel key",
         "bandana"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "39-280",
+      "albumCoverPath": "dist/art/39-280.webp"
     },
     {
       "assetId": 136,
@@ -2785,7 +3274,9 @@
         "sun-faded thermos",
         "woven blanket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "39-8",
+      "albumCoverPath": "dist/art/39-8.webp"
     },
     {
       "assetId": 137,
@@ -2805,7 +3296,9 @@
         "bandana",
         "old sunglasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "39-264",
+      "albumCoverPath": "dist/art/39-264.webp"
     },
     {
       "assetId": 138,
@@ -2825,7 +3318,9 @@
         "woven blanket",
         "checkered paper"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "39-1",
+      "albumCoverPath": "dist/art/39-1.webp"
     },
     {
       "assetId": 139,
@@ -2845,7 +3340,9 @@
         "old sunglasses",
         "enameled tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "39-228",
+      "albumCoverPath": "dist/art/39-228.webp"
     },
     {
       "assetId": 140,
@@ -2865,7 +3362,9 @@
         "checkered paper",
         "vintage motel key"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-29",
+      "albumCoverPath": "dist/art/drive-29.webp"
     },
     {
       "assetId": 141,
@@ -2885,7 +3384,9 @@
         "enameled tray",
         "sun-faded thermos"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "39-187",
+      "albumCoverPath": "dist/art/39-187.webp"
     },
     {
       "assetId": 142,
@@ -2905,7 +3406,9 @@
         "vintage motel key",
         "bandana"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "39-190",
+      "albumCoverPath": "dist/art/39-190.webp"
     },
     {
       "assetId": 143,
@@ -2925,7 +3428,9 @@
         "sun-faded thermos",
         "woven blanket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-30",
+      "albumCoverPath": "dist/art/drive-30.webp"
     },
     {
       "assetId": 144,
@@ -2945,7 +3450,9 @@
         "bandana",
         "old sunglasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-31",
+      "albumCoverPath": "dist/art/drive-31.webp"
     },
     {
       "assetId": 145,
@@ -2965,7 +3472,9 @@
         "Turkish tea glass",
         "metal skewer tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-32",
+      "albumCoverPath": "dist/art/drive-32.webp"
     },
     {
       "assetId": 146,
@@ -2985,7 +3494,9 @@
         "patterned napkin",
         "old record sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-33",
+      "albumCoverPath": "dist/art/drive-33.webp"
     },
     {
       "assetId": 147,
@@ -3005,7 +3516,9 @@
         "metal skewer tray",
         "Turkish tea glass"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-34",
+      "albumCoverPath": "dist/art/drive-34.webp"
     },
     {
       "assetId": 148,
@@ -3025,7 +3538,9 @@
         "old record sleeve",
         "patterned napkin"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "40-0",
+      "albumCoverPath": "dist/art/40-0.webp"
     },
     {
       "assetId": 149,
@@ -3045,7 +3560,9 @@
         "retro industrial metal dishes",
         "lava lamp glow"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "41-9",
+      "albumCoverPath": "dist/art/41-9.webp"
     },
     {
       "assetId": 150,
@@ -3065,7 +3582,9 @@
         "analog dial panel",
         "matte space-age utensils"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "41-5",
+      "albumCoverPath": "dist/art/41-5.webp"
     },
     {
       "assetId": 151,
@@ -3085,7 +3604,9 @@
         "lava lamp glow",
         "retro industrial metal dishes"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "41-2",
+      "albumCoverPath": "dist/art/41-2.webp"
     },
     {
       "assetId": 152,
@@ -3099,13 +3620,15 @@
       "side": "Corn Dog Succotash\n(Summer corn, lima beans, cherry tomatoes, mini corn dog coins, brown butter, fresh basil)",
       "main": "Grilled Chicken Club Wrap\n(Charred chicken, bacon, lettuce, tomato, ranch, flour tortilla, kettle chips, dill pickle spears)\n",
       "dessert": "Lemon-Lime Icebox Bars\n(...)",
-      "worldDirection": "haunted 1970s Vegas roadside motel",
+      "worldDirection": "1989 haunted motel outside Las Vegas",
       "proposedSetting": "motel bed room-service tray",
       "proposedProps": [
         "worn room key fob",
         "leopard fabric edge"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-35",
+      "albumCoverPath": "dist/art/drive-35.webp"
     },
     {
       "assetId": 153,
@@ -3119,13 +3642,36 @@
       "side": "Motel Fruit Cup \n(Watermelon, cantaloupe, pineapple, cucumber, lime, flaky salt, tajín)",
       "main": "Pool Deck Sliders\n(Apricot–ginger ale pork, dill pickle slaw, potato rolls, buttered chips)",
       "dessert": "Dreamsicle Icebox Cake\n(Orange sherbet, vanilla wafers, whipped cream)\n",
-      "worldDirection": "haunted 1970s Vegas roadside motel",
+      "worldDirection": "1989 haunted motel outside Las Vegas",
       "proposedSetting": "pool lounger snack basket",
       "proposedProps": [
         "gold fringe",
         "vintage ashtray used as trinket dish"
       ],
-      "status": "pending"
+      "status": "rendered-for-preview",
+      "albumCoverId": "42-44",
+      "albumCoverPath": "dist/art/42-44.webp",
+      "referencePhoto": {
+        "creator": "Nobleseed",
+        "source": "https://www.pexels.com/photo/delicious-pulled-pork-sandwich-with-coleslaw-34495401/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Nobleseed",
+          "source": "https://www.pexels.com/photo/delicious-pulled-pork-sandwich-with-coleslaw-34495401/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1989 roadside motel near Las Vegas",
+      "renderedSetting": "poolside lunch on a low deck table",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "48c3c8740d77e02a979c45872d9d1eca6965089972fc30d9cdf6f4f2d0dcbf24",
+      "sourceImage": "exec-f40aeec5-72d1-4204-bc04-54a95e02597d.png"
     },
     {
       "assetId": 154,
@@ -3139,13 +3685,15 @@
       "side": "Burnt Caesar Wedge \n(Charred iceberg wedge, parmesan dressing, anchovy breadcrumbs, crispy capers)",
       "main": "Steakhouse Stuffed Flank\n(Rolled flank steak, wild rice, smoked mushrooms, Madeira gravy)",
       "dessert": "Motel Mint Pie\n(Chocolate cookie crust, mint chiffon, dark chocolate shell, flaky sea salt)",
-      "worldDirection": "haunted 1970s Vegas roadside motel",
+      "worldDirection": "1989 haunted motel outside Las Vegas",
       "proposedSetting": "Diamond Room bar pass",
       "proposedProps": [
         "leopard fabric edge",
         "casino chip"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "42-31",
+      "albumCoverPath": "dist/art/42-31.webp"
     },
     {
       "assetId": 155,
@@ -3159,13 +3707,15 @@
       "side": "Corn Pudding Cabaret\n(Sweet corn pudding, roasted poblano, scallions, buttery cracker crust)",
       "main": "Turkey Roulade Carving Station\n(Smoked turkey breast, cornbread-herb stuffing,  cranberry gastrique and turkey jus)",
       "dessert": "Rice Pudding Brûlée\n(Vanilla rice puddings, brûléed cinnamon sugar, bourbon cherries, candied pecans)",
-      "worldDirection": "haunted 1970s Vegas roadside motel",
+      "worldDirection": "1989 haunted motel outside Las Vegas",
       "proposedSetting": "casino buffet carving cart",
       "proposedProps": [
         "vintage ashtray used as trinket dish",
         "red vinyl"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "42-28",
+      "albumCoverPath": "dist/art/42-28.webp"
     },
     {
       "assetId": 156,
@@ -3179,13 +3729,15 @@
       "side": "Loaded Baked Potato Soufflé\n(Chive crème fraîche, smoked trout roe)",
       "main": "Surf & Turf Meatloaf\n(Striped beef meatloaf, shrimp mousse, wrapped in bacon, lobster gravy)",
       "dessert": "Pineapple Upside Down Mille-Feuille\n",
-      "worldDirection": "haunted 1970s Vegas roadside motel",
+      "worldDirection": "1989 haunted motel outside Las Vegas",
       "proposedSetting": "red vinyl bar ledge",
       "proposedProps": [
         "casino chip",
         "old motel ice bucket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "42-21",
+      "albumCoverPath": "dist/art/42-21.webp"
     },
     {
       "assetId": 157,
@@ -3199,13 +3751,15 @@
       "side": "Dirty Macaroni Salad\n(Smoked cheddar, pickled celery, green onions, crispy bacon)",
       "main": "Duck Press Melt\n(Confit duck, swiss, black cherry mustard, pressed marble rye, crispy duck-fat hash browns)",
       "dessert": "Bananas Casino\n(Brûléed banana cream tart, with dark rum caramel, salted peanuts)",
-      "worldDirection": "haunted 1970s Vegas roadside motel",
+      "worldDirection": "1989 haunted motel outside Las Vegas",
       "proposedSetting": "motel vanity snack tray",
       "proposedProps": [
         "red vinyl",
         "worn room key fob"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "42-18",
+      "albumCoverPath": "dist/art/42-18.webp"
     },
     {
       "assetId": 158,
@@ -3219,13 +3773,15 @@
       "side": "Corn Pudding Florentine (Sweet corn, creamed spinach, parmesan, nutmeg, crispy onions)",
       "main": "Black Pepper Chicken Diane \n(Crispy chicken thighs, brandy, dijon, worcestershire, mushrooms, black pepper, cream, chicken-skin crackling)",
       "dessert": "Midnight Cherry Pie\n(Dark cherries, flaky double crust, barely sweet whipped cream)\n",
-      "worldDirection": "haunted 1970s Vegas roadside motel",
+      "worldDirection": "1989 haunted motel outside Las Vegas",
       "proposedSetting": "cocktail cart beside motel curtains",
       "proposedProps": [
         "old motel ice bucket",
         "gold fringe"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "42-13",
+      "albumCoverPath": "dist/art/42-13.webp"
     },
     {
       "assetId": 159,
@@ -3239,13 +3795,15 @@
       "side": "Motel Tomatoes\n(Cold beefsteak tomatoes, crushed saltines, celery leaves, pickled chile, buttermilk dressing)",
       "main": "Desert Ace Chicken Fried Pork\n(Thin pork cutlets, saltine crust, green chile cream gravy, charred lemon)",
       "dessert": "Cigarette Machine Cake\n(Chocolate malt sheet cake, coffee frosting, salted peanuts, thin chocolate shell)",
-      "worldDirection": "haunted 1970s Vegas roadside motel",
+      "worldDirection": "1989 haunted motel outside Las Vegas",
       "proposedSetting": "parking-lot dive bar counter",
       "proposedProps": [
         "worn room key fob",
         "leopard fabric edge"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "42-12",
+      "albumCoverPath": "dist/art/42-12.webp"
     },
     {
       "assetId": 160,
@@ -3265,7 +3823,9 @@
         "cast iron",
         "weathered plaid"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-63",
+      "albumCoverPath": "dist/art/43-63.webp"
     },
     {
       "assetId": 161,
@@ -3285,7 +3845,9 @@
         "enamel camp crockery",
         "porch radio"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-41",
+      "albumCoverPath": "dist/art/43-41.webp"
     },
     {
       "assetId": 162,
@@ -3305,7 +3867,9 @@
         "weathered plaid",
         "old thermos"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-43",
+      "albumCoverPath": "dist/art/43-43.webp"
     },
     {
       "assetId": 163,
@@ -3325,7 +3889,9 @@
         "porch radio",
         "canvas jacket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-27",
+      "albumCoverPath": "dist/art/43-27.webp"
     },
     {
       "assetId": 164,
@@ -3345,7 +3911,9 @@
         "old thermos",
         "charred wooden board"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-24",
+      "albumCoverPath": "dist/art/43-24.webp"
     },
     {
       "assetId": 165,
@@ -3365,7 +3933,9 @@
         "canvas jacket",
         "cast iron"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-18",
+      "albumCoverPath": "dist/art/43-18.webp"
     },
     {
       "assetId": 166,
@@ -3385,7 +3955,9 @@
         "charred wooden board",
         "enamel camp crockery"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-36",
+      "albumCoverPath": "dist/art/drive-36.webp"
     },
     {
       "assetId": 167,
@@ -3405,7 +3977,9 @@
         "cast iron",
         "weathered plaid"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-14",
+      "albumCoverPath": "dist/art/43-14.webp"
     },
     {
       "assetId": 168,
@@ -3425,7 +3999,9 @@
         "enamel camp crockery",
         "porch radio"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-12",
+      "albumCoverPath": "dist/art/43-12.webp"
     },
     {
       "assetId": 169,
@@ -3445,7 +4021,9 @@
         "weathered plaid",
         "old thermos"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-5",
+      "albumCoverPath": "dist/art/43-5.webp"
     },
     {
       "assetId": 170,
@@ -3465,7 +4043,9 @@
         "porch radio",
         "canvas jacket"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-0",
+      "albumCoverPath": "dist/art/43-0.webp"
     },
     {
       "assetId": 171,
@@ -3485,7 +4065,9 @@
         "old thermos",
         "charred wooden board"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "43-2",
+      "albumCoverPath": "dist/art/43-2.webp"
     },
     {
       "assetId": 172,
@@ -3505,7 +4087,9 @@
         "flannel sleeve",
         "vintage belt buckle"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "44-19",
+      "albumCoverPath": "dist/art/44-19.webp"
     },
     {
       "assetId": 173,
@@ -3525,7 +4109,9 @@
         "western star bandana",
         "cast-iron pan"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "44-17",
+      "albumCoverPath": "dist/art/44-17.webp"
     },
     {
       "assetId": 174,
@@ -3545,7 +4131,9 @@
         "vintage belt buckle",
         "whiskey tumbler"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-37",
+      "albumCoverPath": "dist/art/drive-37.webp"
     },
     {
       "assetId": 175,
@@ -3565,7 +4153,9 @@
         "cast-iron pan",
         "old boot edge"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "44-13",
+      "albumCoverPath": "dist/art/44-13.webp"
     },
     {
       "assetId": 176,
@@ -3585,7 +4175,9 @@
         "whiskey tumbler",
         "worn farmhouse enamel"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-38",
+      "albumCoverPath": "dist/art/drive-38.webp"
     },
     {
       "assetId": 177,
@@ -3605,7 +4197,9 @@
         "old boot edge",
         "flannel sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "44-9",
+      "albumCoverPath": "dist/art/44-9.webp"
     },
     {
       "assetId": 178,
@@ -3625,7 +4219,9 @@
         "worn farmhouse enamel",
         "western star bandana"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "44-7",
+      "albumCoverPath": "dist/art/44-7.webp"
     },
     {
       "assetId": 179,
@@ -3645,7 +4241,9 @@
         "flannel sleeve",
         "vintage belt buckle"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "44-5",
+      "albumCoverPath": "dist/art/44-5.webp"
     },
     {
       "assetId": 180,
@@ -3665,7 +4263,9 @@
         "western star bandana",
         "cast-iron pan"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "44-2",
+      "albumCoverPath": "dist/art/44-2.webp"
     },
     {
       "assetId": 181,
@@ -3685,7 +4285,9 @@
         "vintage belt buckle",
         "whiskey tumbler"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "44-0",
+      "albumCoverPath": "dist/art/44-0.webp"
     },
     {
       "assetId": 182,
@@ -3705,7 +4307,9 @@
         "copper cup",
         "red bandana"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "45-8",
+      "albumCoverPath": "dist/art/45-8.webp"
     },
     {
       "assetId": 183,
@@ -3725,7 +4329,9 @@
         "rhinestone belt",
         "neon reflection"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "45-4",
+      "albumCoverPath": "dist/art/45-4.webp"
     },
     {
       "assetId": 184,
@@ -3745,7 +4351,9 @@
         "red bandana",
         "old beer coaster"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-39",
+      "albumCoverPath": "dist/art/drive-39.webp"
     },
     {
       "assetId": 185,
@@ -3766,14 +4374,36 @@
         "copper cup"
       ],
       "status": "rendered-for-preview",
-      "referencePhoto": {
-        "creator": "David Jackmanson",
-        "source": "https://commons.wikimedia.org/wiki/File:-food,_meat-_BBQ_Pork_Ribs_and_potato_salad_(50078700982).jpg",
-        "license": "CC BY 2.0",
-        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
-      },
       "sceneDirection": "Neon honky-tonk; sorghum-glazed smoked pork spare ribs with scallions on old metal platter on wood bar top (not potato salad or fries), small watermelon salad with ham, roasted peanuts and herbs, sausage bites beer mustard and pickled onions, bourbon buck with lemon/ginger. A folded bandana, vintage belt buckle or partially cropped denim-clad torso, vague green/red neon glow, no overproduced wide room, no face. Realistic irregular rib meat, subtle sauce.",
-      "qa": "Visual check: branded title, main, side, cocktail and world details match catalog at representative level; AI-assisted reformulation, not photography of exact recipe."
+      "albumCoverId": "45-2",
+      "albumCoverPath": "dist/art/45-2.webp",
+      "referencePhoto": {
+        "creator": "Jon Sullivan",
+        "source": "https://commons.wikimedia.org/wiki/File:Smoked_ribs_on_grill.jpg",
+        "license": "Public domain",
+        "licenseUrl": "https://commons.wikimedia.org/wiki/File:Smoked_ribs_on_grill.jpg"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Jon Sullivan",
+          "source": "https://commons.wikimedia.org/wiki/File:Smoked_ribs_on_grill.jpg",
+          "license": "Public domain",
+          "licenseUrl": "https://commons.wikimedia.org/wiki/File:Smoked_ribs_on_grill.jpg"
+        },
+        {
+          "creator": "ricardo cristian",
+          "source": "https://www.pexels.com/photo/back-view-of-cowboys-at-saloon-11259364/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "Southern honky-tonk, late-1980s/early-1990s-inspired (era inferred)",
+      "renderedSetting": "barrel-top service board",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "1b5ad4e15b63703ad8798872cd293dac587e2ecb984539f0488dc5b3dc81971a",
+      "sourceImage": "exec-b0ebfbe3-2c0d-445d-9430-8ea12d5f9790.png"
     },
     {
       "assetId": 186,
@@ -3793,7 +4423,9 @@
         "old beer coaster",
         "rhinestone belt"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "45-0",
+      "albumCoverPath": "dist/art/45-0.webp"
     },
     {
       "assetId": 187,
@@ -3813,7 +4445,9 @@
         "airline silver service tray",
         "flight-tag detail"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "46-7",
+      "albumCoverPath": "dist/art/46-7.webp"
     },
     {
       "assetId": 188,
@@ -3833,7 +4467,9 @@
         "atomic condiment holder",
         "mod circular glass"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "46-0",
+      "albumCoverPath": "dist/art/46-0.webp"
     },
     {
       "assetId": 189,
@@ -3853,7 +4489,9 @@
         "slender cocktail coupe",
         "brass detail"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "47-2",
+      "albumCoverPath": "dist/art/47-2.webp"
     },
     {
       "assetId": 190,
@@ -3873,7 +4511,9 @@
         "velvet clutch",
         "pink reflection"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "47-1",
+      "albumCoverPath": "dist/art/47-1.webp"
     },
     {
       "assetId": 191,
@@ -3893,7 +4533,9 @@
         "brass detail",
         "slender cocktail coupe"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "47-0",
+      "albumCoverPath": "dist/art/47-0.webp"
     },
     {
       "assetId": 192,
@@ -3913,7 +4555,9 @@
         "hand-thrown ceramics",
         "denim apron"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "48-25",
+      "albumCoverPath": "dist/art/48-25.webp"
     },
     {
       "assetId": 193,
@@ -3933,7 +4577,9 @@
         "natural wine glass",
         "tiny candle"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "48-22",
+      "albumCoverPath": "dist/art/48-22.webp"
     },
     {
       "assetId": 194,
@@ -3953,7 +4599,9 @@
         "denim apron",
         "patterned tea towel"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "48-19",
+      "albumCoverPath": "dist/art/48-19.webp"
     },
     {
       "assetId": 195,
@@ -3973,7 +4621,9 @@
         "tiny candle",
         "hand-thrown ceramics"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-40",
+      "albumCoverPath": "dist/art/drive-40.webp"
     },
     {
       "assetId": 196,
@@ -3993,7 +4643,9 @@
         "patterned tea towel",
         "natural wine glass"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "48-6",
+      "albumCoverPath": "dist/art/48-6.webp"
     },
     {
       "assetId": 197,
@@ -4013,7 +4665,9 @@
         "hand-thrown ceramics",
         "denim apron"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "48-10",
+      "albumCoverPath": "dist/art/48-10.webp"
     },
     {
       "assetId": 198,
@@ -4033,7 +4687,9 @@
         "silver platter",
         "champagne flute"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "49-2",
+      "albumCoverPath": "dist/art/49-2.webp"
     },
     {
       "assetId": 199,
@@ -4053,7 +4709,9 @@
         "pearl bracelet",
         "black bow tie edge"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "49-0",
+      "albumCoverPath": "dist/art/49-0.webp"
     },
     {
       "assetId": 200,
@@ -4073,7 +4731,9 @@
         "champagne flute",
         "starched white napkin"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "49-7",
+      "albumCoverPath": "dist/art/49-7.webp"
     },
     {
       "assetId": 201,
@@ -4093,7 +4753,30 @@
         "ceramic sake cup",
         "vintage train ticket"
       ],
-      "status": "pending"
+      "status": "rendered-for-preview",
+      "albumCoverId": "50-8",
+      "albumCoverPath": "dist/art/50-8.webp",
+      "referencePhoto": {
+        "creator": "Richard L",
+        "source": "https://www.pexels.com/photo/delicious-grilled-yakitori-skewers-on-plate-32722820/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Richard L",
+          "source": "https://www.pexels.com/photo/delicious-grilled-yakitori-skewers-on-plate-32722820/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "Japanese trackside izakaya, 1980s/90s-inspired (era inferred)",
+      "renderedSetting": "yakitori grill pass",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "6bd9f5b3583712d22f9ca005ad77eb29702bd0c9ecdcb13ee7afc8b5f9917f10",
+      "sourceImage": "exec-ce7c06ed-396d-419d-a6ae-e0e846e6555c.png"
     },
     {
       "assetId": 202,
@@ -4113,7 +4796,9 @@
         "wooden skewer rack",
         "indigo cloth"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "50-17",
+      "albumCoverPath": "dist/art/50-17.webp"
     },
     {
       "assetId": 203,
@@ -4133,7 +4818,9 @@
         "vintage train ticket",
         "ceramic sake cup"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "50-5",
+      "albumCoverPath": "dist/art/50-5.webp"
     },
     {
       "assetId": 204,
@@ -4153,7 +4840,9 @@
         "pastel acrylic glass",
         "striped beach towel"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "51-5",
+      "albumCoverPath": "dist/art/51-5.webp"
     },
     {
       "assetId": 205,
@@ -4173,7 +4862,9 @@
         "retro sunglasses",
         "white linen sleeve"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "51-3",
+      "albumCoverPath": "dist/art/51-3.webp"
     },
     {
       "assetId": 206,
@@ -4193,7 +4884,9 @@
         "striped beach towel",
         "anchor cocktail pick"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-41",
+      "albumCoverPath": "dist/art/drive-41.webp"
     },
     {
       "assetId": 207,
@@ -4213,7 +4906,9 @@
         "white linen sleeve",
         "chrome serving tray"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-42",
+      "albumCoverPath": "dist/art/drive-42.webp"
     },
     {
       "assetId": 208,
@@ -4233,7 +4928,9 @@
         "anchor cocktail pick",
         "pastel acrylic glass"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-43",
+      "albumCoverPath": "dist/art/drive-43.webp"
     },
     {
       "assetId": 209,
@@ -4253,7 +4950,9 @@
         "chrome serving tray",
         "retro sunglasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-44",
+      "albumCoverPath": "dist/art/drive-44.webp"
     },
     {
       "assetId": 210,
@@ -4273,7 +4972,9 @@
         "enamel dish",
         "old outdoor radio"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "53-8",
+      "albumCoverPath": "dist/art/53-8.webp"
     },
     {
       "assetId": 211,
@@ -4293,7 +4994,9 @@
         "striped textile",
         "wooden grill board"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "53-4",
+      "albumCoverPath": "dist/art/53-4.webp"
     },
     {
       "assetId": 212,
@@ -4313,7 +5016,9 @@
         "old outdoor radio",
         "enamel dish"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "53-0",
+      "albumCoverPath": "dist/art/53-0.webp"
     },
     {
       "assetId": 213,
@@ -4334,14 +5039,42 @@
         "rope detail"
       ],
       "status": "rendered-for-preview",
+      "sceneDirection": "Italian Riviera (1990s) food on a sailboat's low wooden cockpit bench or a deck tray; fresh shared linguini with actual clams in shells, garlic lemon Sungold cherry tomatoes, pistachios and herbs, no white cream sauce, warm bread; small antipasto board mortadella, green olives and parmesan, squid-fennel salad; orange sherbet spritz. A weathered nautical striped fabric, vintage snorkel goggles or sunglasses, only a blurred hint of azure water and sailboat rail. Bright naturally faded sunlight, no full resort or people faces.",
+      "albumCoverId": "seaside-weekend",
+      "albumCoverPath": "dist/art/seaside-weekend.webp",
       "referencePhoto": {
         "creator": "WordRidden",
         "source": "https://commons.wikimedia.org/wiki/File:Linguine_con_vongole_at_Gaspare,_Seattle_by_WordRidden.jpg",
         "license": "CC BY 2.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
       },
-      "sceneDirection": "Italian Riviera (1990s) food on a sailboat's low wooden cockpit bench or a deck tray; fresh shared linguini with actual clams in shells, garlic lemon Sungold cherry tomatoes, pistachios and herbs, no white cream sauce, warm bread; small antipasto board mortadella, green olives and parmesan, squid-fennel salad; orange sherbet spritz. A weathered nautical striped fabric, vintage snorkel goggles or sunglasses, only a blurred hint of azure water and sailboat rail. Bright naturally faded sunlight, no full resort or people faces.",
-      "qa": "Visual check: branded title, main, side, cocktail and world details match catalog at representative level; AI-assisted reformulation, not photography of exact recipe."
+      "referencePhotos": [
+        {
+          "creator": "WordRidden",
+          "source": "https://commons.wikimedia.org/wiki/File:Linguine_con_vongole_at_Gaspare,_Seattle_by_WordRidden.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "creator": "Valentin_21",
+          "source": "https://www.pexels.com/photo/scenic-mediterranean-coast-with-sailboats-30977244/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Ahunt",
+          "source": "https://commons.wikimedia.org/wiki/File:Beneteau_331_sailboat_Me_Minou_cockpit_1664.jpg",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        }
+      ],
+      "sceneEra": "1990s Italian Riviera beach club",
+      "renderedSetting": "sailboat cockpit table",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "66a698038b9dafd4fa051116e43dbf68b4fa32b7250cd95f5b8994c49ae14720",
+      "sourceImage": "exec-a57f5c96-5126-41fa-8c09-c40beb303c74.png"
     },
     {
       "assetId": 214,
@@ -4361,7 +5094,9 @@
         "old snorkel goggles",
         "Italian ceramic"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "55-13",
+      "albumCoverPath": "dist/art/55-13.webp"
     },
     {
       "assetId": 215,
@@ -4381,7 +5116,9 @@
         "rope detail",
         "sun-faded sunglasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-45",
+      "albumCoverPath": "dist/art/drive-45.webp"
     },
     {
       "assetId": 216,
@@ -4401,7 +5138,9 @@
         "Italian ceramic",
         "nautical stripe towel"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "drive-46",
+      "albumCoverPath": "dist/art/drive-46.webp"
     },
     {
       "assetId": 217,
@@ -4415,13 +5154,15 @@
       "side": "Duchess Potato Bar\n(Smoked trout roe, creamed spinach, chipped beef gravy, roasted mushrooms, crispy shallots, parmesan)",
       "main": "Midnight Carving Station\n(Pepper-crusted roast beef, warm jus, creamy horseradish, soft dinner rolls)",
       "dessert": "Cherries Jubilee Cart\n(Warm brandied cherries, vanilla ice cream, toasted almonds)",
-      "worldDirection": "haunted 1970s Vegas roadside motel",
+      "worldDirection": "1989 haunted motel outside Las Vegas",
       "proposedSetting": "kitschy Christmas carving station",
       "proposedProps": [
         "gold fringe",
         "vintage ashtray used as trinket dish"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "nut-rocker",
+      "albumCoverPath": "dist/art/nut-rocker.webp"
     },
     {
       "assetId": 218,
@@ -4442,14 +5183,36 @@
         "old boot edge"
       ],
       "status": "rendered-for-preview",
+      "sceneDirection": "A rustic Jackson Hole honky-tonk Christmas in a wooden bar counter setting, not a dining table. Chopped/sliced coffee-rubbed flank steak on an old wooden serving board with brown butter smashed potatoes and charred scallions, shared side bowl of western wedge salad with bacon/tomatoes/pickled red onion, basket of black angus rolls, Campfire Old Fashioned in a short tumbler. No whole tomatoes or peppers on steak board. Cropped flannel sleeve at bar, weathered red star bandana, slightly blurred tungsten lights and a tiny hint of holiday garland, little else. Food hero.",
+      "albumCoverId": "country-christmas",
+      "albumCoverPath": "dist/art/country-christmas.webp",
       "referencePhoto": {
         "creator": "Emre Vonal",
         "source": "https://www.pexels.com/photo/sliced-steak-on-a-wooden-chopping-board-7712535/",
         "license": "Pexels License",
         "licenseUrl": "https://www.pexels.com/license/"
       },
-      "sceneDirection": "A rustic Jackson Hole honky-tonk Christmas in a wooden bar counter setting, not a dining table. Chopped/sliced coffee-rubbed flank steak on an old wooden serving board with brown butter smashed potatoes and charred scallions, shared side bowl of western wedge salad with bacon/tomatoes/pickled red onion, basket of black angus rolls, Campfire Old Fashioned in a short tumbler. No whole tomatoes or peppers on steak board. Cropped flannel sleeve at bar, weathered red star bandana, slightly blurred tungsten lights and a tiny hint of holiday garland, little else. Food hero.",
-      "qa": "Visual check: branded title, main, side, cocktail and world details match catalog at representative level; AI-assisted reformulation, not photography of exact recipe."
+      "referencePhotos": [
+        {
+          "creator": "Emre Vonal",
+          "source": "https://www.pexels.com/photo/sliced-steak-on-a-wooden-chopping-board-7712535/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "ricardo cristian",
+          "source": "https://www.pexels.com/photo/back-view-of-cowboys-at-saloon-11259364/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "Jackson Hole mountain honky-tonk, late-1970s/1980s outlaw-country styling (era inferred)",
+      "renderedSetting": "Christmas timber bar",
+      "styleVersion": "Rolando / Mirror Service food-first master v3",
+      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "dcdb3ebb47131eb0fdc53b0d21ce418b8ae69230891472e62dffeb55d7c9e8f2",
+      "sourceImage": "exec-3bb71b54-4925-47dc-b8fe-7bd7e81fd8e5.png"
     },
     {
       "assetId": 219,
@@ -4469,7 +5232,9 @@
         "whiskey tumbler",
         "worn farmhouse enamel"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "merry-christmas-baby",
+      "albumCoverPath": "dist/art/merry-christmas-baby.webp"
     },
     {
       "assetId": 220,
@@ -4489,7 +5254,9 @@
         "mid-century matchbook",
         "gold-rimmed martini glasses"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "frostys-groove",
+      "albumCoverPath": "dist/art/frostys-groove.webp"
     },
     {
       "assetId": 221,
@@ -4509,7 +5276,9 @@
         "fringed evening purse",
         "feather boa edge"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "ill-be-home-for-christmas",
+      "albumCoverPath": "dist/art/ill-be-home-for-christmas.webp"
     },
     {
       "assetId": 222,
@@ -4529,7 +5298,10 @@
         "black bow tie edge",
         "silver platter"
       ],
-      "status": "pending"
+      "status": "pending",
+      "albumCoverId": "snowfall",
+      "albumCoverPath": "dist/art/snowfall.webp"
     }
-  ]
+  ],
+  "approvedStyle": "Rolando Heights: Nice, Nice, Very Nice (1978), plus Mirror Service: Sorcerer refined food-first serving portrait (2027-01-01 approval)"
 }
