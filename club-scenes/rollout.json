@@ -3,9 +3,9 @@
   "sourceCommit": "f42f524fa0973231e988e50f8f3024ee7855025d",
   "source": "Verified main dist/data.json and dist/art.json; menu details per catalog; period notes from Destinations and explicit user direction",
   "total": 223,
-  "rendered": 15,
-  "pending": 208,
-  "artDirection": "Approved Rolando Heights / Mirror Service direction, January 1 2027: food-first composition (approximately 70% foreground shared, realistically cooked food and drink, 30% soft-focus scene); muted matte vintage Polaroid instant-film treatment, no oil-paint/cartoon texture or artificial gloss; accurate world year/era, distinctive and playful period props, varied points of service and environments, natural simple candid gestures, no prominent faces, no anatomy errors. Use actual food and location photo references whenever possible with source credits. Supper titles are catalog labels only: design from menu and world, then overlay matching Spotify artwork world wordmark and supper-title typography in discreet corner. No borders, stickers, or sleeve backgrounds. Preserve existing art for pending suppers. Each independently rendered asset must be reviewed and mapped to catalog ID before staging.",
+  "rendered": 27,
+  "pending": 196,
+  "artDirection": "User-approved Rolando Heights / Powder Room / Mirror Service reference trio, January 1 2027: food-first composition (approximately 70% foreground shared, realistically cooked food and drink, 30% soft-focus scene); muted matte vintage Polaroid instant-film treatment, no oil-paint/cartoon texture or artificial gloss; accurate world year/era, distinctive and playful period props, varied points of service and environments, natural simple candid gestures, no prominent faces, no anatomy errors. Use actual food and location photo references whenever possible with source credits. Supper titles are catalog labels only: design from menu and world, then overlay matching Spotify artwork world wordmark and supper-title typography in discreet corner. No borders, stickers, or sleeve backgrounds. Preserve existing art for pending suppers. Each independently rendered asset must be reviewed and mapped to catalog ID before staging.",
   "records": [
     {
       "assetId": 0,
@@ -50,8 +50,8 @@
       ],
       "sceneEra": "gothic Central European heavy-metal tavern, late-1980s styling (era inferred)",
       "renderedSetting": "backstage road case",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "001d12d38589fd60bfc425c3162339a587b411e4c19c66f223487f688a52437e",
       "sourceImage": "exec-907a7a4d-02f0-4e6d-91ca-59864a2fa371.png"
@@ -162,9 +162,36 @@
         "atomic star china",
         "shell butter mold"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "3-5",
-      "albumCoverPath": "dist/art/3-5.webp"
+      "albumCoverPath": "dist/art/3-5.webp",
+      "referencePhoto": {
+        "creator": "Emre Vonal",
+        "source": "https://www.pexels.com/photo/sliced-steak-on-a-wooden-chopping-board-7712535/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Emre Vonal",
+          "source": "https://www.pexels.com/photo/sliced-steak-on-a-wooden-chopping-board-7712535/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Katie Cerami",
+          "source": "https://www.pexels.com/photo/white-concrete-house-near-swimming-pool-12437960/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "late-1960s Palm Springs steakhouse",
+      "renderedSetting": "piano lounge console",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "858864cc73b21d1fa8de12896c4fc6ab2cbc56b3dffbc8facbbf093f2875bc17",
+      "sourceImage": "exec-23e2e935-d9e9-428d-8c5b-297730b2a9de.png"
     },
     {
       "assetId": 6,
@@ -225,8 +252,8 @@
       ],
       "sceneEra": "late-1960s Palm Springs supper club",
       "renderedSetting": "piano lounge carving trolley",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "f062432f5ed9efe49cbd50b486543df95b2acf95e3cb7be3cc50b1fa145c84d8",
       "sourceImage": "exec-2a218a88-f624-4d76-a214-10603e2cc900.png"
@@ -451,8 +478,8 @@
       ],
       "sceneEra": "1970s Baja seafood stand",
       "renderedSetting": "pickup tailgate beside palapa",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "db89fb8e8b4a23f0677999eca50a3f745f13a862671fda4e013996e6b7914098",
       "sourceImage": "exec-006320dc-3192-4c7a-8918-a8198dad3888.png"
@@ -629,9 +656,36 @@
         "butcher paper",
         "worn cooler"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "9-1",
-      "albumCoverPath": "dist/art/9-1.webp"
+      "albumCoverPath": "dist/art/9-1.webp",
+      "referencePhoto": {
+        "creator": "Rangan Datta Wiki",
+        "source": "https://commons.wikimedia.org/wiki/File:Smoked_BBQ_porked_pork_ribs.jpg",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Rangan Datta Wiki",
+          "source": "https://commons.wikimedia.org/wiki/File:Smoked_BBQ_porked_pork_ribs.jpg",
+          "license": "CC BY-SA 4.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+        },
+        {
+          "creator": "ricardo cristian",
+          "source": "https://www.pexels.com/photo/back-view-of-cowboys-at-saloon-11259364/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1970s-style southern roadside barbecue (era inferred)",
+      "renderedSetting": "pickup tailgate",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "0b71b6dccc1f43041b96cfde2159f95155ca08bd1c30aba61435d29bb47039ac",
+      "sourceImage": "exec-3697dbf0-d5d1-4936-93f3-4f9c4d503de2.png"
     },
     {
       "assetId": 25,
@@ -1176,8 +1230,8 @@
       ],
       "sceneEra": "blacklight roller rink, 1990s-inspired (era inferred)",
       "renderedSetting": "arcade snack counter",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "81baa172a59dd05742a5f79b2991e8bbd467db5c202b6775503cec8923af77c5",
       "sourceImage": "exec-52eaad8f-0f74-48e4-a087-c2680bf1fe57.png"
@@ -1288,9 +1342,36 @@
         "steel bowls",
         "small soju glasses"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "18-17",
-      "albumCoverPath": "dist/art/18-17.webp"
+      "albumCoverPath": "dist/art/18-17.webp",
+      "referencePhoto": {
+        "creator": "SauceSupreme",
+        "source": "https://commons.wikimedia.org/wiki/File:Korean_BBQ-LA_Galbi-01.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "SauceSupreme",
+          "source": "https://commons.wikimedia.org/wiki/File:Korean_BBQ-LA_Galbi-01.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "creator": "Elina Volkova",
+          "source": "https://www.pexels.com/photo/photo-of-street-food-stalls-at-a-market-in-seoul-24498492/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "early-2000s Seoul nightlife (era inferred)",
+      "renderedSetting": "pojangmacha grill table",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "29f10d1341f71085bbbc24e5851811bf40e61a92eda5adc125d0cf35ff7bbbeb",
+      "sourceImage": "exec-a983fad5-3fad-4079-bce2-f8886cd8f5fa.png"
     },
     {
       "assetId": 54,
@@ -1446,8 +1527,8 @@
       ],
       "sceneEra": "Seoul hangout, early-2000s styling (era inferred)",
       "renderedSetting": "market cart with portable burner",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "c33ff2972175a061314903e4f792ed2d82949b283762b7bb77f170c173df4886",
       "sourceImage": "exec-ca316a1c-bb51-4fbc-a59b-e105fb1a7413.png"
@@ -1534,8 +1615,8 @@
       ],
       "sceneEra": "Italian-American red sauce restaurant, 1960s/70s-inspired (era inferred)",
       "renderedSetting": "red vinyl booth service trolley",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "5e6ddb2cd58e85df3550bd1b2b1f3653cd0b335901b6c68a75c7a899b5028818",
       "sourceImage": "exec-9addcf09-b73e-41e8-8183-eb67dc8ffd39.png"
@@ -1668,9 +1749,36 @@
         "woven palm tray",
         "handpainted ceramics"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "20-17",
-      "albumCoverPath": "dist/art/20-17.webp"
+      "albumCoverPath": "dist/art/20-17.webp",
+      "referencePhoto": {
+        "creator": "David Jackmanson",
+        "source": "https://commons.wikimedia.org/wiki/File:-food,_meat-_BBQ_Pork_Ribs_and_potato_salad_(50078700982).jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "David Jackmanson",
+          "source": "https://commons.wikimedia.org/wiki/File:-food,_meat-_BBQ_Pork_Ribs_and_potato_salad_(50078700982).jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "creator": "Joe Chiaro",
+          "source": "https://www.pexels.com/photo/sun-loungers-on-the-shore-13862532/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1970s-inspired Yucatán beach club (era inferred)",
+      "renderedSetting": "palapa DJ-side counter",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "24fd7bb4818d5dedf9935056b9d22a772d4a807401f15ca770549b0f3c8c899d",
+      "sourceImage": "exec-d0bb2787-363a-4310-8d7a-1d7c754b0e3d.png"
     },
     {
       "assetId": 69,
@@ -1778,9 +1886,36 @@
         "rattan tray",
         "paper umbrella"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "21-27",
-      "albumCoverPath": "dist/art/21-27.webp"
+      "albumCoverPath": "dist/art/21-27.webp",
+      "referencePhoto": {
+        "creator": "SauceSupreme",
+        "source": "https://commons.wikimedia.org/wiki/File:Korean_BBQ-LA_Galbi-01.jpg",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "SauceSupreme",
+          "source": "https://commons.wikimedia.org/wiki/File:Korean_BBQ-LA_Galbi-01.jpg",
+          "license": "CC BY 2.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+        },
+        {
+          "creator": "Joe Chiaro",
+          "source": "https://www.pexels.com/photo/sun-loungers-on-the-shore-13862532/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1950s/1960s Polynesian tiki hideaway (era inferred)",
+      "renderedSetting": "rattan lounge side table",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "88b6e0ac0cb63b568a68f087a5cfd6cdb58bffdb2312520bf7fd7aca081b70dc",
+      "sourceImage": "exec-d5bbf674-b209-40f4-8987-46631717e25f.png"
     },
     {
       "assetId": 74,
@@ -2118,8 +2253,8 @@
       ],
       "sceneEra": "late-1970s mirrored disco",
       "renderedSetting": "silver party platter delivered to sequined-dress guest",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "3a8735727d7c4d14ee3ae161388a01d54c3403af4247b04b0cd47b8254ad6c0a",
       "sourceImage": "exec-466aa1bc-225c-4304-8ea4-83246fe016ed.png"
@@ -2497,8 +2632,8 @@
       ],
       "sceneEra": "Alpine après-ski lodge, 1990s Eurodance styling (era inferred)",
       "renderedSetting": "fondue on outdoor bench beside ski racks",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "2370ddaa84e3cb3222cb7ceaa200930eb105f1d2f9fbb83fcc0d876b25ff6ea3",
       "sourceImage": "exec-695806a3-07b8-49d7-8bdb-c436ca8d6095.png"
@@ -2521,9 +2656,36 @@
         "retro ski gloves",
         "cropped knit sleeve"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "31-10",
-      "albumCoverPath": "dist/art/31-10.webp"
+      "albumCoverPath": "dist/art/31-10.webp",
+      "referencePhoto": {
+        "creator": "Brücke-Osteuropa",
+        "source": "https://commons.wikimedia.org/wiki/File:Figlm%C3%BCller-Schnitzel_in_Wien.jpg",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Brücke-Osteuropa",
+          "source": "https://commons.wikimedia.org/wiki/File:Figlm%C3%BCller-Schnitzel_in_Wien.jpg",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "creator": "Matteo Milan",
+          "source": "https://www.pexels.com/photo/brown-wooden-table-and-chairs-on-the-terrace-11919862/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1990s Alpine après-ski lodge (era inferred)",
+      "renderedSetting": "cabin gear bench",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "acba1faab6ecbf929d3286c9f556ebec196db369a30cd99f78f78103aea915c5",
+      "sourceImage": "exec-13cf12e6-bf22-4816-a0a4-bba3c31dd397.png"
     },
     {
       "assetId": 105,
@@ -2717,8 +2879,8 @@
       ],
       "sceneEra": "French Riviera wine bar, late-1970s disco-inspired (era inferred)",
       "renderedSetting": "wine trolley by terrace",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "773c5f9403158b4b905a8891368d834eb26a7a09b4c6f2b84fbb27a5dedbfbc4",
       "sourceImage": "exec-45c35c4a-5bb9-43f8-8043-f5238944861b.png"
@@ -2829,9 +2991,36 @@
         "striped polo sleeve",
         "mint melamine"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "34-44",
-      "albumCoverPath": "dist/art/34-44.webp"
+      "albumCoverPath": "dist/art/34-44.webp",
+      "referencePhoto": {
+        "creator": "Anna Tukhfatullina",
+        "source": "https://www.pexels.com/photo/burger-with-sliced-vegetables-close-up-photography-2702674/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Anna Tukhfatullina",
+          "source": "https://www.pexels.com/photo/burger-with-sliced-vegetables-close-up-photography-2702674/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Leandro Rossi",
+          "source": "https://www.pexels.com/photo/close-up-shot-of-tennis-court-net-in-evening-light-32390766/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1978 San Diego neighborhood country club",
+      "renderedSetting": "clubhouse poolside picnic tray",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "b23bb268f606dcf0890a5dcad547593d94391b7615e9a859f3da2715acbdd3b4",
+      "sourceImage": "exec-61006418-78be-4e2d-8edc-b36ec97e15e1.png"
     },
     {
       "assetId": 118,
@@ -2876,8 +3065,8 @@
       ],
       "sceneEra": "1978 suburban San Diego country club",
       "renderedSetting": "courtside tennis lunch tray",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "1520681a8cb136ed7bfc99cae1aa11acf55a612b374a20fa7ebc78d43daa388a",
       "sourceImage": "exec-3413703a-053b-4da1-b94a-ee8e0f249829.png"
@@ -3667,8 +3856,8 @@
       ],
       "sceneEra": "1989 roadside motel near Las Vegas",
       "renderedSetting": "poolside lunch on a low deck table",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "48c3c8740d77e02a979c45872d9d1eca6965089972fc30d9cdf6f4f2d0dcbf24",
       "sourceImage": "exec-f40aeec5-72d1-4204-bc04-54a95e02597d.png"
@@ -4399,8 +4588,8 @@
       ],
       "sceneEra": "Southern honky-tonk, late-1980s/early-1990s-inspired (era inferred)",
       "renderedSetting": "barrel-top service board",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "1b5ad4e15b63703ad8798872cd293dac587e2ecb984539f0488dc5b3dc81971a",
       "sourceImage": "exec-b0ebfbe3-2c0d-445d-9430-8ea12d5f9790.png"
@@ -4511,9 +4700,36 @@
         "velvet clutch",
         "pink reflection"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "47-1",
-      "albumCoverPath": "dist/art/47-1.webp"
+      "albumCoverPath": "dist/art/47-1.webp",
+      "referencePhoto": {
+        "creator": "Kunal Lakhotia",
+        "source": "https://www.pexels.com/photo/delicious-dark-glazed-meatballs-on-white-plate-37485651/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Kunal Lakhotia",
+          "source": "https://www.pexels.com/photo/delicious-dark-glazed-meatballs-on-white-plate-37485651/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Leila Abboud",
+          "source": "https://www.pexels.com/photo/pink-neon-in-a-bar-20552664/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "2018 intimate speakeasy lounge",
+      "renderedSetting": "piano bar edge",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "6e52def932bcbcf16187024b095efe03e8b315d1c3638616a6353c9251b46377",
+      "sourceImage": "exec-ee0dab6c-2d49-49e0-9b85-c419494076c6.png"
     },
     {
       "assetId": 191,
@@ -4599,9 +4815,36 @@
         "denim apron",
         "patterned tea towel"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "48-19",
-      "albumCoverPath": "dist/art/48-19.webp"
+      "albumCoverPath": "dist/art/48-19.webp",
+      "referencePhoto": {
+        "creator": "Shameel mukkath",
+        "source": "https://www.pexels.com/photo/close-up-of-meat-dish-on-plate-5638533/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Shameel mukkath",
+          "source": "https://www.pexels.com/photo/close-up-of-meat-dish-on-plate-5638533/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Wallace Chuck",
+          "source": "https://www.pexels.com/photo/wooden-chairs-by-red-brick-rustic-bar-15608544/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "2015 Brooklyn/Oakland candlelit hipster bistro",
+      "renderedSetting": "communal reclaimed wood counter",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "9faababa3a46b35e91c82e6d048dc5447a544cddbcc9da628689f387e43db0e4",
+      "sourceImage": "exec-9f79b7fb-f1eb-4e8f-b180-64060ec9c268.png"
     },
     {
       "assetId": 195,
@@ -4709,9 +4952,36 @@
         "pearl bracelet",
         "black bow tie edge"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "49-0",
-      "albumCoverPath": "dist/art/49-0.webp"
+      "albumCoverPath": "dist/art/49-0.webp",
+      "referencePhoto": {
+        "creator": "Jacob Yavin",
+        "source": "https://www.pexels.com/photo/salmon-14542171/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Jacob Yavin",
+          "source": "https://www.pexels.com/photo/salmon-14542171/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Katie Cerami",
+          "source": "https://www.pexels.com/photo/white-concrete-house-near-swimming-pool-12437960/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1940s/1950s old Hollywood piano supper club (era inferred)",
+      "renderedSetting": "piano lounge serving trolley",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "38b8d2accefaf773c93c62a763998c89f84995b5455f0bed4a3c7af5879fc493",
+      "sourceImage": "exec-332b02ee-2fd1-40d0-8bbd-4fa3944d5ce4.png"
     },
     {
       "assetId": 200,
@@ -4772,8 +5042,8 @@
       ],
       "sceneEra": "Japanese trackside izakaya, 1980s/90s-inspired (era inferred)",
       "renderedSetting": "yakitori grill pass",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "6bd9f5b3583712d22f9ca005ad77eb29702bd0c9ecdcb13ee7afc8b5f9917f10",
       "sourceImage": "exec-ce7c06ed-396d-419d-a6ae-e0e846e6555c.png"
@@ -4906,9 +5176,36 @@
         "white linen sleeve",
         "chrome serving tray"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "drive-42",
-      "albumCoverPath": "dist/art/drive-42.webp"
+      "albumCoverPath": "dist/art/drive-42.webp",
+      "referencePhoto": {
+        "creator": "Emre Vonal",
+        "source": "https://www.pexels.com/photo/sliced-steak-on-a-wooden-chopping-board-7712535/",
+        "license": "Pexels License",
+        "licenseUrl": "https://www.pexels.com/license/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Emre Vonal",
+          "source": "https://www.pexels.com/photo/sliced-steak-on-a-wooden-chopping-board-7712535/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        },
+        {
+          "creator": "Valentin_21",
+          "source": "https://www.pexels.com/photo/scenic-mediterranean-coast-with-sailboats-30977244/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1980s Miami marina",
+      "renderedSetting": "yacht cockpit side table",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "ed3c2671a66442e998aad6ee7adcb3ef4dcc188d191af14b576269750086177b",
+      "sourceImage": "exec-ccd11708-8ed0-4dc7-ba98-5a65864ed505.png"
     },
     {
       "assetId": 208,
@@ -5070,8 +5367,8 @@
       ],
       "sceneEra": "1990s Italian Riviera beach club",
       "renderedSetting": "sailboat cockpit table",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "66a698038b9dafd4fa051116e43dbf68b4fa32b7250cd95f5b8994c49ae14720",
       "sourceImage": "exec-a57f5c96-5126-41fa-8c09-c40beb303c74.png"
@@ -5208,8 +5505,8 @@
       ],
       "sceneEra": "Jackson Hole mountain honky-tonk, late-1970s/1980s outlaw-country styling (era inferred)",
       "renderedSetting": "Christmas timber bar",
-      "styleVersion": "Rolando / Mirror Service food-first master v3",
-      "grade": "Matte Polaroid, no borders; tight food-forward",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
       "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
       "imageSha256": "dcdb3ebb47131eb0fdc53b0d21ce418b8ae69230891472e62dffeb55d7c9e8f2",
       "sourceImage": "exec-3bb71b54-4925-47dc-b8fe-7bd7e81fd8e5.png"
@@ -5276,9 +5573,36 @@
         "fringed evening purse",
         "feather boa edge"
       ],
-      "status": "pending",
+      "status": "rendered-for-preview",
       "albumCoverId": "ill-be-home-for-christmas",
-      "albumCoverPath": "dist/art/ill-be-home-for-christmas.webp"
+      "albumCoverPath": "dist/art/ill-be-home-for-christmas.webp",
+      "referencePhoto": {
+        "creator": "Brücke-Osteuropa",
+        "source": "https://commons.wikimedia.org/wiki/File:Figlm%C3%BCller-Schnitzel_in_Wien.jpg",
+        "license": "CC0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "referencePhotos": [
+        {
+          "creator": "Brücke-Osteuropa",
+          "source": "https://commons.wikimedia.org/wiki/File:Figlm%C3%BCller-Schnitzel_in_Wien.jpg",
+          "license": "CC0",
+          "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+        },
+        {
+          "creator": "LIANG QIU",
+          "source": "https://www.pexels.com/photo/disco-balls-inside-a-nightclub-13825633/",
+          "license": "Pexels License",
+          "licenseUrl": "https://www.pexels.com/license/"
+        }
+      ],
+      "sceneEra": "1950s/1960s vintage velvet cabaret (era inferred)",
+      "renderedSetting": "backstage dressing table",
+      "styleVersion": "Rolando / Powder Room / Mirror Service food-first 70:30 master",
+      "grade": "Matte Polaroid, no borders; 70:30 food-forward medium shot",
+      "qa": "Visually checked representative main, side and supporting items, logo/title spelling and era/setting; no conspicuous anatomical errors, no extra cover sticker/border. AI-assisted food/photo-reference visual interpretation rather than literal recipe photo or exact pixel-extracted logo.",
+      "imageSha256": "3ac6401428ce66ab9e22afcab77383d20c6dd32bb75c9d99a47eca8154ce5769",
+      "sourceImage": "exec-09e7a1c5-0cd1-4681-b170-a201bcd97388.png"
     },
     {
       "assetId": 222,
@@ -5303,5 +5627,24 @@
       "albumCoverPath": "dist/art/snowfall.webp"
     }
   ],
-  "approvedStyle": "Rolando Heights: Nice, Nice, Very Nice (1978), plus Mirror Service: Sorcerer refined food-first serving portrait (2027-01-01 approval)"
+  "approvedStyle": "Rolando Heights: Nice, Nice, Very Nice (1978); Powder Room: Motions; Mirror Service: Sorcerer (user re-approved exact three scenes 2027-01-01)",
+  "approvedReferenceIds": [
+    118,
+    103,
+    87
+  ],
+  "latestBatchIds": [
+    221,
+    5,
+    24,
+    104,
+    53,
+    199,
+    73,
+    207,
+    190,
+    194,
+    117,
+    68
+  ]
 }
