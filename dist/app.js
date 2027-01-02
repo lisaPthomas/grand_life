@@ -710,7 +710,9 @@ if('exploreClub'in d)allSuppers()
 })
 panel.onclick=e=>{if(e.target===panel){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
 async function init(){
-;[source,pics,art,guides,family]=await Promise.all(['data','pics','art','guides','family'].map(n=>fetch(n+'.json'+(n==='data'?'?v=satin2018':n==='art'?'?v=satin2018':'')).then(r=>r.json())))
+let holidayGuides;
+;[source,pics,art,guides,family,holidayGuides]=await Promise.all(['data','pics','art','guides','family','guides-holiday'].map(n=>fetch(n+'.json?v=holiday223').then(r=>r.json())))
+Object.assign(guides,holidayGuides);
 descriptions=Object.fromEntries(source.worlds.map(([w,t])=>[norm(w),t]));setup(read('local',null)||source.rows)
 document.querySelectorAll('[data-i]').forEach(b=>{b.innerHTML=icon(b.dataset.i,b.id==='go'?24:19)+b.innerHTML})
 $('random').setAttribute('aria-label','Surprise me');$('chev').innerHTML=icon('down',16)
@@ -1729,5 +1731,6 @@ function setupTransmissions(){
  $('transmissionMoods').onclick=e=>{const b=e.target.closest('[data-transmission-mood]');if(!b||b.disabled)return;const value='mood:'+b.dataset.transmissionMood;$('transmissionGenre').value=$('transmissionGenre').value===value?'':value;paintTransmissions()}
  $('transmissionMoodMore').onclick=()=>expandTransmissionMoods($('transmissionMoodMore').getAttribute('aria-expanded')!=='true')
  $('transmissionMore').onclick=()=>{transmissionLimit+=48;paintTransmissions(false)}
- fetch('transmissions.json?v=1').then(r=>{if(!r.ok)throw Error('Unable to read soundtrack notes');return r.json()}).then(data=>{transmissionNotes=data;if(transmissionView){populateTransmissionGenres();paintTransmissions()}}).catch(()=>{})
+ fetch('transmissions.json?v=holiday223').then(r=>{if(!r.ok)throw Error('Unable to read soundtrack notes');return r.json()}).then(data=>{transmissionNotes=data;if(transmissionView){populateTransmissionGenres();paintTransmissions()}}).catch(()=>{})
 }
+

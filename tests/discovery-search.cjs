@@ -23,14 +23,14 @@ const result=vm.runInContext(`({
  query:(()=>{activeCollection='';q.value='clam pasta';return matches().some(r=>r.col[1]==='Seaside Weekend')})(),
  saved:(()=>{q.value='';only=true;saved.add(catalog[0].id);return matches().length})()
 })`,ctx)
-assert.equal(result.all,217)
-assert.equal(result.dinner,197)
+assert.equal(result.all,223)
+assert.equal(result.dinner,203)
 assert.equal(result.easy,41)
 assert.deepEqual([...result.italian],['Heartbreaker','Love Me Right','Radio Heart','Seaside Weekend'])
 assert(result.combinedFood.length>0&&result.combinedFood.every(Boolean))
 assert.equal(result.facets,41)
 assert.equal(result.noMatch,0)
-assert(result.collections.every(x=>x.count>0&&x.count<=217&&x.refined<=x.count))
+assert(result.collections.every(x=>x.count>0&&x.count<=223&&x.refined<=x.count))
 assert(result.active&&result.guide&&result.query)
 assert.equal(result.saved,1)
 assert.equal((html.match(/data-f="/g)||[]).length,2)
@@ -53,3 +53,4 @@ assert(!pills.includes('<img'))
 for(const collection of result.collections){assert(pills.includes('data-occasion-collection="'+collection.id+'"'));assert(pills.includes('<small>'+collection.count+' supper'))}
 assert(html.includes('<h1>What’s for <em>supper?</em></h1>'))
 console.log('Six unique decorative emblem pills, live counts, filter IDs and original headline verified.')
+
