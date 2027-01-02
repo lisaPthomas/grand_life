@@ -26,7 +26,7 @@ const els={}
 function el(id){return els[id]??= {id,innerHTML:'',value:'',style:{},clientWidth:960,clientHeight:430,scrollTop:0,querySelectorAll:()=>[{},{ }],getBoundingClientRect:()=>({left:0,top:0}),setPointerCapture(){}}}
 Object.assign(ctx,{$:el,ResizeObserver:class {observe(){}},window:{}})
 vm.runInContext(atlas,ctx)
-const count=()=>Number(el('findStop').innerHTML.match(/Find a world \((\d+)\)/)[1])
+const count=()=>Number(el('findStop').innerHTML.match(/Find a destination \((\d+)\)/)[1])
 const all=count(); assert(all>20)
 const allPins=el('marks').innerHTML
 el('mapCuisine').value='Italian';el('mapCuisine').onchange()
@@ -46,3 +46,4 @@ const positions=['holidayTitle','cozyTitle','atlasTitle','topTitle','escapeTitle
 assert(positions.every((v,i)=>v>=0&&(!i||v>positions[i-1])))
 assert.equal((html.match(/id="mapCuisine"/g)||[]).length,1)
 console.log('Homepage sections ordered and old map navigation removed.')
+
